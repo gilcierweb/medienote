@@ -1,4 +1,8 @@
-<%= form_with model: daily_record, class: 'my-4' do |form| %>
+<%= form_with model: daily_record, class: 'my-4',
+              data: { controller: 'offline-queue',
+                      action: 'submit->offline-queue#submit',
+                      'offline-queue-user-id-value': current_user.id,
+                      'offline-queue-texts-value': t('offline.texts').to_json } do |form| %>
   <% if daily_record.errors.any? %>
     <ul role="alert" class="alert alert-error my-4">
       <% daily_record.errors.full_messages.each do |message| %>
@@ -8,6 +12,11 @@
   <% end %>
 
   <%= hidden_field_tag :resident, daily_record.resident&.public_uuid %>
+  <%= hidden_field_tag :offline_action, daily_record.persisted? ? 'update_daily_record' : 'create_daily_record' %>
+  <%= hidden_field_tag :offline_resident_uuid, daily_record.resident&.public_uuid %>
+  <%= hidden_field_tag :offline_recorded_on, daily_record.recorded_on || Date.current %>
+  <%= hidden_field_tag :offline_client_uuid, daily_record.client_uuid %>
+  <%= hidden_field_tag :offline_client_mutation_id, nil %>
 
   <% %i[appetite_status hydration_status hygiene_status sleep_status mood_status elimination_status].each do |attribute| %>
     <div class="my-4">

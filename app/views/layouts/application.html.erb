@@ -30,6 +30,9 @@
 </a>
 
 <%= render partial: 'layouts/partials/navbar' %>
+<% if user_signed_in? %>
+  <%= render partial: 'layouts/partials/offline_status' %>
+<% end %>
 
 <main id="main-content" class="flex-1">
   <div class="container mx-auto px-4">

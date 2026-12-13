@@ -1,0 +1,16 @@
+<div class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-2 px-4 py-1 text-sm"
+     data-controller="offline-queue"
+     data-offline-queue-user-id-value="<%= current_user.id %>"
+     data-offline-queue-texts-value="<%= t('offline.texts').to_json %>"
+     data-action="offline-queue:report@window->offline-queue#showReport">
+  <span class="badge badge-ghost" data-offline-queue-target="pending"><%= t('offline.texts.pending') %> 0</span>
+
+  <button type="button" class="btn btn-xs btn-secondary" data-action="offline-queue#syncNow">
+    <span class="icon-[tabler--refresh] size-4"></span>
+    <%= t('offline.status.sync') %>
+  </button>
+
+  <p class="text-base-content/80" data-offline-queue-target="status" role="status" aria-live="polite"></p>
+
+  <ul class="w-full" data-offline-queue-target="conflicts"></ul>
+</div>

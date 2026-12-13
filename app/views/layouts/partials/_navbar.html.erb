@@ -33,8 +33,7 @@
                       data: { controller: 'offline-queue',
                               action: 'offline-queue#logout',
                               'offline-queue-user-id-value': current_user.id,
-                              'offline-queue-error-text-value': t('devices.index.logout_error'),
-                              'offline-queue-pending-confirm-text-value': t('devices.index.pending_confirm') } %>
+                              'offline-queue-texts-value': t('offline.texts').to_json } %>
       <% else %>
         <%= link_to t('.sign_in'), new_user_session_path, class: 'btn btn-primary' %>
       <% end %>

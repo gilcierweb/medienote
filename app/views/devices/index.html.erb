@@ -5,9 +5,7 @@
        data-controller="offline-queue"
        data-offline-queue-user-id-value="<%= current_user.id %>"
        data-offline-queue-active-device-ids-value="<%= @devices.select(&:active?).map(&:device_id).to_json %>"
-       data-offline-queue-success-text-value="<%= t('.enabled') %>"
-       data-offline-queue-error-text-value="<%= t('.enable_error') %>"
-       data-offline-queue-unavailable-text-value="<%= t('.storage_unavailable') %>">
+       data-offline-queue-texts-value="<%= t('offline.texts').to_json %>">
     <button type="button" class="btn btn-primary" data-action="offline-queue#enableDevice" data-offline-queue-target="enable" disabled>
       <span class="icon-[tabler--device-mobile-plus] size-5"></span>
       <%= t('.enable') %>

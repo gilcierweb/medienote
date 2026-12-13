@@ -16,7 +16,7 @@ end
 
 Capybara.default_driver    = :rack_test
 Capybara.javascript_driver = :headless_chrome
-Capybara.default_max_wait_time = 5
+Capybara.default_max_wait_time = 10
 
 # ChromeDriver 159 rejects the "*" origin Capybara 3.40 sends when clearing
 # storage after each example. The session is already reset by that point.

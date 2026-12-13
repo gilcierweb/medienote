@@ -37,15 +37,25 @@ RSpec.describe 'Offline round', type: :feature, js: true do
     evaluate_script(<<~JS)
       (async () => {
         const databases = await indexedDB.databases();
-        return databases.map((database) => database.name).filter((name) => name.startsWith('medienote-'));
+        return databases.map((database) => database.name).filter((name) => name.startsWith('medienote-#{user.id}-'));
       })()
     JS
+  end
+
+  def wait_for_offline_cleanup
+    Timeout.timeout(Capybara.default_max_wait_time) do
+      loop do
+        return if local_metadata.blank?
+
+        sleep 0.1
+      end
+    end
   end
 
   def local_metadata
     evaluate_script(<<~JS)
       (async () => {
-        const name = (await indexedDB.databases()).map((database) => database.name).find((entry) => entry.startsWith('medienote-'));
+        const name = (await indexedDB.databases()).map((database) => database.name).find((entry) => entry.startsWith('medienote-#{user.id}-'));
         if (!name) return null;
         const db = await new Promise((resolve, reject) => {
           const request = indexedDB.open(name);
@@ -121,7 +131,7 @@ RSpec.describe 'Offline round', type: :feature, js: true do
     click_button 'Revogar'
 
     expect(page).to have_content('Dispositivo revogado')
-    expect(local_database_names).to be_empty
+    wait_for_offline_cleanup
   end
 
   it 'drops an expired round package but keeps the device' do

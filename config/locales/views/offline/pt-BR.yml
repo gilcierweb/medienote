@@ -1,0 +1,19 @@
+pt-BR:
+  offline:
+    texts:
+      enabled: Dispositivo habilitado.
+      enable_error: Não foi possível habilitar o dispositivo.
+      unavailable: Armazenamento local indisponível. A ronda offline não será oferecida.
+      logout_error: Não foi possível limpar os dados locais.
+      pending_confirm: Existem dados ainda não sincronizados. Sair apagará estes dados locais. Continuar?
+      saved: Rascunho salvo neste dispositivo. Ainda não sincronizado.
+      synced: Sincronização concluída.
+      sync_failed: Não foi possível sincronizar. Tente novamente.
+      session_expired: Sessão expirada. Entre novamente com o mesmo usuário.
+      no_device: Habilite um dispositivo antes de salvar offline.
+      pending: Pendências
+      conflicts: Conflito no registro
+      keep_server: Manter versão do servidor
+      retry_local: Reenviar minha versão
+    status:
+      sync: Sincronizar

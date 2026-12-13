@@ -61,7 +61,17 @@ export function headers(metadata) {
 export async function forget({ userId }) {
   const names = await database.listDatabaseNames({ userId });
 
-  await Promise.all(names.map((name) => database.deleteDatabase({ userId, deviceId: name.replace(`medienote-${userId}-`, "") })));
+  for (const name of names) {
+    const deviceId = name.replace(`medienote-${userId}-`, "");
+    const deleted = await database.deleteDatabase({ userId, deviceId });
+
+    // Another controller instance may still hold the connection open.
+    if (!deleted) {
+      const db = await database.open({ userId, deviceId });
+      await database.clear(db);
+      db.close();
+    }
+  }
 }
 
 function randomSecret() {
