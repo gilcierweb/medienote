@@ -1,0 +1,14 @@
+pt-BR:
+  api:
+    v1:
+      offline:
+        errors:
+          unauthenticated: Sessão expirada. Entre novamente para sincronizar.
+          forbidden: Acesso negado.
+          device_revoked: Este dispositivo foi revogado ou expirou. Habilite-o novamente.
+          device_user_mismatch: O dispositivo não pertence ao usuário autenticado.
+          invalid_payload: Os dados enviados são inválidos.
+          validation_failed: A mutação não passou na validação.
+          conflict: O registro foi alterado por outra pessoa.
+          duplicate_mutation_payload_mismatch: A mesma mutação foi enviada com conteúdo diferente.
+          unsupported_action: A ação não é aceita no modo offline.

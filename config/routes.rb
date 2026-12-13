@@ -1,4 +1,12 @@
 Rails.application.routes.draw do
+  namespace :api do
+    namespace :v1 do
+      namespace :offline do
+        resources :round_packages, only: :create
+        resources :synchronizations, only: :create
+      end
+    end
+  end
   resources :audits, only: %i[index show]
   get "reports/resident_monthly/:resident_id", to: "reports/resident_monthly#show", as: :resident_monthly_report
   resources :daily_records, only: %i[index show new create edit update]
