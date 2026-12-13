@@ -248,6 +248,7 @@ Open `http://localhost:3000`.
 | `SIDEKIQ_CONCURRENCY` | Production | No | Sidekiq threads |
 | `RAILS_LOG_TO_STDOUT` | Containers | No | Container-friendly logs |
 | `DATA_RETENTION_ACCESS_LOGS_DAYS` | Production | No | Days before access logs are purged; unset keeps them |
+| `DATA_RETENTION_AUDITS_DAYS` | Production | No | Days before audits are purged; unset keeps them |
 | `DATA_RETENTION_REPORT_EXPORTS_DAYS` | Production | No | Days before finished report exports and their PDFs are purged; unset keeps them |
 | `DATA_SUBJECT_REQUEST_DEADLINE_DAYS` | Production | No | Legal deadline for LGPD subject requests; unset disables the overdue alert |
 
@@ -485,7 +486,8 @@ Retention is a declared policy, not a hardcoded legal guess:
 
 | Data | Default | Configuration |
 |---|---|---|
-| Care records, addenda, incidents, audits | kept | no purge job |
+| Care records, addenda, incidents | kept | no purge job |
+| Audits | kept | `DATA_RETENTION_AUDITS_DAYS` |
 | Access logs | kept | `DATA_RETENTION_ACCESS_LOGS_DAYS` |
 | Finished report exports and PDFs | kept | `DATA_RETENTION_REPORT_EXPORTS_DAYS` |
 | Offline sync receipts, expired or revoked devices | 90 days | `OfflineDataCleanupJob::RETENTION` |

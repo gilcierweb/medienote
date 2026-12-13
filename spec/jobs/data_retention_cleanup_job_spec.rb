@@ -41,4 +41,33 @@ RSpec.describe DataRetentionCleanupJob do
 
     expect(ReportExport.exists?(export.id)).to be(true)
   end
+
+  it 'deletes audits older than the configured retention' do
+    old_audit = create(:resident).audits.sole
+    old_audit.update_columns(created_at: 31.days.ago)
+    recent_audit = create(:resident).audits.sole
+
+    described_class.perform_now(audits_days: 30)
+
+    expect(Audited::Audit.exists?(old_audit.id)).to be(false)
+    expect(Audited::Audit.exists?(recent_audit.id)).to be(true)
+  end
+
+  it 'keeps audits when no retention is configured' do
+    audit = create(:resident).audits.sole
+    audit.update_columns(created_at: 10.years.ago)
+
+    described_class.perform_now
+
+    expect(Audited::Audit.exists?(audit.id)).to be(true)
+  end
+
+  it 'logs how many records were purged' do
+    create(:access_log, created_at: 31.days.ago)
+    allow(Rails.logger).to receive(:info)
+
+    described_class.perform_now(access_logs_days: 30)
+
+    expect(Rails.logger).to have_received(:info).with(/access_logs=1/)
+  end
 end
