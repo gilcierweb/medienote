@@ -1,0 +1,6 @@
+---
+pt-BR:
+  dashboard:
+    index:
+      title: Painel
+      welcome: Bem-vindo(a), %{name}.

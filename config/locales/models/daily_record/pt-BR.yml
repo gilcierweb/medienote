@@ -1,0 +1,51 @@
+---
+pt-BR:
+  activerecord:
+    attributes:
+      daily_record:
+        recorded_on: Data do registro
+        status: Situação
+        author: Autor
+        appetite_status: Apetite
+        hydration_status: Hidratação
+        hygiene_status: Higiene
+        sleep_status: Sono
+        mood_status: Humor
+        elimination_status: Eliminação
+        diaper_count: Fraldas
+        general_notes: Anotações gerais
+        completed_at: Concluído em
+    enums:
+      daily_record:
+        status:
+          draft: Rascunho
+          completed: Concluído
+        appetite_status:
+          not_observed: Não observado
+          good: Bom
+          reduced: Reduzido
+          poor: Ruim
+        hydration_status:
+          not_observed: Não observado
+          adequate: Adequado
+          reduced: Reduzido
+        hygiene_status:
+          not_observed: Não observado
+          performed: Realizada
+          partial: Parcial
+          not_performed: Não realizada
+        sleep_status:
+          not_observed: Não observado
+          restful: Repousante
+          interrupted: Interrompido
+          sleepless: Sem dormir
+        mood_status:
+          not_observed: Não observado
+          calm: Calmo
+          anxious: Ansioso
+          agitated: Agitado
+          sad: Triste
+        elimination_status:
+          not_observed: Não observado
+          normal: Normal
+          altered: Alterado

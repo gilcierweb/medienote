@@ -39,6 +39,26 @@ RSpec.describe Ability do
     it { is_expected.not_to be_able_to(:update, create(:profile)) }
     it { is_expected.to be_able_to(:read, resident) }
     it { is_expected.not_to be_able_to(:create, resident) }
+    it { is_expected.to be_able_to(:create, DailyRecord) }
+
+    it 'updates only their own draft' do
+      own_draft = create(:daily_record, author: user)
+      other_draft = create(:daily_record)
+      own_completed = create(:daily_record, :completed, author: user)
+
+      expect(ability).to be_able_to(:update, own_draft)
+      expect(ability).not_to be_able_to(:update, other_draft)
+      expect(ability).not_to be_able_to(:update, own_completed)
+    end
+  end
+
+  context 'when manager' do
+    let(:user) { create(:user, :manager) }
+
+    it 'updates any daily record, including completed ones' do
+      expect(ability).to be_able_to(:update, create(:daily_record))
+      expect(ability).to be_able_to(:update, create(:daily_record, :completed))
+    end
   end
 
   context 'when caregiver' do

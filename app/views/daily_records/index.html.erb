@@ -1,0 +1,19 @@
+<h1 class="text-2xl font-bold my-4"><%= t('.title') %></h1>
+
+<p class="my-2"><%= t('.round_date', date: l(Date.current)) %></p>
+
+<ul id="round" class="my-4">
+  <% @residents.each do |resident| %>
+    <% record = @records_by_resident[resident.id] %>
+    <li class="my-2 flex items-center gap-2">
+      <span><%= resident.full_name %></span>
+      <% if record %>
+        <span class="badge"><%= enum_label(record, :status) %></span>
+        <%= link_to t('.edit'), edit_daily_record_path(record), class: 'btn btn-sm' %>
+        <%= link_to t('.view'), daily_record_path(record), class: 'btn btn-sm' %>
+      <% else %>
+        <%= link_to t('.start'), new_daily_record_path(resident: resident.public_uuid), class: 'btn btn-sm btn-primary' %>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

@@ -1,0 +1,77 @@
+# == Schema Information
+#
+# Table name: daily_records
+#
+#  id                  :bigint           not null, primary key
+#  appetite_status     :integer          default("not_observed"), not null
+#  client_completed_at :datetime
+#  client_created_at   :datetime
+#  client_uuid         :uuid             not null
+#  completed_at        :datetime
+#  diaper_count        :integer
+#  elimination_status  :integer          default("not_observed"), not null
+#  general_notes       :text
+#  hydration_status    :integer          default("not_observed"), not null
+#  hygiene_status      :integer          default("not_observed"), not null
+#  lock_version        :integer          default(0), not null
+#  mood_status         :integer          default("not_observed"), not null
+#  recorded_on         :date             not null
+#  sleep_status        :integer          default("not_observed"), not null
+#  status              :integer          default("draft"), not null
+#  synced_at           :datetime
+#  created_at          :datetime         not null
+#  updated_at          :datetime         not null
+#  author_id           :bigint           not null
+#  resident_id         :bigint           not null
+#
+# Indexes
+#
+#  index_daily_records_on_author_id                    (author_id)
+#  index_daily_records_on_client_uuid                  (client_uuid) UNIQUE
+#  index_daily_records_on_resident_id                  (resident_id)
+#  index_daily_records_on_resident_id_and_recorded_on  (resident_id,recorded_on) UNIQUE
+#
+# Foreign Keys
+#
+#  fk_rails_...  (author_id => users.id) ON DELETE => restrict
+#  fk_rails_...  (resident_id => residents.id) ON DELETE => restrict
+#
+class DailyRecord < ApplicationRecord
+  include ClientIdentifiable
+
+  belongs_to :resident
+  belongs_to :author, class_name: "User"
+
+  has_many :daily_record_incidents, dependent: :restrict_with_error
+  accepts_nested_attributes_for :daily_record_incidents, allow_destroy: true, reject_if: :all_blank
+
+  enum :status, { draft: 0, completed: 1 }, validate: true
+  enum :appetite_status, { not_observed: 0, good: 1, reduced: 2, poor: 3 }, prefix: :appetite, validate: true
+  enum :hydration_status, { not_observed: 0, adequate: 1, reduced: 2 }, prefix: :hydration, validate: true
+  enum :hygiene_status, { not_observed: 0, performed: 1, partial: 2, not_performed: 3 }, prefix: :hygiene, validate: true
+  enum :sleep_status, { not_observed: 0, restful: 1, interrupted: 2, sleepless: 3 }, prefix: :sleep, validate: true
+  enum :mood_status, { not_observed: 0, calm: 1, anxious: 2, agitated: 3, sad: 4 }, prefix: :mood, validate: true
+  enum :elimination_status, { not_observed: 0, normal: 1, altered: 2 }, prefix: :elimination, validate: true
+
+  validates :recorded_on, presence: true
+  validates :resident_id, uniqueness: { scope: :recorded_on }
+  validates :general_notes, length: { maximum: 10_000 }, allow_blank: true
+  validates :diaper_count,
+            numericality: { only_integer: true, greater_than_or_equal_to: 0 },
+            allow_nil: true
+  validate :completed_at_matches_status
+
+  def complete!
+    update!(status: :completed, completed_at: Time.current)
+  end
+
+  private
+
+  def completed_at_matches_status
+    if completed?
+      errors.add(:completed_at, :blank) if completed_at.blank?
+    elsif completed_at.present?
+      errors.add(:completed_at, :present)
+    end
+  end
+end

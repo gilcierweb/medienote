@@ -1,0 +1,52 @@
+<h1 class="text-2xl font-bold my-4"><%= @daily_record.resident.full_name %></h1>
+
+<dl>
+  <dt><%= t('.recorded_on') %></dt>
+  <dd><%= l(@daily_record.recorded_on) %></dd>
+
+  <dt><%= t('.author') %></dt>
+  <dd><%= @daily_record.author.profile&.full_name || @daily_record.author.email %></dd>
+
+  <dt><%= t('.status') %></dt>
+  <dd><%= enum_label(@daily_record, :status) %></dd>
+
+  <% if @daily_record.completed_at.present? %>
+    <dt><%= t('.completed_at') %></dt>
+    <dd><%= l(@daily_record.completed_at, format: :default) %></dd>
+  <% end %>
+
+  <% %i[appetite_status hydration_status hygiene_status sleep_status mood_status elimination_status].each do |attribute| %>
+    <dt><%= DailyRecord.human_attribute_name(attribute) %></dt>
+    <dd><%= enum_label(@daily_record, attribute) %></dd>
+  <% end %>
+
+  <dt><%= t('.diaper_count') %></dt>
+  <dd><%= @daily_record.diaper_count %></dd>
+
+  <dt><%= t('.general_notes') %></dt>
+  <dd><%= simple_format(@daily_record.general_notes) %></dd>
+</dl>
+
+<h2 class="text-xl font-bold my-4"><%= t('.incidents') %></h2>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th><%= t('.occurred_at') %></th>
+      <th><%= t('.severity') %></th>
+      <th><%= t('.description') %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @daily_record.daily_record_incidents.sort_by(&:occurred_at).each do |incident| %>
+      <tr>
+        <td><%= l(incident.occurred_at, format: :default) %></td>
+        <td><%= enum_label(incident, :severity) %></td>
+        <td><%= incident.description %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to t('.edit'), edit_daily_record_path(@daily_record), class: 'btn btn-primary' %>
+<%= link_to t('.back'), daily_records_path, class: 'btn btn-secondary' %>

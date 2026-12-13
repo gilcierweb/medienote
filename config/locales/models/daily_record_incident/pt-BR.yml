@@ -1,0 +1,14 @@
+---
+pt-BR:
+  activerecord:
+    attributes:
+      daily_record_incident:
+        occurred_at: Horário
+        severity: Gravidade
+        description: Descrição
+    enums:
+      daily_record_incident:
+        severity:
+          low: Baixa
+          medium: Média
+          high: Alta

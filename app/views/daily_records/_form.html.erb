@@ -1,0 +1,61 @@
+<%= form_with model: daily_record, class: 'my-4' do |form| %>
+  <% if daily_record.errors.any? %>
+    <ul role="alert" class="alert alert-error my-4">
+      <% daily_record.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <%= hidden_field_tag :resident, daily_record.resident&.public_uuid %>
+
+  <% %i[appetite_status hydration_status hygiene_status sleep_status mood_status elimination_status].each do |attribute| %>
+    <div class="my-4">
+      <%= form.label attribute, class: 'label-text' %>
+      <%= form.select attribute,
+                      DailyRecord.public_send(attribute.to_s.pluralize).map { |name, _value|
+                        [t("activerecord.enums.daily_record.#{attribute}.#{name}"), name]
+                      },
+                      {},
+                      class: 'select' %>
+    </div>
+  <% end %>
+
+  <div class="my-4">
+    <%= form.label :diaper_count, class: 'label-text' %>
+    <%= form.number_field :diaper_count, min: 0, step: 1, class: 'input' %>
+  </div>
+
+  <div class="my-4">
+    <%= form.label :general_notes, class: 'label-text' %>
+    <%= form.text_area :general_notes, maxlength: 10_000, class: 'textarea' %>
+  </div>
+
+  <fieldset class="my-4" data-controller="nested-form">
+    <legend class="label-text"><%= t('.incidents') %></legend>
+
+    <div data-nested-form-target="target">
+      <%= form.fields_for :daily_record_incidents do |incident_form| %>
+        <%= render 'incident_fields', form: incident_form %>
+      <% end %>
+    </div>
+
+    <template data-nested-form-target="template">
+      <%= form.fields_for :daily_record_incidents, DailyRecordIncident.new, child_index: 'NEW_RECORD' do |incident_form| %>
+        <%= render 'incident_fields', form: incident_form %>
+      <% end %>
+    </template>
+
+    <button type="button" class="btn btn-sm" data-action="nested-form#add">
+      <%= t('.add_incident') %>
+    </button>
+  </fieldset>
+
+  <div class="my-4 flex gap-2">
+    <%= form.button t('.save'), type: 'submit', name: 'commit', value: 'save', class: 'btn btn-secondary' %>
+    <%= form.button t('.save_and_next'), type: 'submit', name: 'commit', value: 'next', class: 'btn btn-primary' %>
+    <% if daily_record.persisted? && daily_record.draft? %>
+      <%= form.button t('.complete'), type: 'submit', name: 'commit', value: 'complete', class: 'btn btn-accent' %>
+    <% end %>
+  </div>
+<% end %>

@@ -9,17 +9,17 @@
   <% end %>
 
   <div class="my-4">
-    <%= form.label :email %><br>
+    <%= form.label :email, class: "label-text" %>
     <%= form.email_field :email, required: true, autocomplete: 'email', class: 'input' %>
   </div>
 
   <div class="my-4">
-    <%= form.label :password %><br>
+    <%= form.label :password, class: "label-text" %>
     <%= form.password_field :password, autocomplete: 'new-password', class: 'input' %>
   </div>
 
   <div class="my-4">
-    <%= label_tag :user_role, t('.role') %><br>
+    <%= label_tag :user_role, t(".role"), class: "label-text" %>
     <%= select_tag 'user[role]',
                    options_for_select(User::ROLE_NAMES.map { |name| [t("roles.#{name}"), name] },
                                       user.roles.first&.name),
@@ -29,12 +29,12 @@
 
   <%= form.fields_for :profile do |profile_form| %>
     <div class="my-4">
-      <%= profile_form.label :full_name %><br>
+      <%= profile_form.label :full_name, class: "label-text" %>
       <%= profile_form.text_field :full_name, required: true, class: 'input' %>
     </div>
 
     <div class="my-4">
-      <%= profile_form.label :phone %><br>
+      <%= profile_form.label :phone, class: "label-text" %>
       <%= profile_form.telephone_field :phone, class: 'input' %>
     </div>
   <% end %>

@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  resources :daily_records, only: %i[index show new create edit update]
   get "dashboard", to: "dashboard#index", as: :dashboard
   namespace :admin do
     resources :users, only: %i[index show new create edit update]

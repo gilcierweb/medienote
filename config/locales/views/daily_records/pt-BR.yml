@@ -1,0 +1,42 @@
+---
+pt-BR:
+  daily_records:
+    round_complete: Ronda concluída.
+    index:
+      title: Ronda do dia
+      round_date: 'Data: %{date}'
+      edit: Editar
+      view: Ver
+      start: Iniciar
+    show:
+      recorded_on: Data do registro
+      author: Autor
+      status: Situação
+      completed_at: Concluído em
+      diaper_count: Fraldas
+      general_notes: Anotações gerais
+      incidents: Intercorrências
+      occurred_at: Horário
+      severity: Gravidade
+      description: Descrição
+      edit: Editar
+      back: Voltar
+    new:
+      title: Novo registro diário
+      existing_record: Já existe um registro para este residente hoje. Abrindo o registro
+        existente.
+    edit:
+      title: Editar registro diário
+    form:
+      incidents: Intercorrências
+      add_incident: Adicionar intercorrência
+      save: Salvar
+      save_and_next: Salvar e avançar
+      complete: Concluir
+    incident_fields:
+      remove: Remover
+    create:
+      saved: Registro salvo.
+      already_exists: Já existe um registro para este residente hoje.
+    update:
+      saved: Registro salvo.

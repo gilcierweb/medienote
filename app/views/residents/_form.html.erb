@@ -8,27 +8,27 @@
   <% end %>
 
   <div class="my-4">
-    <%= form.label :full_name %><br>
+    <%= form.label :full_name, class: "label-text" %>
     <%= form.text_field :full_name, required: true, class: 'input' %>
   </div>
 
   <div class="my-4">
-    <%= form.label :birth_date %><br>
+    <%= form.label :birth_date, class: "label-text" %>
     <%= form.date_field :birth_date, class: 'input' %>
   </div>
 
   <div class="my-4">
-    <%= form.label :admission_on %><br>
+    <%= form.label :admission_on, class: "label-text" %>
     <%= form.date_field :admission_on, class: 'input' %>
   </div>
 
   <div class="my-4">
-    <%= form.label :room_number %><br>
+    <%= form.label :room_number, class: "label-text" %>
     <%= form.text_field :room_number, class: 'input' %>
   </div>
 
   <div class="my-4">
-    <%= form.label :status %><br>
+    <%= form.label :status, class: "label-text" %>
     <%= form.select :status,
                     Resident.statuses.keys.map { |status| [t("residents.statuses.#{status}"), status] },
                     {},
@@ -36,9 +36,10 @@
   </div>
 
   <div class="my-4" data-controller="photo-preview">
-    <%= form.label :photo %><br>
+    <%= form.label :photo, class: "label-text" %>
     <%= form.file_field :photo,
                         accept: 'image/jpeg,image/png',
+                        class: 'input',
                         data: { photo_preview_target: 'input', action: 'change->photo-preview#preview' } %>
     <img data-photo-preview-target="preview" class="hidden my-2 max-w-xs" alt="">
   </div>

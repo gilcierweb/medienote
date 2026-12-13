@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_032226) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_033204) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -62,6 +62,50 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_032226) do
     t.index ["created_at"], name: "index_audits_on_created_at"
     t.index ["request_uuid"], name: "index_audits_on_request_uuid"
     t.index ["user_id", "user_type"], name: "user_index"
+  end
+
+  create_table "daily_record_incidents", force: :cascade do |t|
+    t.bigint "daily_record_id", null: false
+    t.uuid "client_uuid", null: false
+    t.datetime "occurred_at", null: false
+    t.integer "severity", limit: 2, default: 0, null: false
+    t.text "description", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["client_uuid"], name: "index_daily_record_incidents_on_client_uuid", unique: true
+    t.index ["daily_record_id", "occurred_at"], name: "idx_on_daily_record_id_occurred_at_479349bc16"
+    t.index ["daily_record_id"], name: "index_daily_record_incidents_on_daily_record_id"
+    t.check_constraint "char_length(description) >= 1 AND char_length(description) <= 10000", name: "daily_record_incidents_description_length"
+  end
+
+  create_table "daily_records", force: :cascade do |t|
+    t.uuid "client_uuid", null: false
+    t.bigint "resident_id", null: false
+    t.bigint "author_id", null: false
+    t.date "recorded_on", null: false
+    t.integer "status", limit: 2, default: 0, null: false
+    t.integer "appetite_status", limit: 2, default: 0, null: false
+    t.integer "hydration_status", limit: 2, default: 0, null: false
+    t.integer "hygiene_status", limit: 2, default: 0, null: false
+    t.integer "sleep_status", limit: 2, default: 0, null: false
+    t.integer "mood_status", limit: 2, default: 0, null: false
+    t.integer "elimination_status", limit: 2, default: 0, null: false
+    t.text "general_notes"
+    t.integer "diaper_count"
+    t.datetime "completed_at"
+    t.integer "lock_version", default: 0, null: false
+    t.datetime "client_created_at"
+    t.datetime "client_completed_at"
+    t.datetime "synced_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["author_id"], name: "index_daily_records_on_author_id"
+    t.index ["client_uuid"], name: "index_daily_records_on_client_uuid", unique: true
+    t.index ["resident_id", "recorded_on"], name: "index_daily_records_on_resident_id_and_recorded_on", unique: true
+    t.index ["resident_id"], name: "index_daily_records_on_resident_id"
+    t.check_constraint "diaper_count IS NULL OR diaper_count >= 0", name: "daily_records_diaper_count_non_negative"
+    t.check_constraint "general_notes IS NULL OR char_length(general_notes) <= 10000", name: "daily_records_general_notes_length"
+    t.check_constraint "status = 0 AND completed_at IS NULL OR status = 1 AND completed_at IS NOT NULL", name: "daily_records_status_completed_at"
   end
 
   create_table "profiles", force: :cascade do |t|
@@ -132,6 +176,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_032226) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "daily_record_incidents", "daily_records", on_delete: :restrict
+  add_foreign_key "daily_records", "residents", on_delete: :restrict
+  add_foreign_key "daily_records", "users", column: "author_id", on_delete: :restrict
   add_foreign_key "profiles", "users", on_delete: :restrict
   add_foreign_key "users_roles", "roles", on_delete: :restrict
   add_foreign_key "users_roles", "users", on_delete: :restrict

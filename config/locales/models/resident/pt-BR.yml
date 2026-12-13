@@ -1,0 +1,11 @@
+---
+pt-BR:
+  activerecord:
+    attributes:
+      resident:
+        full_name: Nome completo
+        birth_date: Data de nascimento
+        admission_on: Data de admissão
+        room_number: Quarto
+        status: Situação
+        photo: Foto

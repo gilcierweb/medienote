@@ -1,0 +1,15 @@
+---
+pt-BR:
+  date:
+    formats:
+      default: "%d/%m/%Y"
+  time:
+    formats:
+      default: "%d/%m/%Y %H:%M"
+  errors:
+    unauthorized: Acesso não autorizado.
+  roles:
+    admin: Administrador
+    manager: Gestor
+    nurse: Enfermeiro(a)
+    caregiver: Cuidador(a)
