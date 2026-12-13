@@ -94,6 +94,17 @@ RSpec.describe 'Residents', type: :request do
       expect(response.body).to include('aria-label="Página"')
     end
 
+    it 'scopes filtering and pagination to the results frame' do
+      sign_in manager
+      create_list(:resident, 11)
+
+      get residents_path
+
+      expect(response.body).to include('turbo-frame id="residents_results"')
+      expect(response.body).to include('data-turbo-frame="residents_results"')
+      expect(response.body).to include('data-turbo-action="advance"')
+    end
+
     it 'does not show residents of another status when filtering' do
       sign_in manager
       create(:resident, full_name: 'Ativo Um', status: :active)

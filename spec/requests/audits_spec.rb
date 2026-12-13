@@ -9,6 +9,15 @@ RSpec.describe "Audits", type: :request do
       get audits_path
       expect(response).to have_http_status(:success)
     end
+
+    it "scopes filtering and pagination to the results frame" do
+      sign_in admin
+      get audits_path
+
+      expect(response.body).to include('turbo-frame id="audits_results"')
+      expect(response.body).to include('data-turbo-frame="audits_results"')
+      expect(response.body).to include('data-turbo-action="advance"')
+    end
   end
 
   describe "GET /show" do
