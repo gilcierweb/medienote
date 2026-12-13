@@ -27,5 +27,4 @@ module ApplicationHelper
   def format_datetime_pt_br(datetime)
     datetime.strftime("%d/%m/%Y %H:%M") if datetime.present?
   end
-
 end

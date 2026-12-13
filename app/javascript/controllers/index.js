@@ -18,3 +18,6 @@ application.register("offline-queue", OfflineQueueController)
 
 import PhotoPreviewController from "./photo_preview_controller"
 application.register("photo-preview", PhotoPreviewController)
+
+import PollController from "./poll_controller"
+application.register("poll", PollController)

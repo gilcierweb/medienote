@@ -1,4 +1,14 @@
+require "sidekiq/web"
+
 Rails.application.routes.draw do
+  # Devise's failure app prefixes the mount path; send it back to the main sign in.
+  get "/sidekiq/users/sign_in", to: redirect("/users/sign_in")
+
+  authenticate :user, ->(user) { user.has_role?(:admin) } do
+    mount Sidekiq::Web => "/sidekiq"
+  end
+
+  resources :report_exports, only: %i[create show]
   namespace :api do
     namespace :v1 do
       namespace :offline do

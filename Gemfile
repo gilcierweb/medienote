@@ -85,3 +85,7 @@ group :test do
 
   gem 'simplecov', require: false 
 end
+
+gem "ferrum_pdf", "~> 3.2"
+
+gem "sidekiq-cron", "~> 2.4"

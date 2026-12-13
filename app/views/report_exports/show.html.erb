@@ -1,0 +1,17 @@
+<h1 class="text-2xl font-bold my-4"><%= t('.title', name: @report_export.resident.full_name) %></h1>
+
+<p class="my-2"><%= t('.period', month: l(@report_export.month, format: :month)) %></p>
+
+<%= turbo_frame_tag dom_id(@report_export) do %>
+  <% if @report_export.completed? && @report_export.pdf.attached? %>
+    <%= link_to t('.download'), report_export_path(@report_export, format: :pdf), class: 'btn btn-primary' %>
+  <% elsif @report_export.failed? %>
+    <p class="alert alert-error"><%= t('.failed') %></p>
+    <%= button_to t('.retry'), report_exports_path,
+                  params: { report_export: { resident_id: @report_export.resident.public_uuid, month: @report_export.month.strftime('%Y-%m') } },
+                  class: 'btn btn-secondary' %>
+  <% else %>
+    <p><%= t(@report_export.processing? ? '.processing' : '.pending') %></p>
+    <div data-controller="poll" data-poll-interval-value="3000"></div>
+  <% end %>
+<% end %>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_055026) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_070625) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -143,6 +143,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_055026) do
     t.index ["user_id"], name: "index_profiles_on_user_id", unique: true
   end
 
+  create_table "report_exports", force: :cascade do |t|
+    t.bigint "resident_id", null: false
+    t.bigint "requested_by_id", null: false
+    t.date "month", null: false
+    t.integer "status", limit: 2, default: 0, null: false
+    t.string "error_code"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["requested_by_id"], name: "index_report_exports_on_requested_by_id"
+    t.index ["resident_id", "month"], name: "index_report_exports_on_resident_id_and_month"
+    t.index ["resident_id"], name: "index_report_exports_on_resident_id"
+    t.index ["status", "created_at"], name: "index_report_exports_on_status_and_created_at"
+  end
+
   create_table "residents", force: :cascade do |t|
     t.uuid "public_uuid", null: false
     t.string "full_name", null: false
@@ -209,6 +223,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_055026) do
   add_foreign_key "offline_sync_receipts", "daily_records", on_delete: :restrict
   add_foreign_key "offline_sync_receipts", "users", on_delete: :restrict
   add_foreign_key "profiles", "users", on_delete: :restrict
+  add_foreign_key "report_exports", "residents"
+  add_foreign_key "report_exports", "users", column: "requested_by_id"
   add_foreign_key "users_roles", "roles", on_delete: :restrict
   add_foreign_key "users_roles", "users", on_delete: :restrict
 end

@@ -26,6 +26,8 @@ module AppMedienote
 
     config.time_zone = "America/Sao_Paulo"
 
+    config.active_job.queue_adapter = :sidekiq
+
     # The default locale is :en and all translations from config/locales/*.rb,yml are auto loaded.
     config.i18n.enforce_available_locales = true
     config.i18n.available_locales = [ :'pt-BR', :pt, :en, :es, :fr ]

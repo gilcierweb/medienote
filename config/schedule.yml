@@ -1,0 +1,5 @@
+offline_data_cleanup:
+  cron: "0 3 * * *"
+  class: "OfflineDataCleanupJob"
+  queue: maintenance
+  description: "Remove dispositivos e recibos de sincronização além da retenção"

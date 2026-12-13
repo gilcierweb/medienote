@@ -2,6 +2,12 @@
 
 <p class="my-2"><%= t('.period', month: l(@month, format: :month)) %></p>
 
+<% if @can_export %>
+  <%= button_to t('.export_pdf'), report_exports_path,
+                params: { report_export: { resident_id: @resident.public_uuid, month: @month.strftime('%Y-%m') } },
+                class: 'btn btn-primary my-4' %>
+<% end %>
+
 <% @daily_records.each do |record| %>
   <article class="my-6 border p-4">
     <h2 class="text-xl font-bold">
@@ -10,6 +16,14 @@
     </h2>
 
     <p><%= t('.author') %>: <%= record.author.profile&.full_name || record.author.email %></p>
+
+    <p>
+      <%= t('.timestamps') %>:
+      <%= l(record.created_at) %>
+      <% if record.completed_at %>
+        | <%= t('.completed_at') %>: <%= l(record.completed_at) %>
+      <% end %>
+    </p>
 
     <% %i[appetite_status hydration_status hygiene_status sleep_status mood_status elimination_status].each do |attribute| %>
       <p>

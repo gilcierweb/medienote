@@ -24,6 +24,7 @@ class Resident < ApplicationRecord
   enum :status, { active: 0, inactive: 1, archived: 2 }
 
   has_many :daily_records, dependent: :restrict_with_error
+  has_many :report_exports, dependent: :restrict_with_error
   has_one_attached :photo
 
   audited

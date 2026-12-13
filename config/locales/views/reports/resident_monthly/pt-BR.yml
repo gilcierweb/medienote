@@ -5,6 +5,9 @@ pt-BR:
         title: "Histórico mensal de %{name}"
         period: "Período: %{month}"
         author: Autor
+        timestamps: Registrado em
+        completed_at: Concluído em
         diaper_count: Fraldas
         general_notes: Anotações gerais
         incidents: Intercorrências
+        export_pdf: Exportar PDF

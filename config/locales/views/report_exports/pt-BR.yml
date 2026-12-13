@@ -1,0 +1,12 @@
+pt-BR:
+  report_exports:
+    create:
+      requested: Exportação solicitada. O PDF ficará disponível em instantes.
+    show:
+      title: Relatório mensal de %{name}
+      period: Período %{month}
+      pending: Preparando exportação.
+      processing: Gerando PDF.
+      download: Baixar PDF
+      failed: Exportação indisponível no momento.
+      retry: Tentar novamente
