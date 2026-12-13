@@ -5,8 +5,15 @@ pt-BR:
     show:
       title: Relatório mensal de %{name}
       period: Período %{month}
+      status: Situação
+      statuses:
+        pending: Na fila
+        processing: Gerando
+        completed: Pronto
+        failed: Falhou
       pending: Preparando exportação.
       processing: Gerando PDF.
       download: Baixar PDF
       failed: Exportação indisponível no momento.
       retry: Tentar novamente
+      back: Voltar ao histórico

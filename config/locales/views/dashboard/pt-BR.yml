@@ -4,3 +4,8 @@ pt-BR:
     index:
       title: Painel
       welcome: Bem-vindo(a), %{name}.
+      shortcuts: Acesso rápido
+      round_hint: Registrar a ronda de hoje
+      residents_hint: Consultar e cadastrar residentes
+      devices_hint: Gerenciar dispositivos offline
+      audits_hint: Consultar alterações registradas

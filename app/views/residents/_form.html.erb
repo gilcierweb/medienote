@@ -1,48 +1,57 @@
-<%= form_with model: resident, class: 'my-4' do |form| %>
+<%= form_with model: resident, class: 'flex flex-col gap-6' do |form| %>
   <% if resident.errors.any? %>
-    <ul role="alert" class="alert alert-error my-4">
+    <ul role="alert" class="alert alert-error">
       <% resident.errors.full_messages.each do |message| %>
         <li><%= message %></li>
       <% end %>
     </ul>
   <% end %>
 
-  <div class="my-4">
-    <%= form.label :full_name, class: "label-text" %>
-    <%= form.text_field :full_name, required: true, class: 'input' %>
+  <div class="card shadow-base-300/10 shadow-md">
+    <div class="card-body gap-6">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          <%= form.label :full_name, class: "label-text" %>
+          <%= form.text_field :full_name, required: true, class: 'input w-full' %>
+        </div>
+
+        <div>
+          <%= form.label :birth_date, class: "label-text" %>
+          <%= form.date_field :birth_date, class: 'input w-full' %>
+        </div>
+
+        <div>
+          <%= form.label :admission_on, class: "label-text" %>
+          <%= form.date_field :admission_on, class: 'input w-full' %>
+        </div>
+
+        <div>
+          <%= form.label :room_number, class: "label-text" %>
+          <%= form.text_field :room_number, class: 'input w-full' %>
+        </div>
+
+        <div>
+          <%= form.label :status, class: "label-text" %>
+          <%= form.select :status,
+                          Resident.statuses.keys.map { |status| [t("residents.statuses.#{status}"), status] },
+                          {},
+                          class: 'select w-full' %>
+        </div>
+
+        <div class="sm:col-span-2" data-controller="photo-preview">
+          <%= form.label :photo, class: "label-text" %>
+          <%= form.file_field :photo,
+                              accept: 'image/jpeg,image/png',
+                              class: 'input w-full',
+                              data: { photo_preview_target: 'input', action: 'change->photo-preview#preview' } %>
+          <img data-photo-preview-target="preview" class="mt-2 hidden max-w-xs rounded-box" alt="">
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div class="my-4">
-    <%= form.label :birth_date, class: "label-text" %>
-    <%= form.date_field :birth_date, class: 'input' %>
+  <div class="flex flex-wrap items-center gap-2">
+    <%= form.submit t('.submit'), class: 'btn btn-primary' %>
+    <%= link_to t('.cancel'), resident.persisted? ? resident_path(resident) : residents_path, class: 'btn btn-text' %>
   </div>
-
-  <div class="my-4">
-    <%= form.label :admission_on, class: "label-text" %>
-    <%= form.date_field :admission_on, class: 'input' %>
-  </div>
-
-  <div class="my-4">
-    <%= form.label :room_number, class: "label-text" %>
-    <%= form.text_field :room_number, class: 'input' %>
-  </div>
-
-  <div class="my-4">
-    <%= form.label :status, class: "label-text" %>
-    <%= form.select :status,
-                    Resident.statuses.keys.map { |status| [t("residents.statuses.#{status}"), status] },
-                    {},
-                    class: 'select' %>
-  </div>
-
-  <div class="my-4" data-controller="photo-preview">
-    <%= form.label :photo, class: "label-text" %>
-    <%= form.file_field :photo,
-                        accept: 'image/jpeg,image/png',
-                        class: 'input',
-                        data: { photo_preview_target: 'input', action: 'change->photo-preview#preview' } %>
-    <img data-photo-preview-target="preview" class="hidden my-2 max-w-xs" alt="">
-  </div>
-
-  <%= form.submit t('.submit'), class: 'btn btn-primary' %>
 <% end %>

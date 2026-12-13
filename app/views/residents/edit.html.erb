@@ -1,3 +1,9 @@
-<h1 class="text-2xl font-bold my-4"><%= t('.title') %></h1>
+<div class="my-6 flex flex-wrap items-center justify-between gap-3">
+  <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
+  <%= link_to resident_path(@resident), class: 'btn btn-text' do %>
+    <span class="icon-[tabler--arrow-left] size-5"></span>
+    <%= t('.back') %>
+  <% end %>
+</div>
 
 <%= render 'form', resident: @resident %>

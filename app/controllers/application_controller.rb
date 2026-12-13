@@ -4,6 +4,8 @@ class ApplicationController < ActionController::Base
 
   layout :layout_by_controller
 
+  before_action :sync_pagy_locale
+
   rescue_from CanCan::AccessDenied do
     redirect_to root_path, alert: t("errors.unauthorized"), status: :see_other
   end
@@ -15,6 +17,11 @@ class ApplicationController < ActionController::Base
   end
 
   private
+
+  # Pagy 43 uses its own I18n and defaults to English.
+  def sync_pagy_locale
+    Pagy::I18n.locale = I18n.locale
+  end
 
   # Devise views live under app/views/users and render inside the auth layout.
   def layout_by_controller

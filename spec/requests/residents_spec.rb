@@ -74,6 +74,17 @@ RSpec.describe 'Residents', type: :request do
       expect(listed_resident_names).to all(eq('Filtro Ativo'))
     end
 
+    it 'renders the pagination as markup in pt-BR, not escaped text' do
+      sign_in manager
+      create_list(:resident, 11)
+
+      get residents_path
+
+      expect(response.body).to include('<nav class="pagy series-nav"')
+      expect(response.body).to include('aria-label="Páginas"')
+      expect(response.body).not_to include('&lt;nav')
+    end
+
     it 'does not show residents of another status when filtering' do
       sign_in manager
       create(:resident, full_name: 'Ativo Um', status: :active)

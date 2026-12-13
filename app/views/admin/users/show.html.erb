@@ -1,14 +1,73 @@
-<h1 class="text-2xl font-bold my-4"><%= @user.email %></h1>
+<div class="my-6 flex flex-wrap items-center justify-between gap-3">
+  <h1 class="text-2xl font-bold"><%= @user.profile&.full_name || @user.email %></h1>
+  <div class="flex flex-wrap gap-2">
+    <%= link_to edit_admin_user_path(@user), class: 'btn btn-primary' do %>
+      <span class="icon-[tabler--pencil] size-5"></span>
+      <%= t('.edit') %>
+    <% end %>
+    <%= link_to admin_users_path, class: 'btn btn-text' do %>
+      <span class="icon-[tabler--arrow-left] size-5"></span>
+      <%= t('.back') %>
+    <% end %>
+  </div>
+</div>
 
-<dl>
-  <dt><%= t('.full_name') %></dt>
-  <dd><%= @user.profile&.full_name %></dd>
+<div class="card shadow-base-300/10 shadow-md">
+  <div class="card-body gap-6">
+    <div class="flex items-center gap-4">
+      <div class="avatar avatar-placeholder">
+        <div class="bg-primary/20 text-primary rounded-field size-14 text-lg font-semibold">
+          <span><%= user_initials(@user) %></span>
+        </div>
+      </div>
+      <div>
+        <p class="text-lg font-semibold"><%= @user.profile&.full_name.presence || @user.email %></p>
+        <p class="text-base-content/60"><%= @user.email %></p>
+      </div>
+    </div>
 
-  <dt><%= t('.phone') %></dt>
-  <dd><%= @user.profile&.phone %></dd>
+    <dl class="grid gap-4 sm:grid-cols-2">
+      <div class="border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3">
+        <div class="avatar avatar-placeholder">
+          <div class="text-primary bg-primary/20 rounded-field size-11.5">
+            <span class="icon-[tabler--mail] size-6.5"></span>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <dt class="text-base-content/50 text-sm font-medium"><%= t('.email') %></dt>
+          <dd class="text-base-content font-semibold"><%= @user.email %></dd>
+        </div>
+      </div>
 
-  <dt><%= t('.roles') %></dt>
-  <dd><%= @user.roles.map(&:name).join(', ') %></dd>
-</dl>
+      <div class="border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3">
+        <div class="avatar avatar-placeholder">
+          <div class="text-success bg-success/20 rounded-field size-11.5">
+            <span class="icon-[tabler--phone] size-6.5"></span>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <dt class="text-base-content/50 text-sm font-medium"><%= t('.phone') %></dt>
+          <dd class="text-base-content font-semibold"><%= @user.profile&.phone.presence || '—' %></dd>
+        </div>
+      </div>
 
-<%= link_to t('.edit'), edit_admin_user_path(@user), class: 'btn btn-primary' %>
+      <div class="border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3 sm:col-span-2">
+        <div class="avatar avatar-placeholder">
+          <div class="text-warning bg-warning/20 rounded-field size-11.5">
+            <span class="icon-[tabler--shield-check] size-6.5"></span>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <dt class="text-base-content/50 text-sm font-medium"><%= t('.roles') %></dt>
+          <dd class="flex flex-wrap gap-1">
+            <% @user.roles.each do |role| %>
+              <span class="badge badge-soft badge-primary rounded-field">
+                <%= t("roles.#{role.name}", default: role.name.humanize) %>
+              </span>
+            <% end %>
+          </dd>
+        </div>
+      </div>
+    </dl>
+  </div>
+</div>

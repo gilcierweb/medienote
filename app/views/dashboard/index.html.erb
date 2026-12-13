@@ -1,3 +1,62 @@
-<h1 class="text-2xl font-bold my-4"><%= t('.title') %></h1>
+<div class="my-6">
+  <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
+  <p class="text-base-content/70"><%= t('.welcome', name: current_user.profile&.full_name || current_user.email) %></p>
+</div>
 
-<p><%= t('.welcome', name: current_user.profile&.full_name || current_user.email) %></p>
+<div class="card shadow-base-300/10 shadow-md">
+  <div class="card-body gap-4">
+    <h2 class="card-title text-lg"><%= t('.shortcuts') %></h2>
+
+    <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <%= link_to daily_records_path, class: 'border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3 hover:bg-base-200' do %>
+        <div class="avatar avatar-placeholder">
+          <div class="text-primary bg-primary/20 rounded-field size-11.5">
+            <span class="icon-[tabler--clipboard-list] size-6.5"></span>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-medium"><%= t('navigation.round') %></span>
+          <span class="text-base-content/60 text-sm"><%= t('.round_hint') %></span>
+        </div>
+      <% end %>
+
+      <%= link_to residents_path, class: 'border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3 hover:bg-base-200' do %>
+        <div class="avatar avatar-placeholder">
+          <div class="text-success bg-success/20 rounded-field size-11.5">
+            <span class="icon-[tabler--users] size-6.5"></span>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-medium"><%= t('navigation.residents') %></span>
+          <span class="text-base-content/60 text-sm"><%= t('.residents_hint') %></span>
+        </div>
+      <% end %>
+
+      <%= link_to devices_path, class: 'border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3 hover:bg-base-200' do %>
+        <div class="avatar avatar-placeholder">
+          <div class="text-warning bg-warning/20 rounded-field size-11.5">
+            <span class="icon-[tabler--device-tablet] size-6.5"></span>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-medium"><%= t('navigation.devices') %></span>
+          <span class="text-base-content/60 text-sm"><%= t('.devices_hint') %></span>
+        </div>
+      <% end %>
+
+      <% if can?(:read, Audited::Audit) %>
+        <%= link_to audits_path, class: 'border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3 hover:bg-base-200' do %>
+          <div class="avatar avatar-placeholder">
+            <div class="text-accent bg-accent/20 rounded-field size-11.5">
+              <span class="icon-[tabler--history] size-6.5"></span>
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-medium"><%= t('navigation.audits') %></span>
+            <span class="text-base-content/60 text-sm"><%= t('.audits_hint') %></span>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>

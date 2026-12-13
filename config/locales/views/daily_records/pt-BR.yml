@@ -8,6 +8,7 @@ pt-BR:
       edit: Editar
       view: Ver
       start: Iniciar
+      empty: Nenhum residente ativo para a ronda.
     show:
       recorded_on: Data do registro
       author: Autor
@@ -21,13 +22,20 @@ pt-BR:
       description: Descrição
       edit: Editar
       back: Voltar
+      summary: Resumo
+      observations: Observações
+      no_notes: Sem anotações.
+      no_incidents: Nenhuma intercorrência registrada.
     new:
       title: Novo registro diário
-      existing_record: Já existe um registro para este residente hoje. Abrindo o registro
-        existente.
+      back: Voltar à ronda
+      existing_record: Já existe um registro para este residente hoje. Abrindo o
+        registro existente.
     edit:
       title: Editar registro diário
+      back: Voltar à ronda
     form:
+      observations: Observações
       incidents: Intercorrências
       add_incident: Adicionar intercorrência
       save: Salvar

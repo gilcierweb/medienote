@@ -1,5 +1,9 @@
 pt-BR:
   audits:
+    actions:
+      create: Criação
+      update: Alteração
+      destroy: Exclusão
     index:
       title: Auditoria
       resource: Recurso
@@ -13,13 +17,17 @@ pt-BR:
       action: Ação
       comment: Comentário
       show: Ver
+      empty: Nenhum registro de auditoria encontrado.
     show:
       title: Detalhe da auditoria
+      summary: Registro
       resource: Recurso
       user: Usuário
       action: Ação
       comment: Comentário
       created_at: Data
+      changes: Alterações
+      no_changes: Nenhuma alteração registrada.
       attribute: Campo
       previous: Anterior
       current: Novo

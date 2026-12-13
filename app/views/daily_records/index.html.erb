@@ -1,19 +1,56 @@
-<h1 class="text-2xl font-bold my-4"><%= t('.title') %></h1>
+<div class="my-6 flex flex-wrap items-center justify-between gap-3">
+  <div>
+    <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
+    <p class="text-base-content/70"><%= t('.round_date', date: l(Date.current)) %></p>
+  </div>
+</div>
 
-<p class="my-2"><%= t('.round_date', date: l(Date.current)) %></p>
+<div class="card shadow-base-300/10 shadow-md">
+  <div class="card-body gap-4">
+    <% if @residents.any? %>
+      <ul id="round" class="flex flex-col gap-3">
+        <% @residents.each do |resident| %>
+          <% record = @records_by_resident[resident.id] %>
+          <li class="border-base-content/20 rounded-box flex flex-wrap items-center justify-between gap-3 border px-4 py-3">
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="avatar avatar-placeholder">
+                <div class="bg-base-content/10 rounded-field size-10">
+                  <span class="icon-[tabler--user] size-5"></span>
+                </div>
+              </div>
+              <span class="font-medium"><%= resident.full_name %></span>
+              <% if record %>
+                <span class="badge badge-soft rounded-field <%= daily_record_status_badge_class(record) %>">
+                  <%= enum_label(record, :status) %>
+                </span>
+              <% end %>
+            </div>
 
-<ul id="round" class="my-4">
-  <% @residents.each do |resident| %>
-    <% record = @records_by_resident[resident.id] %>
-    <li class="my-2 flex items-center gap-2">
-      <span><%= resident.full_name %></span>
-      <% if record %>
-        <span class="badge"><%= enum_label(record, :status) %></span>
-        <%= link_to t('.edit'), edit_daily_record_path(record), class: 'btn btn-sm' %>
-        <%= link_to t('.view'), daily_record_path(record), class: 'btn btn-sm' %>
-      <% else %>
-        <%= link_to t('.start'), new_daily_record_path(resident: resident.public_uuid), class: 'btn btn-sm btn-primary' %>
-      <% end %>
-    </li>
-  <% end %>
-</ul>
+            <div class="flex flex-wrap items-center gap-2">
+              <% if record %>
+                <%= link_to edit_daily_record_path(record), class: 'btn btn-soft btn-secondary btn-sm' do %>
+                  <span class="icon-[tabler--pencil] size-4"></span>
+                  <%= t('.edit') %>
+                <% end %>
+                <%= link_to daily_record_path(record), class: 'btn btn-text btn-sm' do %>
+                  <span class="icon-[tabler--eye] size-4"></span>
+                  <%= t('.view') %>
+                <% end %>
+              <% else %>
+                <%= link_to new_daily_record_path(resident: resident.public_uuid), class: 'btn btn-primary btn-sm' do %>
+                  <span class="icon-[tabler--player-play] size-4"></span>
+                  <%= t('.start') %>
+                <% end %>
+              <% end %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <div class="flex min-h-60 flex-col items-center justify-center gap-2 text-center">
+        <span class="icon-[tabler--users] size-8"></span>
+        <span><%= t('.empty') %></span>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,53 +1,92 @@
-<h1 class="text-2xl font-bold my-4"><%= t('.title', name: @resident.full_name) %></h1>
+<div class="my-6 flex flex-wrap items-start justify-between gap-3">
+  <div>
+    <h1 class="text-2xl font-bold"><%= t('.title', name: @resident.full_name) %></h1>
+    <p class="text-base-content/70"><%= t('.period', month: l(@month, format: :month)) %></p>
+  </div>
 
-<p class="my-2"><%= t('.period', month: l(@month, format: :month)) %></p>
-
-<% if @can_export %>
-  <%= button_to t('.export_pdf'), report_exports_path,
-                params: { report_export: { resident_id: @resident.public_uuid, month: @month.strftime('%Y-%m') } },
-                class: 'btn btn-primary my-4' %>
-<% end %>
-
-<% @daily_records.each do |record| %>
-  <article class="my-6 border p-4">
-    <h2 class="text-xl font-bold">
-      <%= l(record.recorded_on) %>
-      <span class="badge"><%= enum_label(record, :status) %></span>
-    </h2>
-
-    <p><%= t('.author') %>: <%= record.author.profile&.full_name || record.author.email %></p>
-
-    <p>
-      <%= t('.timestamps') %>:
-      <%= l(record.created_at) %>
-      <% if record.completed_at %>
-        | <%= t('.completed_at') %>: <%= l(record.completed_at) %>
+  <div class="flex flex-wrap items-center gap-2">
+    <% if @can_export %>
+      <%= button_to report_exports_path,
+                    params: { report_export: { resident_id: @resident.public_uuid, month: @month.strftime('%Y-%m') } },
+                    class: 'btn btn-primary' do %>
+        <span class="icon-[tabler--file-type-pdf] size-5"></span>
+        <%= t('.export_pdf') %>
       <% end %>
-    </p>
-
-    <% %i[appetite_status hydration_status hygiene_status sleep_status mood_status elimination_status].each do |attribute| %>
-      <p>
-        <strong><%= DailyRecord.human_attribute_name(attribute) %>:</strong>
-        <%= enum_label(record, attribute) %>
-      </p>
     <% end %>
-
-    <p><strong><%= t('.diaper_count') %>:</strong> <%= record.diaper_count %></p>
-
-    <p><strong><%= t('.general_notes') %>:</strong></p>
-    <%= simple_format(record.general_notes) %>
-
-    <% if record.daily_record_incidents.any? %>
-      <h3 class="font-bold"><%= t('.incidents') %></h3>
-      <ul>
-        <% record.daily_record_incidents.sort_by(&:occurred_at).each do |incident| %>
-          <li>
-            <%= l(incident.occurred_at, format: :default) %>
-            <%= enum_label(incident, :severity) %>
-            <%= incident.description %>
-          </li>
-        <% end %>
-      </ul>
+    <%= link_to resident_path(@resident), class: 'btn btn-text' do %>
+      <span class="icon-[tabler--arrow-left] size-5"></span>
+      <%= t('.back') %>
     <% end %>
-  </article>
+  </div>
+</div>
+
+<% if @daily_records.any? %>
+  <div class="flex flex-col gap-6">
+    <% @daily_records.each do |record| %>
+      <article class="card shadow-base-300/10 shadow-md">
+        <div class="card-body gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="card-title text-lg"><%= l(record.recorded_on) %></h2>
+            <span class="badge badge-soft rounded-field <%= daily_record_status_badge_class(record) %>">
+              <%= enum_label(record, :status) %>
+            </span>
+          </div>
+
+          <p class="text-base-content/60 text-sm">
+            <%= t('.author') %>: <%= record.author.profile&.full_name || record.author.email %>
+            · <%= t('.timestamps') %> <%= l(record.created_at) %>
+            <% if record.completed_at %>
+              · <%= t('.completed_at') %> <%= l(record.completed_at) %>
+            <% end %>
+          </p>
+
+          <dl class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            <% %i[appetite_status hydration_status hygiene_status sleep_status mood_status elimination_status].each do |attribute| %>
+              <div class="border-base-content/20 flex items-center justify-between gap-3 border-b pb-2">
+                <dt class="text-base-content/60 text-sm"><%= DailyRecord.human_attribute_name(attribute) %></dt>
+                <dd class="text-sm font-medium"><%= enum_label(record, attribute) %></dd>
+              </div>
+            <% end %>
+          </dl>
+
+          <p class="text-sm"><strong><%= t('.diaper_count') %>:</strong> <%= record.diaper_count %></p>
+
+          <div>
+            <p class="text-sm font-medium"><%= t('.general_notes') %>:</p>
+            <% if record.general_notes.present? %>
+              <div class="text-base-content/80 text-sm"><%= simple_format(record.general_notes) %></div>
+            <% else %>
+              <p class="text-base-content/60 text-sm"><%= t('.no_notes') %></p>
+            <% end %>
+          </div>
+
+          <% if record.daily_record_incidents.any? %>
+            <div>
+              <p class="text-sm font-medium"><%= t('.incidents') %>:</p>
+              <ul class="mt-2 flex flex-col gap-2">
+                <% record.daily_record_incidents.sort_by(&:occurred_at).each do |incident| %>
+                  <li class="border-base-content/20 rounded-box flex flex-wrap items-center gap-2 border px-3 py-2 text-sm">
+                    <span class="text-base-content/70"><%= l(incident.occurred_at, format: :default) %></span>
+                    <span class="badge badge-soft rounded-field <%= incident_severity_badge_class(incident) %>">
+                      <%= enum_label(incident, :severity) %>
+                    </span>
+                    <span><%= incident.description %></span>
+                  </li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+        </div>
+      </article>
+    <% end %>
+  </div>
+<% else %>
+  <div class="card shadow-base-300/10 shadow-md">
+    <div class="card-body">
+      <div class="flex min-h-60 flex-col items-center justify-center gap-2 text-center">
+        <span class="icon-[tabler--clipboard-off] size-8"></span>
+        <span><%= t('.empty') %></span>
+      </div>
+    </div>
+  </div>
 <% end %>

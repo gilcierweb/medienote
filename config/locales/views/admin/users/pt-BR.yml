@@ -9,19 +9,28 @@ pt-BR:
         full_name: Nome
         role: Perfil
         show: Ver
+        edit: Editar
+        empty: Nenhuma conta de usuário encontrada.
       show:
+        email: Email
         full_name: Nome
         phone: Telefone
         roles: Perfis
         edit: Editar
+        back: Voltar
       new:
         title: Nova conta
+        back: Voltar
       edit:
         title: Editar conta
+        back: Voltar
       create:
         success: Conta criada.
       update:
         success: Conta atualizada.
       form:
+        credentials: Acesso
+        profile: Perfil
         role: Perfil
         submit: Salvar
+        cancel: Cancelar

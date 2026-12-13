@@ -1,34 +1,39 @@
-<div class="my-4 border p-2" data-nested-form-target="row">
+<div class="border-base-content/20 rounded-box border p-4" data-nested-form-target="row">
   <%= form.hidden_field :id %>
 
-  <div class="my-2">
-    <%= form.label :occurred_at, class: 'label-text' %>
-    <%= form.datetime_local_field :occurred_at, class: 'input' %>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <%= form.label :occurred_at, class: 'label-text' %>
+      <%= form.datetime_local_field :occurred_at, class: 'input w-full' %>
+    </div>
+
+    <div>
+      <%= form.label :severity, class: 'label-text' %>
+      <%= form.select :severity,
+                      DailyRecordIncident.severities.keys.map { |severity|
+                        [t("activerecord.enums.daily_record_incident.severity.#{severity}"), severity]
+                      },
+                      {},
+                      class: 'select w-full' %>
+    </div>
   </div>
 
-  <div class="my-2">
-    <%= form.label :severity, class: 'label-text' %>
-    <%= form.select :severity,
-                    DailyRecordIncident.severities.keys.map { |severity|
-                      [t("activerecord.enums.daily_record_incident.severity.#{severity}"), severity]
-                    },
-                    {},
-                    class: 'select' %>
-  </div>
-
-  <div class="my-2">
+  <div class="mt-4">
     <%= form.label :description, class: 'label-text' %>
-    <%= form.text_area :description, maxlength: 10_000, class: 'textarea' %>
+    <%= form.text_area :description, maxlength: 10_000, class: 'textarea w-full' %>
   </div>
 
-  <% if form.object.persisted? %>
-    <label class="label-text">
-      <%= form.check_box :_destroy %>
-      <%= t('.remove') %>
-    </label>
-  <% else %>
-    <button type="button" class="btn btn-sm" data-action="nested-form#remove">
-      <%= t('.remove') %>
-    </button>
-  <% end %>
+  <div class="mt-4">
+    <% if form.object.persisted? %>
+      <label class="label-text flex items-center gap-2">
+        <%= form.check_box :_destroy, class: 'checkbox checkbox-sm' %>
+        <%= t('.remove') %>
+      </label>
+    <% else %>
+      <button type="button" class="btn btn-text btn-error btn-sm" data-action="nested-form#remove">
+        <span class="icon-[tabler--trash] size-4"></span>
+        <%= t('.remove') %>
+      </button>
+    <% end %>
+  </div>
 </div>

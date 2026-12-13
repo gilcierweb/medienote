@@ -33,10 +33,13 @@ pt-BR:
       back: Voltar
     new:
       title: Novo residente
+      back: Voltar
     edit:
       title: Editar residente
+      back: Voltar
     form:
       submit: Salvar
+      cancel: Cancelar
     create:
       success: Residente criado.
     update:
