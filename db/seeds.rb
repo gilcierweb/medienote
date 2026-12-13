@@ -104,7 +104,8 @@ residents.select(&:active?).each do |resident|
   end
 end
 
-# Allergies and prescriptions for part of the active residents (deterministic gating keeps re-runs idempotent).
+# Allergies and prescriptions for part of the active residents (deterministic
+# gating keeps re-runs idempotent; every enrichment is guarded by its state).
 allergy_substances = [ 'Penicilina', 'Dipirona', 'Látex', 'Sulfa', 'AAS' ]
 medication_catalog = [
   { name: 'Losartana', dose: '50 mg', route: :oral, times: [ '08:00' ] },
@@ -113,6 +114,7 @@ medication_catalog = [
   { name: 'Insulina NPH', dose: '10 UI', route: :subcutaneous, times: [ '07:00', '19:00' ] },
   { name: 'Omeprazol', dose: '20 mg', route: :oral, times: [ '07:00' ] }
 ]
+administration_reasons = [ 'Recusou a medicação', 'Paciente em jejum para exame', 'Pressão arterial baixa' ]
 
 residents.select(&:active?).each_with_index do |resident, index|
   if (index % 3).zero? && resident.allergies.empty?
@@ -121,34 +123,68 @@ residents.select(&:active?).each_with_index do |resident, index|
                                reaction: Faker::Lorem.word)
   end
 
-  next unless (index % 2).zero? && resident.medication_prescriptions.empty?
+  next unless (index % 2).zero?
 
-  medication = medication_catalog.sample
-  prescription = resident.medication_prescriptions.new(
-    prescribed_by: team[:nurse].sample,
-    name: medication[:name],
-    dose: medication[:dose],
-    route: medication[:route],
-    frequency: :scheduled,
-    starts_on: rand(1..30).days.ago.to_date,
-    source_document: 'Prescrição médica transcrita pela enfermagem'
-  )
-  medication[:times].each { |time| prescription.schedules.build(time_of_day: time) }
-  prescription.save!
-end
+  if resident.medication_prescriptions.empty?
+    medication = medication_catalog.sample
+    sos = (index % 10).zero?
+    prescription = resident.medication_prescriptions.new(
+      prescribed_by: team[:nurse].sample,
+      name: medication[:name],
+      dose: medication[:dose],
+      route: medication[:route],
+      frequency: sos ? :as_needed : :scheduled,
+      high_alert: (index % 10).zero?,
+      starts_on: rand(1..30).days.ago.to_date,
+      source_document: 'Prescrição médica transcrita pela enfermagem'
+    )
+    medication[:times].each { |time| prescription.schedules.build(time_of_day: time) } unless sos
+    prescription.save!
+  end
 
-# One administered dose per prescription, at its first schedule time.
-MedicationPrescription.includes(:schedules).find_each do |prescription|
-  next if prescription.schedules.empty? || prescription.administrations.exists?
+  prescription = resident.medication_prescriptions.order(:id).first
+  next if prescription.nil?
 
-  time = prescription.schedules.minimum(:time_of_day)
-  scheduled_at = Time.zone.yesterday.change(hour: time.hour, min: time.min)
-  prescription.administrations.create!(
-    administered_by: team[:nurse].sample,
-    scheduled_at: scheduled_at,
-    administered_at: scheduled_at + 10.minutes,
-    status: :administered
-  )
+  prescription.update!(high_alert: true) if index % 10 == 0 && !prescription.high_alert?
+
+  unless prescription.administrations.exists?
+    time = prescription.schedules.minimum(:time_of_day)
+    scheduled_at = Time.zone.yesterday.change(hour: time ? time.hour : 10, min: time ? time.min : 0)
+    allergy_conflict = resident.allergies.any? { |allergy| prescription.name.downcase.include?(allergy.substance.downcase) }
+    reason = if allergy_conflict
+               'Prescrita após avaliação médica'
+    elsif prescription.as_needed?
+               'Administrada por queixa clínica'
+    end
+    prescription.administrations.create!(
+      administered_by: team[:nurse].sample,
+      scheduled_at: scheduled_at,
+      administered_at: scheduled_at + (index % 4 == 0 ? 75.minutes : 10.minutes),
+      status: :administered,
+      reason: reason
+    )
+  end
+
+  administration = prescription.administrations.order(:scheduled_at).first
+  if index % 3 == 0 && !administration.second_checked?
+    checker = (team[:nurse] + team[:manager]).find { |user| user != administration.administered_by }
+    administration.update!(second_check_by: checker, second_checked_at: administration.administered_at + 5.minutes) if checker
+  end
+
+  if index % 4 == 2 && !prescription.administrations.exists?(status: :refused)
+    prescription.administrations.create!(
+      administered_by: team[:caregiver].sample,
+      scheduled_at: administration.scheduled_at + 6.hours,
+      administered_at: administration.scheduled_at + 6.hours + 5.minutes,
+      status: :refused,
+      reason: administration_reasons.sample
+    )
+  end
+
+  next unless index % 7 == 0 && prescription.active?
+
+  prescription.update!(discontinued_at: 2.days.ago, discontinued_by: team[:manager].sample,
+                       discontinued_reason: 'Suspensa pela enfermagem')
 end
 
 # One registered device per clinical user, a few of them revoked.
@@ -179,5 +215,5 @@ puts 'Seeds concluídos:'
 puts "  Usuários:    #{User.count} (#{User.with_role(:manager).count} gestores, #{User.with_role(:nurse).count} enfermeiros, #{User.with_role(:caregiver).count} cuidadores)"
 puts "  Residentes:  #{Resident.count} (#{Resident.active.count} ativos)"
 puts "  Registros:   #{DailyRecord.count} diários, #{DailyRecordIncident.count} incidentes, #{Device.count} dispositivos"
-puts "  Medicação:   #{MedicationPrescription.count} prescrições, #{MedicationSchedule.count} horários, #{MedicationAdministration.count} administrações, #{ResidentAllergy.count} alergias"
+puts "  Medicação:   #{MedicationPrescription.count} prescrições (#{MedicationPrescription.where(high_alert: true).count} alta vigilância), #{MedicationSchedule.count} horários, #{MedicationAdministration.count} administrações (#{MedicationAdministration.where.not(second_check_by_id: nil).count} duplas checagens), #{ResidentAllergy.count} alergias"
 puts "  Exportações: #{ReportExport.count} relatórios"
