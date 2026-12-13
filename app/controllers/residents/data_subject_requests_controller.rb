@@ -9,6 +9,7 @@ module Residents
       @requests = @resident.data_subject_requests.includes(:handled_by).order(received_at: :desc, id: :desc)
       @consents = @resident.consents.includes(:granted_by).order(granted_at: :desc, id: :desc)
       @consent = Consent.new
+      @inventory_rows = ResidentDataInventory.new(@resident).rows
     end
 
     def new

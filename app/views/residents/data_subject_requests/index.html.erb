@@ -127,3 +127,42 @@
     <% end %>
   </div>
 </div>
+
+<div class="rounded-box shadow-base-300/10 bg-base-100 mt-6 shadow-md">
+  <div class="p-4">
+    <h2 class="card-title text-xl">
+      <span class="icon-[tabler--database] size-5"></span>
+      <%= t('.inventory.title') %>
+    </h2>
+    <p class="text-base-content/60 text-sm"><%= t('.inventory.subtitle') %></p>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="table">
+      <thead>
+        <tr>
+          <th><%= t('.inventory.data') %></th>
+          <th><%= t('.inventory.where') %></th>
+          <th><%= t('.inventory.purpose') %></th>
+          <th><%= t('.inventory.retention') %></th>
+          <th><%= t('.inventory.records') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @inventory_rows.each do |row| %>
+          <tr>
+            <td class="font-medium"><%= t(".inventory.rows.#{row.key}.name") %></td>
+            <td class="text-base-content/60"><%= t(".inventory.rows.#{row.key}.where") %></td>
+            <td><%= t(".inventory.rows.#{row.key}.purpose") %></td>
+            <td>
+              <span class="badge badge-soft rounded-field <%= row.configurable_retention? ? 'badge-warning' : 'badge-info' %>">
+                <%= t(".inventory.retentions.#{row.retention}") %>
+              </span>
+            </td>
+            <td><%= row.count %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

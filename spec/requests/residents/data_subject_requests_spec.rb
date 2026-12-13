@@ -19,6 +19,16 @@ RSpec.describe 'Residents::DataSubjectRequests', type: :request do
       expect(response.body).to include('Foto')
     end
 
+    it 'shows the data inventory of the resident' do
+      sign_in manager
+      create(:daily_record, resident: resident)
+
+      get resident_data_subject_requests_path(resident)
+
+      expect(response.body).to include('Inventário de dados')
+      expect(response.body).to include('Registros diários e aditivos')
+    end
+
     it 'denies a nurse' do
       sign_in nurse
 

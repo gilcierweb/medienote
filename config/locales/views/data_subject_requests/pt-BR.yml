@@ -21,6 +21,50 @@ pt-BR:
         status: Situação
         actions: Ações
         view: Ver
+        inventory:
+          title: Inventário de dados
+          subtitle: O que existe deste residente, onde fica, para quê e por quanto tempo.
+          data: Dado
+          where: Onde
+          purpose: Finalidade
+          retention: Retenção
+          records: Registros
+          retentions:
+            kept: Mantido (guarda legal)
+            configurable: Configurável por ambiente
+          rows:
+            daily_records:
+              name: Registros diários e aditivos
+              where: Banco de dados (daily_records, daily_record_addenda)
+              purpose: Cuidado ao residente
+            incidents:
+              name: Intercorrências
+              where: Banco de dados (daily_record_incidents)
+              purpose: Cuidado ao residente
+            medication_prescriptions:
+              name: Prescrições de medicamentos
+              where: Banco de dados (medication_prescriptions)
+              purpose: Cuidado ao residente
+            medication_administrations:
+              name: Administrações de medicamentos
+              where: Banco de dados (medication_administrations)
+              purpose: Cuidado ao residente
+            allergies:
+              name: Alergias
+              where: Banco de dados (resident_allergies)
+              purpose: Segurança do cuidado
+            report_exports:
+              name: Relatórios em PDF
+              where: Armazenamento de arquivos (report_exports)
+              purpose: Relatórios e portabilidade
+            consents:
+              name: Consentimentos
+              where: Banco de dados (consents)
+              purpose: Finalidades acessórias (foto, família, pesquisa)
+            data_subject_requests:
+              name: Pedidos de titular
+              where: Banco de dados (data_subject_requests)
+              purpose: Direitos do titular
       new:
         title: Novo pedido de titular
         back: Voltar
