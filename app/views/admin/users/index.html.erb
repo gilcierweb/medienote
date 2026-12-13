@@ -6,51 +6,49 @@
   <% end %>
 </div>
 
-<div class="card shadow-base-300/10 shadow-md">
-  <div class="card-body gap-4">
-    <% if @users.any? %>
-      <div class="overflow-x-auto">
-        <table class="table">
-          <thead>
+<div class="rounded-box shadow-base-300/10 bg-base-100 w-full pb-2 shadow-md">
+  <% if @users.any? %>
+    <div class="overflow-x-auto">
+      <table class="table">
+        <thead>
+          <tr>
+            <th><%= t('.email') %></th>
+            <th><%= t('.full_name') %></th>
+            <th><%= t('.role') %></th>
+            <th class="text-end"><span class="sr-only"><%= t('.show') %></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @users.each do |user| %>
             <tr>
-              <th><%= t('.email') %></th>
-              <th><%= t('.full_name') %></th>
-              <th><%= t('.role') %></th>
-              <th class="text-end"><span class="sr-only"><%= t('.show') %></span></th>
+              <td><%= user.email %></td>
+              <td><%= user.profile&.full_name %></td>
+              <td>
+                <div class="flex flex-wrap gap-1">
+                  <% user.roles.each do |role| %>
+                    <span class="badge badge-soft badge-primary rounded-field">
+                      <%= t("roles.#{role.name}", default: role.name.humanize) %>
+                    </span>
+                  <% end %>
+                </div>
+              </td>
+              <td class="text-end">
+                <%= link_to admin_user_path(user), class: 'btn btn-circle btn-text btn-sm', aria: { label: t('.show') } do %>
+                  <span class="icon-[tabler--eye] size-5"></span>
+                <% end %>
+                <%= link_to edit_admin_user_path(user), class: 'btn btn-circle btn-text btn-sm', aria: { label: t('.edit') } do %>
+                  <span class="icon-[tabler--pencil] size-5"></span>
+                <% end %>
+              </td>
             </tr>
-          </thead>
-          <tbody>
-            <% @users.each do |user| %>
-              <tr>
-                <td><%= user.email %></td>
-                <td><%= user.profile&.full_name %></td>
-                <td>
-                  <div class="flex flex-wrap gap-1">
-                    <% user.roles.each do |role| %>
-                      <span class="badge badge-soft badge-primary rounded-field">
-                        <%= t("roles.#{role.name}", default: role.name.humanize) %>
-                      </span>
-                    <% end %>
-                  </div>
-                </td>
-                <td class="text-end">
-                  <%= link_to admin_user_path(user), class: 'btn btn-circle btn-text btn-sm', aria: { label: t('.show') } do %>
-                    <span class="icon-[tabler--eye] size-5"></span>
-                  <% end %>
-                  <%= link_to edit_admin_user_path(user), class: 'btn btn-circle btn-text btn-sm', aria: { label: t('.edit') } do %>
-                    <span class="icon-[tabler--pencil] size-5"></span>
-                  <% end %>
-                </td>
-              </tr>
-            <% end %>
-          </tbody>
-        </table>
-      </div>
-    <% else %>
-      <div class="flex min-h-60 flex-col items-center justify-center gap-2 text-center">
-        <span class="icon-[tabler--users-group] size-8"></span>
-        <span><%= t('.empty') %></span>
-      </div>
-    <% end %>
-  </div>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="flex min-h-60 flex-col items-center justify-center gap-2 p-6 text-center">
+      <span class="icon-[tabler--users-group] size-8"></span>
+      <span><%= t('.empty') %></span>
+    </div>
+  <% end %>
 </div>

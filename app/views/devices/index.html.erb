@@ -14,55 +14,53 @@
   </div>
 </div>
 
-<div class="card shadow-base-300/10 shadow-md">
-  <div class="card-body gap-6">
-    <p class="text-base-content/80"><%= t('.description') %></p>
+<p class="text-base-content/80 mb-4"><%= t('.description') %></p>
 
-    <% if @devices.any? %>
-      <div class="overflow-x-auto">
-        <table class="table">
-          <thead>
+<div class="rounded-box shadow-base-300/10 bg-base-100 w-full pb-2 shadow-md">
+  <% if @devices.any? %>
+    <div class="overflow-x-auto">
+      <table class="table">
+        <thead>
+          <tr>
+            <th><%= t('.device') %></th>
+            <th><%= t('.user') %></th>
+            <th><%= t('.expires_at') %></th>
+            <th><%= t('.status') %></th>
+            <th class="text-end"><span class="sr-only"><%= t('.actions') %></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @devices.each do |device| %>
             <tr>
-              <th><%= t('.device') %></th>
-              <th><%= t('.user') %></th>
-              <th><%= t('.expires_at') %></th>
-              <th><%= t('.status') %></th>
-              <th class="text-end"><span class="sr-only"><%= t('.actions') %></span></th>
+              <td class="font-mono text-sm"><%= device.device_id %></td>
+              <td><%= device.user.email %></td>
+              <td class="whitespace-nowrap"><%= l(device.expires_at, format: :short) %></td>
+              <td>
+                <% if device.revoked? %>
+                  <span class="badge badge-soft badge-error rounded-field"><%= t('.revoked') %></span>
+                <% elsif device.expires_at.past? %>
+                  <span class="badge badge-soft badge-warning rounded-field"><%= t('.expired') %></span>
+                <% else %>
+                  <span class="badge badge-soft badge-success rounded-field"><%= t('.active') %></span>
+                <% end %>
+              </td>
+              <td class="text-end">
+                <% unless device.revoked? %>
+                  <%= button_to device_path(device), method: :delete, class: 'btn btn-text btn-error btn-sm' do %>
+                    <span class="icon-[tabler--trash] size-4"></span>
+                    <%= t('.revoke') %>
+                  <% end %>
+                <% end %>
+              </td>
             </tr>
-          </thead>
-          <tbody>
-            <% @devices.each do |device| %>
-              <tr>
-                <td class="font-mono text-sm"><%= device.device_id %></td>
-                <td><%= device.user.email %></td>
-                <td class="whitespace-nowrap"><%= l(device.expires_at, format: :short) %></td>
-                <td>
-                  <% if device.revoked? %>
-                    <span class="badge badge-soft badge-error rounded-field"><%= t('.revoked') %></span>
-                  <% elsif device.expires_at.past? %>
-                    <span class="badge badge-soft badge-warning rounded-field"><%= t('.expired') %></span>
-                  <% else %>
-                    <span class="badge badge-soft badge-success rounded-field"><%= t('.active') %></span>
-                  <% end %>
-                </td>
-                <td class="text-end">
-                  <% unless device.revoked? %>
-                    <%= button_to device_path(device), method: :delete, class: 'btn btn-text btn-error btn-sm' do %>
-                      <span class="icon-[tabler--trash] size-4"></span>
-                      <%= t('.revoke') %>
-                    <% end %>
-                  <% end %>
-                </td>
-              </tr>
-            <% end %>
-          </tbody>
-        </table>
-      </div>
-    <% else %>
-      <div class="flex min-h-60 flex-col items-center justify-center gap-2 text-center">
-        <span class="icon-[tabler--device-tablet-off] size-8"></span>
-        <span><%= t('.none') %></span>
-      </div>
-    <% end %>
-  </div>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="flex min-h-60 flex-col items-center justify-center gap-2 p-6 text-center">
+      <span class="icon-[tabler--device-tablet-off] size-8"></span>
+      <span><%= t('.none') %></span>
+    </div>
+  <% end %>
 </div>

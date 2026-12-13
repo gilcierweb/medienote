@@ -110,37 +110,35 @@
   </div>
 </div>
 
-<div class="card shadow-base-300/10 shadow-md">
-  <div class="card-body gap-4">
-    <h2 class="card-title text-xl"><%= t('.incidents') %></h2>
+<div class="rounded-box shadow-base-300/10 bg-base-100 w-full pb-2 shadow-md">
+  <h2 class="px-6 pt-6 text-xl font-semibold"><%= t('.incidents') %></h2>
 
-    <% if @daily_record.daily_record_incidents.any? %>
-      <div class="overflow-x-auto">
-        <table class="table">
-          <thead>
+  <% if @daily_record.daily_record_incidents.any? %>
+    <div class="mt-2 overflow-x-auto">
+      <table class="table">
+        <thead>
+          <tr>
+            <th><%= t('.occurred_at') %></th>
+            <th><%= t('.severity') %></th>
+            <th><%= t('.description') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @daily_record.daily_record_incidents.sort_by(&:occurred_at).each do |incident| %>
             <tr>
-              <th><%= t('.occurred_at') %></th>
-              <th><%= t('.severity') %></th>
-              <th><%= t('.description') %></th>
+              <td><%= l(incident.occurred_at, format: :default) %></td>
+              <td>
+                <span class="badge badge-soft rounded-field <%= incident_severity_badge_class(incident) %>">
+                  <%= enum_label(incident, :severity) %>
+                </span>
+              </td>
+              <td><%= incident.description %></td>
             </tr>
-          </thead>
-          <tbody>
-            <% @daily_record.daily_record_incidents.sort_by(&:occurred_at).each do |incident| %>
-              <tr>
-                <td><%= l(incident.occurred_at, format: :default) %></td>
-                <td>
-                  <span class="badge badge-soft rounded-field <%= incident_severity_badge_class(incident) %>">
-                    <%= enum_label(incident, :severity) %>
-                  </span>
-                </td>
-                <td><%= incident.description %></td>
-              </tr>
-            <% end %>
-          </tbody>
-        </table>
-      </div>
-    <% else %>
-      <p class="text-base-content/60"><%= t('.no_incidents') %></p>
-    <% end %>
-  </div>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="text-base-content/60 px-6 py-3"><%= t('.no_incidents') %></p>
+  <% end %>
 </div>

@@ -8,7 +8,7 @@
 </div>
 
 <div class="card shadow-base-300/10 mb-6 shadow-md">
-  <div class="card-body gap-6">
+  <div class="card-body">
     <%= form_with url: residents_path, method: :get, class: 'flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between' do |form| %>
       <%= form.select :status,
                       Resident.statuses.keys.map { |status| [t("residents.statuses.#{status}"), status] },
@@ -24,73 +24,75 @@
         <%= form.submit t('.filter'), class: 'btn btn-soft btn-secondary' %>
       </div>
     <% end %>
-
-    <% if @residents.any? %>
-      <div class="overflow-x-auto">
-        <table id="residents" class="table">
-          <thead>
-            <tr>
-              <th><%= t('.resident') %></th>
-              <th><%= Resident.human_attribute_name(:status) %></th>
-              <th><%= Resident.human_attribute_name(:admission_on) %></th>
-              <th class="text-end"><%= t('.actions') %></th>
-            </tr>
-          </thead>
-          <tbody>
-            <% @residents.each do |resident| %>
-              <tr>
-                <td>
-                  <div class="flex items-center gap-3">
-                    <div class="avatar <%= 'avatar-placeholder' unless resident.photo.attached? %>">
-                      <div class="bg-base-content/10 rounded-field size-10">
-                        <% if resident.photo.attached? %>
-                          <img src="<%= resident_photo_path(resident) %>" alt="<%= t('.photo_alt', name: resident.full_name) %>">
-                        <% else %>
-                          <span class="icon-[tabler--user] size-5"></span>
-                        <% end %>
-                      </div>
-                    </div>
-                    <div>
-                      <%= link_to resident.full_name, resident_path(resident), class: 'resident-name font-medium' %>
-                      <div class="text-sm opacity-50">
-                        <%= resident.room_number.present? ? "#{Resident.human_attribute_name(:room_number)} #{resident.room_number}" : t('.no_room') %>
-                      </div>
-                    </div>
-                  </div>
-                </td>
-                <td>
-                  <span class="badge badge-soft rounded-field <%= resident_status_badge_class(resident) %>">
-                    <%= t("residents.statuses.#{resident.status}") %>
-                  </span>
-                </td>
-                <td><%= l(resident.admission_on, format: :default) if resident.admission_on %></td>
-                <td class="text-end">
-                  <div class="flex justify-end">
-                    <%= link_to resident_path(resident), class: 'btn btn-circle btn-text btn-sm', aria: { label: t('.view') } do %>
-                      <span class="icon-[tabler--eye] size-5"></span>
-                    <% end %>
-                    <%= link_to edit_resident_path(resident), class: 'btn btn-circle btn-text btn-sm', aria: { label: t('.edit') } do %>
-                      <span class="icon-[tabler--pencil] size-5"></span>
-                    <% end %>
-                  </div>
-                </td>
-              </tr>
-            <% end %>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="text-base-content/80 text-sm">
-          <%= t('.showing', from: @pagy.from, to: @pagy.to, count: @pagy.count) %>
-        </div>
-        <%== @pagy.series_nav %>
-      </div>
-    <% else %>
-      <div class="flex min-h-60 flex-col items-center justify-center gap-2 text-center">
-        <span class="icon-[tabler--users] size-8"></span>
-        <span><%= t('.empty') %></span>
-      </div>
-    <% end %>
   </div>
+</div>
+
+<div class="rounded-box shadow-base-300/10 bg-base-100 w-full pb-2 shadow-md">
+  <% if @residents.any? %>
+    <div class="overflow-x-auto">
+      <table id="residents" class="table">
+        <thead>
+          <tr>
+            <th><%= t('.resident') %></th>
+            <th><%= Resident.human_attribute_name(:status) %></th>
+            <th><%= Resident.human_attribute_name(:admission_on) %></th>
+            <th class="text-end"><%= t('.actions') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @residents.each do |resident| %>
+            <tr>
+              <td>
+                <div class="flex items-center gap-3">
+                  <div class="avatar <%= 'avatar-placeholder' unless resident.photo.attached? %>">
+                    <div class="bg-base-content/10 rounded-field size-10">
+                      <% if resident.photo.attached? %>
+                        <img src="<%= resident_photo_path(resident) %>" alt="<%= t('.photo_alt', name: resident.full_name) %>">
+                      <% else %>
+                        <span class="icon-[tabler--user] size-5"></span>
+                      <% end %>
+                    </div>
+                  </div>
+                  <div>
+                    <%= link_to resident.full_name, resident_path(resident), class: 'resident-name font-medium' %>
+                    <div class="text-sm opacity-50">
+                      <%= resident.room_number.present? ? "#{Resident.human_attribute_name(:room_number)} #{resident.room_number}" : t('.no_room') %>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="badge badge-soft rounded-field <%= resident_status_badge_class(resident) %>">
+                  <%= t("residents.statuses.#{resident.status}") %>
+                </span>
+              </td>
+              <td><%= l(resident.admission_on, format: :default) if resident.admission_on %></td>
+              <td class="text-end">
+                <div class="flex justify-end">
+                  <%= link_to resident_path(resident), class: 'btn btn-circle btn-text btn-sm', aria: { label: t('.view') } do %>
+                    <span class="icon-[tabler--eye] size-5"></span>
+                  <% end %>
+                  <%= link_to edit_resident_path(resident), class: 'btn btn-circle btn-text btn-sm', aria: { label: t('.edit') } do %>
+                    <span class="icon-[tabler--pencil] size-5"></span>
+                  <% end %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2">
+      <div class="text-base-content/80 text-sm">
+        <%= t('.showing', from: @pagy.from, to: @pagy.to, count: @pagy.count) %>
+      </div>
+      <%== @pagy.series_nav %>
+    </div>
+  <% else %>
+    <div class="flex min-h-60 flex-col items-center justify-center gap-2 p-6 text-center">
+      <span class="icon-[tabler--users] size-8"></span>
+      <span><%= t('.empty') %></span>
+    </div>
+  <% end %>
 </div>

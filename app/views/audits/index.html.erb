@@ -36,52 +36,50 @@
   </div>
 </div>
 
-<div class="card shadow-base-300/10 shadow-md">
-  <div class="card-body gap-4">
-    <% if @audits.any? %>
-      <div class="overflow-x-auto">
-        <table class="table">
-          <thead>
+<div class="rounded-box shadow-base-300/10 bg-base-100 w-full pb-2 shadow-md">
+  <% if @audits.any? %>
+    <div class="overflow-x-auto">
+      <table class="table">
+        <thead>
+          <tr>
+            <th><%= t('.created_at') %></th>
+            <th><%= t('.user') %></th>
+            <th><%= t('.resource') %></th>
+            <th><%= t('.action') %></th>
+            <th><%= t('.comment') %></th>
+            <th class="text-end"><span class="sr-only"><%= t('.show') %></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @audits.each do |audit| %>
             <tr>
-              <th><%= t('.created_at') %></th>
-              <th><%= t('.user') %></th>
-              <th><%= t('.resource') %></th>
-              <th><%= t('.action') %></th>
-              <th><%= t('.comment') %></th>
-              <th class="text-end"><span class="sr-only"><%= t('.show') %></span></th>
+              <td class="whitespace-nowrap"><%= l(audit.created_at, format: :default) %></td>
+              <td><%= audit.user&.email %></td>
+              <td><%= audit.auditable_type %></td>
+              <td>
+                <span class="badge badge-soft rounded-field <%= audit_action_badge_class(audit) %>">
+                  <%= audit_action_label(audit) %>
+                </span>
+              </td>
+              <td class="max-w-xs truncate"><%= audit.comment %></td>
+              <td class="text-end">
+                <%= link_to audit_path(audit), class: 'btn btn-circle btn-text btn-sm', aria: { label: t('.show') } do %>
+                  <span class="icon-[tabler--eye] size-5"></span>
+                <% end %>
+              </td>
             </tr>
-          </thead>
-          <tbody>
-            <% @audits.each do |audit| %>
-              <tr>
-                <td class="whitespace-nowrap"><%= l(audit.created_at, format: :default) %></td>
-                <td><%= audit.user&.email %></td>
-                <td><%= audit.auditable_type %></td>
-                <td>
-                  <span class="badge badge-soft rounded-field <%= audit_action_badge_class(audit) %>">
-                    <%= audit_action_label(audit) %>
-                  </span>
-                </td>
-                <td class="max-w-xs truncate"><%= audit.comment %></td>
-                <td class="text-end">
-                  <%= link_to audit_path(audit), class: 'btn btn-circle btn-text btn-sm', aria: { label: t('.show') } do %>
-                    <span class="icon-[tabler--eye] size-5"></span>
-                  <% end %>
-                </td>
-              </tr>
-            <% end %>
-          </tbody>
-        </table>
-      </div>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <%== @pagy.series_nav %>
-      </div>
-    <% else %>
-      <div class="flex min-h-60 flex-col items-center justify-center gap-2 text-center">
-        <span class="icon-[tabler--history] size-8"></span>
-        <span><%= t('.empty') %></span>
-      </div>
-    <% end %>
-  </div>
+    <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2">
+      <%== @pagy.series_nav %>
+    </div>
+  <% else %>
+    <div class="flex min-h-60 flex-col items-center justify-center gap-2 p-6 text-center">
+      <span class="icon-[tabler--history] size-8"></span>
+      <span><%= t('.empty') %></span>
+    </div>
+  <% end %>
 </div>

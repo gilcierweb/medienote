@@ -40,35 +40,33 @@
     </div>
   </div>
 
-  <div class="card shadow-base-300/10 shadow-md xl:col-span-2">
-    <div class="card-body gap-4">
-      <h2 class="card-title text-xl"><%= t('.changes') %></h2>
+  <div class="rounded-box shadow-base-300/10 bg-base-100 w-full pb-2 shadow-md xl:col-span-2">
+    <h2 class="px-6 pt-6 text-xl font-semibold"><%= t('.changes') %></h2>
 
-      <% if @audit.audited_changes.any? %>
-        <div class="overflow-x-auto">
-          <table class="table">
-            <thead>
+    <% if @audit.audited_changes.any? %>
+      <div class="mt-2 overflow-x-auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th><%= t('.attribute') %></th>
+              <th><%= t('.previous') %></th>
+              <th><%= t('.current') %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @audit.audited_changes.each do |attribute, change| %>
+              <% previous_value, current_value = change.is_a?(Array) ? change : [nil, change] %>
               <tr>
-                <th><%= t('.attribute') %></th>
-                <th><%= t('.previous') %></th>
-                <th><%= t('.current') %></th>
+                <td class="font-medium"><%= attribute %></td>
+                <td class="text-base-content/60"><%= previous_value.presence || '—' %></td>
+                <td><%= current_value.presence || '—' %></td>
               </tr>
-            </thead>
-            <tbody>
-              <% @audit.audited_changes.each do |attribute, change| %>
-                <% previous_value, current_value = change.is_a?(Array) ? change : [nil, change] %>
-                <tr>
-                  <td class="font-medium"><%= attribute %></td>
-                  <td class="text-base-content/60"><%= previous_value.presence || '—' %></td>
-                  <td><%= current_value.presence || '—' %></td>
-                </tr>
-              <% end %>
-            </tbody>
-          </table>
-        </div>
-      <% else %>
-        <p class="text-base-content/60"><%= t('.no_changes') %></p>
-      <% end %>
-    </div>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="text-base-content/60 px-6 py-3"><%= t('.no_changes') %></p>
+    <% end %>
   </div>
 </div>
