@@ -11,9 +11,15 @@ export default class extends Controller {
     unavailableText: String,
     pendingConfirmText: String
   };
-  static targets = ["status"];
+  static targets = ["status", "enable"];
 
   async connect() {
+    if (!database.isAvailable()) {
+      this.report(this.unavailableTextValue, true);
+      return;
+    }
+
+    if (this.hasEnableTarget) this.enableTarget.disabled = false;
     this.dropRevokedDevice();
   }
 

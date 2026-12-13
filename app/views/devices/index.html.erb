@@ -8,7 +8,7 @@
        data-offline-queue-success-text-value="<%= t('.enabled') %>"
        data-offline-queue-error-text-value="<%= t('.enable_error') %>"
        data-offline-queue-unavailable-text-value="<%= t('.storage_unavailable') %>">
-    <button type="button" class="btn btn-primary" data-action="offline-queue#enableDevice">
+    <button type="button" class="btn btn-primary" data-action="offline-queue#enableDevice" data-offline-queue-target="enable" disabled>
       <span class="icon-[tabler--device-mobile-plus] size-5"></span>
       <%= t('.enable') %>
     </button>

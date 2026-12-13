@@ -1,11 +1,9 @@
 require 'rails_helper'
 
-RSpec.describe 'Offline round', type: :system, js: true do
+RSpec.describe 'Offline round', type: :feature, js: true do
   let(:user) { create(:user, :nurse) }
 
   before do
-    driven_by(:headless_chrome)
-
     visit new_user_session_path
     clear_offline_databases
 
@@ -13,6 +11,12 @@ RSpec.describe 'Offline round', type: :system, js: true do
     fill_in 'Senha', with: 'password123'
     click_button 'Entrar'
     expect(page).to have_button('Sair')
+  end
+
+  after do
+    if @cdp_script_id
+      page.driver.browser.execute_cdp('Page.removeScriptToEvaluateOnNewDocument', identifier: @cdp_script_id)
+    end
   end
 
   def clear_offline_databases
@@ -98,9 +102,11 @@ RSpec.describe 'Offline round', type: :system, js: true do
 
   it 'refuses to promise offline persistence when IndexedDB is unavailable' do
     visit devices_path
-    execute_script('Object.defineProperty(window, "indexedDB", { value: undefined, configurable: true })')
+    result = page.driver.browser.execute_cdp('Page.addScriptToEvaluateOnNewDocument',
+                                             source: 'Object.defineProperty(window, "indexedDB", { value: undefined, configurable: true });')
+    @cdp_script_id = result['identifier']
 
-    click_button 'Habilitar este dispositivo'
+    visit devices_path
 
     expect(page).to have_content('Armazenamento local indisponível')
     expect(Device.count).to eq(0)
