@@ -1,0 +1,4 @@
+<li id="<%= dom_id resident %>" class="my-2">
+  <%= link_to resident.full_name, resident_path(resident) %>
+  <span class="badge"><%= t("residents.statuses.#{resident.status}") %></span>
+</li>

@@ -6,6 +6,51 @@ pt-BR:
     caregiver: Cuidador(a)
   errors:
     unauthorized: Acesso não autorizado.
+  date:
+    formats:
+      default: "%d/%m/%Y"
+  activerecord:
+    attributes:
+      resident:
+        full_name: Nome completo
+        birth_date: Data de nascimento
+        admission_on: Data de admissão
+        room_number: Quarto
+        status: Situação
+        photo: Foto
+  residents:
+    statuses:
+      active: Ativo
+      inactive: Inativo
+      archived: Arquivado
+    index:
+      title: Residentes
+      new: Novo residente
+      search: Buscar por nome
+      status: Situação
+      all_statuses: Todas as situações
+      filter: Filtrar
+    show:
+      status: Situação
+      birth_date: Data de nascimento
+      admission_on: Data de admissão
+      room_number: Quarto
+      photo_alt: "Foto de %{name}"
+      edit: Editar
+      back: Voltar
+    new:
+      title: Novo residente
+    edit:
+      title: Editar residente
+    form:
+      submit: Salvar
+    create:
+      success: Residente criado.
+    update:
+      success: Residente atualizado.
+    photos:
+      show:
+        missing_photo: Este residente não possui foto.
   dashboard:
     index:
       title: Painel

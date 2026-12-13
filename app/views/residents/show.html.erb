@@ -1,0 +1,24 @@
+<h1 class="text-2xl font-bold my-4"><%= @resident.full_name %></h1>
+
+<dl>
+  <dt><%= t('.status') %></dt>
+  <dd><%= t("residents.statuses.#{@resident.status}") %></dd>
+
+  <dt><%= t('.birth_date') %></dt>
+  <dd><%= l(@resident.birth_date, format: :default) if @resident.birth_date %></dd>
+
+  <dt><%= t('.admission_on') %></dt>
+  <dd><%= l(@resident.admission_on, format: :default) if @resident.admission_on %></dd>
+
+  <dt><%= t('.room_number') %></dt>
+  <dd><%= @resident.room_number %></dd>
+</dl>
+
+<% if @resident.photo.attached? %>
+  <%= image_tag resident_photo_path(@resident),
+                alt: t('.photo_alt', name: @resident.full_name),
+                class: 'my-4 max-w-xs' %>
+<% end %>
+
+<%= link_to t('.edit'), edit_resident_path(@resident), class: 'btn btn-primary' %>
+<%= link_to t('.back'), residents_path, class: 'btn btn-secondary' %>

@@ -23,15 +23,17 @@ module AppMedienote
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
-     
-    config.time_zone = 'America/Sao_Paulo'
-    
+
+    config.time_zone = "America/Sao_Paulo"
+
     # The default locale is :en and all translations from config/locales/*.rb,yml are auto loaded.
     config.i18n.enforce_available_locales = true
-    config.i18n.available_locales = [:'pt-BR', :pt, :en, :es, :fr]
+    config.i18n.available_locales = [ :'pt-BR', :pt, :en, :es, :fr ]
     config.i18n.default_locale = :"pt-BR"
-    config.i18n.load_path += Dir[Rails.root.join('config', 'locales', '**', '*.{rb,yml}').to_s]
+    config.i18n.load_path += Dir[Rails.root.join("config", "locales", "**", "*.{rb,yml}").to_s]
     config.i18n.fallbacks = true
-    
+
+    # Photos are served only by Residents::PhotosController with authorization.
+    config.active_storage.draw_routes = false
   end
 end

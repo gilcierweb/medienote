@@ -1,0 +1,26 @@
+<h1 class="text-2xl font-bold my-4"><%= t('.title') %></h1>
+
+<%= link_to t('.new'), new_resident_path, class: 'btn btn-primary' %>
+
+<%= form_with url: residents_path, method: :get, class: 'my-4 flex gap-2 items-end' do |form| %>
+  <div>
+    <%= form.label :q, t('.search') %><br>
+    <%= form.search_field :q, value: params[:q], class: 'input' %>
+  </div>
+
+  <div>
+    <%= form.label :status, t('.status') %><br>
+    <%= form.select :status,
+                    Resident.statuses.keys.map { |status| [t("residents.statuses.#{status}"), status] },
+                    { include_blank: t('.all_statuses'), selected: params[:status] },
+                    class: 'select' %>
+  </div>
+
+  <%= form.submit t('.filter'), class: 'btn btn-secondary' %>
+<% end %>
+
+<ul id="residents" class="my-4">
+  <%= render @residents %>
+</ul>
+
+<%= @pagy.series_nav %>

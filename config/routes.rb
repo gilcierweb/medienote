@@ -3,6 +3,9 @@ Rails.application.routes.draw do
   namespace :admin do
     resources :users, only: %i[index show new create edit update]
   end
+  resources :residents, except: :destroy do
+    resource :photo, only: :show, module: :residents
+  end
   get "home/index"
   get "home/show"
   devise_for :users

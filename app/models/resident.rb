@@ -1,0 +1,60 @@
+# == Schema Information
+#
+# Table name: residents
+#
+#  id           :bigint           not null, primary key
+#  admission_on :date
+#  birth_date   :date
+#  full_name    :string           not null
+#  public_uuid  :uuid             not null
+#  room_number  :string
+#  status       :integer          default("active"), not null
+#  created_at   :datetime         not null
+#  updated_at   :datetime         not null
+#
+# Indexes
+#
+#  index_residents_on_public_uuid                  (public_uuid) UNIQUE
+#  index_residents_on_status_and_full_name_and_id  (status,full_name,id)
+#
+class Resident < ApplicationRecord
+  ALLOWED_PHOTO_CONTENT_TYPES = %w[image/jpeg image/png].freeze
+  MAX_PHOTO_SIZE = 5.megabytes
+
+  enum :status, { active: 0, inactive: 1, archived: 2 }
+
+  has_one_attached :photo
+  attr_readonly :public_uuid
+
+  before_validation :assign_public_uuid, on: :create
+
+  validates :full_name, presence: true
+  validate :birth_date_not_in_future
+  validate :photo_format
+
+  def to_param
+    public_uuid
+  end
+
+  private
+
+  def assign_public_uuid
+    self.public_uuid ||= SecureRandom.uuid
+  end
+
+  def birth_date_not_in_future
+    return if birth_date.blank? || birth_date <= Date.current
+
+    errors.add(:birth_date, :in_future)
+  end
+
+  def photo_format
+    return unless photo.attached?
+
+    # Active Storage identifies the content from the file itself when attaching,
+    # so this is the detected type, not the extension declared by the client.
+    blob = photo.blob
+    errors.add(:photo, :too_large) if blob.byte_size > MAX_PHOTO_SIZE
+    errors.add(:photo, :invalid_content_type) unless ALLOWED_PHOTO_CONTENT_TYPES.include?(blob.content_type)
+  end
+end

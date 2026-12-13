@@ -7,6 +7,11 @@ class Ability
     return if user.nil?
 
     can %i[read update], Profile, user_id: user.id
+    can :read, Resident
+
+    if user.has_role?(:admin) || user.has_role?(:manager)
+      can :manage, Resident
+    end
 
     return unless user.has_role?(:admin)
 

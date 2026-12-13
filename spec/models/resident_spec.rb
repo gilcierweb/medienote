@@ -1,0 +1,115 @@
+require 'rails_helper'
+
+# == Schema Information
+#
+# Table name: residents
+#
+#  id           :bigint           not null, primary key
+#  admission_on :date
+#  birth_date   :date
+#  full_name    :string           not null
+#  public_uuid  :uuid             not null
+#  room_number  :string
+#  status       :integer          default("active"), not null
+#  created_at   :datetime         not null
+#  updated_at   :datetime         not null
+#
+# Indexes
+#
+#  index_residents_on_public_uuid                  (public_uuid) UNIQUE
+#  index_residents_on_status_and_full_name_and_id  (status,full_name,id)
+#
+RSpec.describe Resident, type: :model do
+  subject(:resident) { build(:resident) }
+
+  it { is_expected.to be_valid }
+  it { is_expected.to validate_presence_of(:full_name) }
+
+  it do
+    expect(resident).to define_enum_for(:status)
+      .with_values(active: 0, inactive: 1, archived: 2)
+      .backed_by_column_of_type(:integer)
+  end
+
+  it 'stores status as smallint' do
+    column = ActiveRecord::Base.connection.columns(:residents).find { |item| item.name == 'status' }
+
+    expect(column.sql_type).to eq('smallint')
+  end
+
+  it 'rejects a birth date in the future' do
+    resident.birth_date = Date.current + 1.day
+
+    expect(resident).not_to be_valid
+    expect(resident.errors[:birth_date]).to be_present
+  end
+
+  it 'accepts an unknown birth date' do
+    resident.birth_date = nil
+
+    expect(resident).to be_valid
+  end
+
+  it 'generates a public_uuid before validation' do
+    resident = build(:resident, public_uuid: nil)
+
+    resident.valid?
+
+    expect(resident.public_uuid).to be_present
+  end
+
+  it 'keeps public_uuid immutable' do
+    resident = create(:resident)
+    original_uuid = resident.public_uuid
+
+    expect { resident.update!(public_uuid: SecureRandom.uuid) }
+      .to raise_error(ActiveRecord::ReadonlyAttributeError)
+    expect(resident.reload.public_uuid).to eq(original_uuid)
+  end
+
+  it 'uses public_uuid as the route parameter' do
+    resident = create(:resident)
+
+    expect(resident.to_param).to eq(resident.public_uuid)
+  end
+
+  describe 'photo' do
+    def attach(file_name, content_type)
+      resident.photo.attach(
+        io: file_fixture(file_name).open,
+        filename: file_name,
+        content_type: content_type
+      )
+    end
+
+    it 'accepts a PNG' do
+      attach('photo.png', 'image/png')
+
+      expect(resident).to be_valid
+    end
+
+    it 'accepts a JPEG' do
+      attach('photo.jpg', 'image/jpeg')
+
+      expect(resident).to be_valid
+    end
+
+    it 'rejects a file whose content is not JPEG or PNG, even with an allowed extension' do
+      attach('document.svg', 'image/png')
+
+      expect(resident).not_to be_valid
+      expect(resident.errors[:photo]).to be_present
+    end
+
+    it 'rejects a file larger than 5 MB' do
+      resident.photo.attach(
+        io: StringIO.new("\x89PNG\r\n\x1a\n".b + ("\0" * 6.megabytes)),
+        filename: 'big.png',
+        content_type: 'image/png'
+      )
+
+      expect(resident).not_to be_valid
+      expect(resident.errors[:photo]).to be_present
+    end
+  end
+end
