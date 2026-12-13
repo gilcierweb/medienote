@@ -1,4 +1,6 @@
 class Api::V1::Offline::BaseController < ApplicationController
+  UUID_PATTERN = /\A[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\z/i
+
   layout false
 
   before_action :require_authenticated_user!
@@ -21,6 +23,8 @@ class Api::V1::Offline::BaseController < ApplicationController
   end
 
   def verify_device!
+    return render_error("device_user_mismatch", :forbidden) unless matching_device_ids?
+
     device = Device.find_by(device_id: device_id)
     return render_error("device_user_mismatch", :forbidden) if device.nil? || device.user_id != current_user.id
     return render_error("device_revoked", :forbidden) unless device.active?
@@ -30,10 +34,12 @@ class Api::V1::Offline::BaseController < ApplicationController
     @device = device
   end
 
-  def device_id
-    value = params[:device_id].presence || request.headers["X-Device-Id"]
+  def matching_device_ids?
+    device_id.match?(UUID_PATTERN) && device_id == request.headers["X-Device-Id"].to_s
+  end
 
-    value.to_s
+  def device_id
+    params[:device_id].to_s
   end
 
   def device_secret

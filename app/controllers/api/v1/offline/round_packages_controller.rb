@@ -34,39 +34,7 @@ class Api::V1::Offline::RoundPackagesController < Api::V1::Offline::BaseControll
       public_uuid: resident.public_uuid,
       full_name: resident.full_name,
       room_number: resident.room_number,
-      daily_record: record && serialize_record(record)
-    }
-  end
-
-  def serialize_record(record)
-    {
-      client_uuid: record.client_uuid,
-      lock_version: record.lock_version,
-      values: serialize_values(record)
-    }
-  end
-
-  # incident_notes is a contract field without a column yet; it is always null until a migration adds it.
-  def serialize_values(record)
-    {
-      status: record.status,
-      appetite_status: record.appetite_status,
-      hydration_status: record.hydration_status,
-      hygiene_status: record.hygiene_status,
-      sleep_status: record.sleep_status,
-      mood_status: record.mood_status,
-      elimination_status: record.elimination_status,
-      general_notes: record.general_notes,
-      incident_notes: nil,
-      diaper_count: record.diaper_count,
-      incidents: record.daily_record_incidents.order(:occurred_at).map do |incident|
-        {
-          client_uuid: incident.client_uuid,
-          occurred_at: incident.occurred_at.iso8601,
-          severity: incident.severity,
-          description: incident.description
-        }
-      end
+      daily_record: record&.offline_payload
     }
   end
 end

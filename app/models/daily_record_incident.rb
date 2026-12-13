@@ -30,4 +30,8 @@ class DailyRecordIncident < ApplicationRecord
 
   validates :occurred_at, presence: true
   validates :description, presence: true, length: { maximum: 10_000 }
+
+  def offline_payload
+    { client_uuid: client_uuid, occurred_at: occurred_at.iso8601, severity: severity, description: description }
+  end
 end

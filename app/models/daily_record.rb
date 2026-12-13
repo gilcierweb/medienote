@@ -68,6 +68,27 @@ class DailyRecord < ApplicationRecord
     update!(status: :completed, completed_at: Time.current)
   end
 
+  # incident_notes is a contract field without a column yet; it is always null until a migration adds it.
+  def offline_values
+    {
+      status: status,
+      appetite_status: appetite_status,
+      hydration_status: hydration_status,
+      hygiene_status: hygiene_status,
+      sleep_status: sleep_status,
+      mood_status: mood_status,
+      elimination_status: elimination_status,
+      general_notes: general_notes,
+      incident_notes: nil,
+      diaper_count: diaper_count,
+      incidents: daily_record_incidents.order(:occurred_at).map(&:offline_payload)
+    }
+  end
+
+  def offline_payload
+    { client_uuid: client_uuid, lock_version: lock_version, values: offline_values }
+  end
+
   private
 
   def completed_at_matches_status
