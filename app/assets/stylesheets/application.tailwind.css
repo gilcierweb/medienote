@@ -8,6 +8,7 @@
 @source "../../../app/views/**/*";
 
 @plugin "flyonui";
+@plugin "@iconify/tailwind4";
 /* RNF-006: touch targets of at least 44 by 44 CSS pixels. */
 @layer components {
   .btn,

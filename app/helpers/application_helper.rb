@@ -5,4 +5,27 @@ module ApplicationHelper
 
     t("activerecord.enums.#{record.model_name.i18n_key}.#{attribute}.#{value}")
   end
+
+  def flash_class_flyonui(level)
+    classes = Hash.new
+    case level
+    when "info" then
+      classes = { class: "alert alert-info", icon: "icon-[tabler--info-circle]" }
+    when "notice", "success" then
+      classes = { class: "alert alert-success", icon: "icon-[tabler--circle-check]" }
+    when "error" then
+      classes = { class: "alert alert-error alert-danger", icon: "icon-[tabler--circle-x]" }
+    when "alert" then
+      classes = { class: "alert alert-warning", icon: "icon-[tabler--alert-triangle]" }
+    end
+  end
+
+  def format_date_pt_br(date)
+    date.strftime("%d/%m/%Y") if date.present?
+  end
+
+  def format_datetime_pt_br(datetime)
+    datetime.strftime("%d/%m/%Y %H:%M") if datetime.present?
+  end
+
 end

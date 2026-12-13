@@ -1,9 +1,9 @@
----
 pt-BR:
   users:
     sessions:
       new:
         title: Entrar
+        subtitle: Acesse sua conta para continuar.
         submit: Entrar
     passwords:
       new:
@@ -30,16 +30,18 @@ pt-BR:
       new:
         title: Criar conta
         submit: Criar conta
-        minimum_password_length: &1
+        minimum_password_length:
           one: mínimo de %{count} caractere
           other: mínimo de %{count} caracteres
       edit:
         title: Editar conta
         submit: Atualizar
-        pending_reconfirmation: 'Aguardando confirmação para: %{email}'
-        leave_blank: "(deixe em branco para manter a senha atual)"
-        current_password_hint: "(precisamos da senha atual para confirmar as alterações)"
-        minimum_password_length: *1
+        pending_reconfirmation: "Aguardando confirmação para: %{email}"
+        leave_blank: (deixe em branco para manter a senha atual)
+        current_password_hint: (precisamos da senha atual para confirmar as alterações)
+        minimum_password_length:
+          one: mínimo de %{count} caractere
+          other: mínimo de %{count} caracteres
         cancel_title: Cancelar minha conta
         unhappy: Infeliz?
         cancel_account: Cancelar minha conta
