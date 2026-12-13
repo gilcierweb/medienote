@@ -15,6 +15,17 @@ module Residents
       end
     end
 
+    def check
+      @administration = @prescription.administrations.find(params[:id])
+      authorize! :check, @administration
+
+      if @administration.update(second_check_by: current_user, second_checked_at: Time.current)
+        redirect_to prescription_url, notice: t(".checked")
+      else
+        redirect_to prescription_url, alert: @administration.errors.full_messages.to_sentence
+      end
+    end
+
     private
 
     def set_prescription

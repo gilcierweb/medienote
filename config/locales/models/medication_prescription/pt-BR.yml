@@ -15,6 +15,7 @@ pt-BR:
         starts_on: Início
         ends_on: Término
         notes: Observações
+        high_alert: Alta vigilância
         discontinued_at: Suspensa em
         discontinued_reason: Motivo da suspensão
         schedules: Horários

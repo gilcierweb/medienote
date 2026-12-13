@@ -35,6 +35,8 @@ class Ability
         can :manage, ResidentAllergy
       else
         can :create_addendum, DailyRecord, author_id: user.id
+        can :read, MedicationPrescription
+        can :manage, MedicationAdministration
       end
     end
 

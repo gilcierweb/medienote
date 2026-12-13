@@ -13,6 +13,7 @@ RSpec.describe 'Residents::MedicationPrescriptions', type: :request do
         dose: '50 mg',
         route: 'oral',
         frequency: 'scheduled',
+        high_alert: '1',
         starts_on: Date.current.to_s,
         schedules_attributes: { '0' => { time_of_day: '08:00' },
                                 '1' => { time_of_day: '20:00' } }
@@ -35,12 +36,12 @@ RSpec.describe 'Residents::MedicationPrescriptions', type: :request do
       expect(response).to have_http_status(:ok)
     end
 
-    it 'denies a caregiver' do
+    it 'lets a caregiver read the medication list' do
       sign_in caregiver
 
       get resident_medication_prescriptions_path(resident)
 
-      expect(response).to redirect_to(root_path)
+      expect(response).to have_http_status(:ok)
     end
   end
 
@@ -66,6 +67,14 @@ RSpec.describe 'Residents::MedicationPrescriptions', type: :request do
       expect(response.body).to include('Maria Medicada', 'Losartana', 'Penicilina')
       expect(response.body).not_to include('Dipirona', 'Látex')
     end
+
+    it 'renders the allergy form labels in pt-BR' do
+      sign_in nurse
+
+      get resident_medication_prescriptions_path(resident)
+
+      expect(response.body).to include('Substância', 'Gravidade', 'Reação')
+    end
   end
 
   describe 'POST /residents/:resident_id/medication_prescriptions' do
@@ -80,6 +89,7 @@ RSpec.describe 'Residents::MedicationPrescriptions', type: :request do
       prescription = MedicationPrescription.last
       expect(prescription.resident).to eq(resident)
       expect(prescription.prescribed_by).to eq(nurse)
+      expect(prescription).to be_high_alert
       expect(prescription.schedules.map { |schedule| schedule.time_of_day.strftime('%H:%M') })
         .to contain_exactly('08:00', '20:00')
       expect(response).to redirect_to(resident_medication_prescription_path(resident, prescription))
@@ -130,6 +140,16 @@ RSpec.describe 'Residents::MedicationPrescriptions', type: :request do
       get resident_medication_prescription_path(resident, prescription)
 
       expect(response.body).to include('Penicilina', 'Recusou a medicação')
+    end
+
+    it 'flags a high alert administration awaiting the second check' do
+      sign_in nurse
+      prescription = create(:medication_prescription, :high_alert, resident: resident)
+      create(:medication_administration, medication_prescription: prescription)
+
+      get resident_medication_prescription_path(resident, prescription)
+
+      expect(response.body).to include('Alta vigilância', 'Aguardando dupla checagem')
     end
   end
 

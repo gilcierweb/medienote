@@ -15,11 +15,16 @@
     <div class="card-body gap-6">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="card-title text-xl"><%= t('.details') %></h2>
-        <% if @prescription.active? %>
-          <span class="badge badge-soft badge-success rounded-field"><%= t('.active') %></span>
-        <% else %>
-          <span class="badge badge-soft badge-error rounded-field"><%= t('.discontinued') %></span>
-        <% end %>
+        <div class="flex flex-wrap items-center gap-2">
+          <% if @prescription.high_alert? %>
+            <span class="badge badge-soft badge-warning rounded-field"><%= t('.high_alert') %></span>
+          <% end %>
+          <% if @prescription.active? %>
+            <span class="badge badge-soft badge-success rounded-field"><%= t('.active') %></span>
+          <% else %>
+            <span class="badge badge-soft badge-error rounded-field"><%= t('.discontinued') %></span>
+          <% end %>
+        </div>
       </div>
 
       <dl class="grid gap-4 sm:grid-cols-2">
@@ -112,12 +117,18 @@
               <th><%= t('.status') %></th>
               <th><%= t('.reason') %></th>
               <th><%= t('.administered_by') %></th>
+              <th><%= t('.second_check') %></th>
             </tr>
           </thead>
           <tbody>
             <% @administrations.each do |administration| %>
               <tr>
-                <td class="whitespace-nowrap"><%= l(administration.scheduled_at, format: :default) %></td>
+                <td class="whitespace-nowrap">
+                  <%= l(administration.scheduled_at, format: :default) %>
+                  <% if administration.late? %>
+                    <span class="badge badge-soft badge-error rounded-field"><%= t('.late') %></span>
+                  <% end %>
+                </td>
                 <td class="whitespace-nowrap"><%= l(administration.administered_at, format: :default) %></td>
                 <td>
                   <span class="badge badge-soft rounded-field <%= administration.administered? ? 'badge-success' : 'badge-warning' %>">
@@ -126,6 +137,23 @@
                 </td>
                 <td><%= administration.reason %></td>
                 <td><%= administration.administered_by.email %></td>
+                <td>
+                  <% if administration.second_checked? %>
+                    <span class="text-sm">
+                      <%= administration.second_check_by.email %>
+                      · <%= l(administration.second_checked_at, format: :default) %>
+                    </span>
+                  <% elsif administration.administered? %>
+                    <% if @prescription.high_alert? %>
+                      <span class="badge badge-soft badge-warning rounded-field"><%= t('.awaiting_check') %></span>
+                    <% end %>
+                    <% if can?(:check, administration) && administration.administered_by != current_user %>
+                      <%= button_to t('.confirm_check'),
+                                    check_resident_medication_prescription_administration_path(@resident, @prescription, administration),
+                                    method: :patch, class: 'btn btn-soft btn-warning btn-sm' %>
+                    <% end %>
+                  <% end %>
+                </td>
               </tr>
             <% end %>
           </tbody>
@@ -154,7 +182,7 @@
         <% end %>
 
         <%= form_with model: @administration,
-                      url: resident_medication_prescription_administration_path(@resident, @prescription),
+                      url: resident_medication_prescription_administrations_path(@resident, @prescription),
                       class: 'grid gap-3 sm:grid-cols-2' do |form| %>
           <div>
             <%= form.label :scheduled_at, class: 'label-text' %>

@@ -48,6 +48,11 @@
           <%= form.label :notes, class: 'label-text' %>
           <%= form.text_area :notes, rows: 3, class: 'textarea w-full' %>
         </div>
+
+        <div class="flex items-center gap-3 sm:col-span-2">
+          <%= form.check_box :high_alert, class: 'checkbox' %>
+          <%= form.label :high_alert, class: 'label-text' %>
+        </div>
       </div>
 
       <fieldset class="flex flex-col gap-3">

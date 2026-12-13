@@ -10,6 +10,7 @@ require 'rails_helper'
 #  dose                :string           not null
 #  ends_on             :date
 #  frequency           :integer          not null
+#  high_alert          :boolean          default(FALSE), not null
 #  name                :string           not null
 #  notes               :text
 #  route               :integer          not null
@@ -76,6 +77,10 @@ RSpec.describe MedicationPrescription, type: :model do
     prescription.schedules.clear
 
     expect(prescription).to be_valid
+  end
+
+  it 'is not high alert by default' do
+    expect(prescription).not_to be_high_alert
   end
 
   it 'is active until discontinued' do

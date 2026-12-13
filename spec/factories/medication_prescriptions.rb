@@ -8,6 +8,7 @@
 #  dose                :string           not null
 #  ends_on             :date
 #  frequency           :integer          not null
+#  high_alert          :boolean          default(FALSE), not null
 #  name                :string           not null
 #  notes               :text
 #  route               :integer          not null
@@ -42,6 +43,10 @@ FactoryBot.define do
 
     after(:build) do |prescription|
       prescription.schedules.build(time_of_day: '08:00') if prescription.schedules.empty?
+    end
+
+    trait :high_alert do
+      high_alert { true }
     end
   end
 

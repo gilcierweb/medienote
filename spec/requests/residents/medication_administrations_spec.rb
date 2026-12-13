@@ -5,7 +5,7 @@ RSpec.describe 'Residents::MedicationAdministrations', type: :request do
   let(:prescription) { create(:medication_prescription, resident: resident, name: 'Losartana') }
   let(:nurse) { create(:user, :nurse) }
   let(:caregiver) { create(:user, :caregiver) }
-  let(:administration_path) { resident_medication_prescription_administration_path(resident, prescription) }
+  let(:administrations_path) { resident_medication_prescription_administrations_path(resident, prescription) }
 
   let(:valid_params) do
     {
@@ -19,7 +19,7 @@ RSpec.describe 'Residents::MedicationAdministrations', type: :request do
   end
 
   it 'redirects anonymous visitors to sign in' do
-    post administration_path, params: valid_params
+    post administrations_path, params: valid_params
 
     expect(response).to redirect_to(new_user_session_path)
     expect(MedicationAdministration.count).to eq(0)
@@ -29,7 +29,7 @@ RSpec.describe 'Residents::MedicationAdministrations', type: :request do
     sign_in nurse
 
     expect do
-      post administration_path, params: valid_params
+      post administrations_path, params: valid_params
     end.to change(MedicationAdministration, :count).by(1)
 
     administration = MedicationAdministration.last
@@ -44,7 +44,7 @@ RSpec.describe 'Residents::MedicationAdministrations', type: :request do
     params = valid_params.deep_merge(medication_administration: { status: 'refused', reason: 'Recusou a medicação' })
 
     expect do
-      post administration_path, params: params
+      post administrations_path, params: params
     end.to change(MedicationAdministration, :count).by(1)
 
     expect(MedicationAdministration.last).to be_refused
@@ -56,20 +56,47 @@ RSpec.describe 'Residents::MedicationAdministrations', type: :request do
     params = valid_params.deep_merge(medication_administration: { status: 'refused', reason: '' })
 
     expect do
-      post administration_path, params: params
+      post administrations_path, params: params
     end.not_to change(MedicationAdministration, :count)
 
     expect(response).to redirect_to(resident_medication_prescription_path(resident, prescription))
     expect(flash[:alert]).to include('Motivo')
   end
 
-  it 'denies a caregiver' do
+  it 'lets a caregiver record an administration' do
     sign_in caregiver
 
     expect do
-      post administration_path, params: valid_params
-    end.not_to change(MedicationAdministration, :count)
+      post administrations_path, params: valid_params
+    end.to change(MedicationAdministration, :count).by(1)
 
-    expect(response).to redirect_to(root_path)
+    expect(MedicationAdministration.last.administered_by).to eq(caregiver)
+  end
+
+  describe 'PATCH /residents/:resident_id/medication_prescriptions/:medication_prescription_id/administrations/:id/check' do
+    it 'records a second check by another professional' do
+      sign_in nurse
+      administration = create(:medication_administration, medication_prescription: prescription,
+                                                          administered_by: create(:user, :nurse))
+
+      patch check_resident_medication_prescription_administration_path(resident, prescription, administration)
+
+      expect(response).to redirect_to(resident_medication_prescription_path(resident, prescription))
+      administration.reload
+      expect(administration.second_check_by).to eq(nurse)
+      expect(administration.second_checked_at).to be_present
+    end
+
+    it 'rejects a second check by the administrator' do
+      sign_in nurse
+      administration = create(:medication_administration, medication_prescription: prescription,
+                                                          administered_by: nurse)
+
+      patch check_resident_medication_prescription_administration_path(resident, prescription, administration)
+
+      expect(response).to redirect_to(resident_medication_prescription_path(resident, prescription))
+      expect(flash[:alert]).to include('diferente')
+      expect(administration.reload.second_check_by).to be_nil
+    end
   end
 end

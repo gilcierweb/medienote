@@ -22,6 +22,7 @@ pt-BR:
         actions: Ações
         active: Ativa
         discontinued: Suspensa
+        high_alert: Alta vigilância
         view: Ver
       new:
         title: Nova prescrição
@@ -64,6 +65,11 @@ pt-BR:
         new_administration: Registrar administração
         allergy_alert: 'Atenção: alergias registradas'
         register: Registrar
+        second_check: Dupla checagem
+        awaiting_check: Aguardando dupla checagem
+        confirm_check: Confirmar dupla checagem
+        high_alert: Alta vigilância
+        late: Atrasada
       discontinue:
         success: Prescrição suspensa.
         already: Esta prescrição já está suspensa.
@@ -71,6 +77,8 @@ pt-BR:
     medication_administrations:
       create:
         success: Administração registrada.
+      check:
+        checked: Dupla checagem confirmada.
     allergies:
       create:
         success: Alergia registrada.

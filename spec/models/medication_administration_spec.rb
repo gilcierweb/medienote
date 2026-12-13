@@ -8,21 +8,25 @@ require 'rails_helper'
 #  administered_at            :datetime         not null
 #  reason                     :text
 #  scheduled_at               :datetime         not null
+#  second_checked_at          :datetime
 #  status                     :integer          not null
 #  created_at                 :datetime         not null
 #  updated_at                 :datetime         not null
 #  administered_by_id         :bigint           not null
 #  medication_prescription_id :bigint           not null
+#  second_check_by_id         :bigint
 #
 # Indexes
 #
 #  index_medication_administrations_on_administered_by_id     (administered_by_id)
 #  index_medication_administrations_on_prescription_and_time  (medication_prescription_id,scheduled_at) UNIQUE
+#  index_medication_administrations_on_second_check_by_id     (second_check_by_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (administered_by_id => users.id) ON DELETE => restrict
 #  fk_rails_...  (medication_prescription_id => medication_prescriptions.id) ON DELETE => restrict
+#  fk_rails_...  (second_check_by_id => users.id) ON DELETE => restrict
 #
 RSpec.describe MedicationAdministration, type: :model do
   subject(:administration) { build(:medication_administration) }
@@ -93,5 +97,46 @@ RSpec.describe MedicationAdministration, type: :model do
                                                        status: :administered, reason: nil)
 
     expect(administration).to be_valid
+  end
+
+  describe 'second check' do
+    it 'accepts a second check by another professional' do
+      administration.second_check_by = create(:user, :manager)
+      administration.second_checked_at = Time.current
+
+      expect(administration).to be_valid
+      expect(administration).to be_second_checked
+    end
+
+    it 'rejects a second check by the administrator' do
+      administration.second_check_by = administration.administered_by
+      administration.second_checked_at = Time.current
+
+      expect(administration).not_to be_valid
+      expect(administration.errors[:second_check_by]).to be_present
+    end
+
+    it 'requires the time of the second check' do
+      administration.second_check_by = create(:user, :manager)
+
+      expect(administration).not_to be_valid
+      expect(administration.errors[:second_checked_at]).to be_present
+    end
+  end
+
+  describe '#late?' do
+    it 'flags a dose given after the tolerated window' do
+      administration.scheduled_at = Time.zone.local(2026, 11, 5, 8, 0)
+      administration.administered_at = Time.zone.local(2026, 11, 5, 9, 1)
+
+      expect(administration).to be_late
+    end
+
+    it 'accepts a dose inside the tolerated window' do
+      administration.scheduled_at = Time.zone.local(2026, 11, 5, 8, 0)
+      administration.administered_at = Time.zone.local(2026, 11, 5, 9, 0)
+
+      expect(administration).not_to be_late
+    end
   end
 end

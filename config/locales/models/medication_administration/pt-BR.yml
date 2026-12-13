@@ -11,6 +11,8 @@ pt-BR:
         administered_at: Horário real
         status: Situação
         reason: Motivo
+        second_check_by: Conferida por
+        second_checked_at: Conferida em
     enums:
       medication_administration:
         status:

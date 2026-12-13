@@ -77,7 +77,7 @@ module Residents
 
     def prescription_params
       params.require(:medication_prescription).permit(
-        :name, :dose, :route, :frequency, :starts_on, :ends_on, :notes,
+        :name, :dose, :route, :frequency, :starts_on, :ends_on, :notes, :high_alert,
         schedules_attributes: %i[time_of_day]
       )
     end

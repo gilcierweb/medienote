@@ -48,7 +48,7 @@
         <p class="text-base-content/60"><%= t('.allergies_empty') %></p>
       <% end %>
 
-      <%= form_with url: resident_allergies_path(@resident), scope: :resident_allergy,
+      <%= form_with model: @allergy, url: resident_allergies_path(@resident),
                     class: 'border-base-content/10 flex flex-col gap-3 border-t pt-4' do |form| %>
         <div>
           <%= form.label :substance, class: 'label-text' %>
@@ -92,7 +92,12 @@
           <tbody>
             <% @prescriptions.each do |prescription| %>
               <tr>
-                <td class="font-semibold"><%= prescription.name %></td>
+                <td class="font-semibold">
+                  <%= prescription.name %>
+                  <% if prescription.high_alert? %>
+                    <span class="badge badge-soft badge-warning rounded-field"><%= t('.high_alert') %></span>
+                  <% end %>
+                </td>
                 <td><%= prescription.dose %></td>
                 <td><%= enum_label(prescription, :route) %></td>
                 <td><%= prescription.schedules.map { |schedule| schedule.time_of_day.strftime('%H:%M') }.join(', ') %></td>

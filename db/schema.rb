@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_173000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_181000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -163,8 +163,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_173000) do
     t.text "reason"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "second_check_by_id"
+    t.datetime "second_checked_at"
     t.index ["administered_by_id"], name: "index_medication_administrations_on_administered_by_id"
     t.index ["medication_prescription_id", "scheduled_at"], name: "index_medication_administrations_on_prescription_and_time", unique: true
+    t.index ["second_check_by_id"], name: "index_medication_administrations_on_second_check_by_id"
   end
 
   create_table "medication_prescriptions", force: :cascade do |t|
@@ -182,6 +185,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_173000) do
     t.text "discontinued_reason"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "high_alert", default: false, null: false
     t.index ["discontinued_by_id"], name: "index_medication_prescriptions_on_discontinued_by_id"
     t.index ["prescribed_by_id"], name: "index_medication_prescriptions_on_prescribed_by_id"
     t.index ["resident_id"], name: "index_medication_prescriptions_on_resident_id"
@@ -322,6 +326,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_173000) do
   add_foreign_key "devices", "users", on_delete: :restrict
   add_foreign_key "medication_administrations", "medication_prescriptions", on_delete: :restrict
   add_foreign_key "medication_administrations", "users", column: "administered_by_id", on_delete: :restrict
+  add_foreign_key "medication_administrations", "users", column: "second_check_by_id", on_delete: :restrict
   add_foreign_key "medication_prescriptions", "residents", on_delete: :restrict
   add_foreign_key "medication_prescriptions", "users", column: "discontinued_by_id", on_delete: :restrict
   add_foreign_key "medication_prescriptions", "users", column: "prescribed_by_id", on_delete: :restrict
