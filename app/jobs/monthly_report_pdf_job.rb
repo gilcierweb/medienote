@@ -6,7 +6,7 @@ class MonthlyReportPdfJob < ApplicationJob
   discard_on ActiveJob::DeserializationError
 
   retry_on Ferrum::Error, wait: :polynomially_longer, attempts: 3 do |job, _error|
-    ReportExport.find_by(id: job.arguments.first)&.update!(status: :failed, error_code: "chrome_unavailable")
+    ReportExport.find_by(id: job.arguments.first)&.mark_failed!("chrome_unavailable")
   end
 
   def perform(report_export_id)
@@ -23,7 +23,7 @@ class MonthlyReportPdfJob < ApplicationJob
   rescue Ferrum::Error
     raise
   rescue StandardError => error
-    report_export&.update!(status: :failed, error_code: "render_failed")
+    report_export&.mark_failed!("render_failed")
     raise error
   end
 

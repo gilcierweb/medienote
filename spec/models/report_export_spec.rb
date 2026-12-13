@@ -48,6 +48,27 @@ RSpec.describe ReportExport, type: :model do
     expect(report_export.errors[:status]).to be_present
   end
 
+  describe '#mark_failed!' do
+    it 'marks a pending export as failed with the error code' do
+      report_export.save!
+
+      report_export.mark_failed!('queue_unavailable')
+
+      expect(report_export.reload).to be_failed
+      expect(report_export.error_code).to eq('queue_unavailable')
+    end
+
+    it 'keeps a completed export completed' do
+      report_export.save!
+      report_export.update!(status: :completed, error_code: nil)
+
+      report_export.mark_failed!('chrome_unavailable')
+
+      expect(report_export.reload).to be_completed
+      expect(report_export.error_code).to be_nil
+    end
+  end
+
   describe '.month_from_param' do
     it 'parses a valid month' do
       expect(described_class.month_from_param('2026-11')).to eq(Date.new(2026, 11, 1))

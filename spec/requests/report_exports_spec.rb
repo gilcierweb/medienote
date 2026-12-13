@@ -49,6 +49,19 @@ RSpec.describe 'ReportExports', type: :request do
       expect(response).to redirect_to(report_export_path(report_export))
     end
 
+    it 'marks the export failed when the queue is unavailable' do
+      sign_in manager
+      allow(MonthlyReportPdfJob).to receive(:perform_later).and_raise(Redis::CannotConnectError)
+
+      post report_exports_path, params: export_params
+
+      report_export = ReportExport.last
+      expect(report_export).to be_failed
+      expect(report_export.error_code).to eq('queue_unavailable')
+      expect(response).to redirect_to(report_export_path(report_export))
+      expect(flash[:alert]).to include('fila')
+    end
+
     it 'falls back to the current month for an invalid month' do
       sign_in manager
 

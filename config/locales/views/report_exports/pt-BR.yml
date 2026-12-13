@@ -2,6 +2,7 @@ pt-BR:
   report_exports:
     create:
       requested: Exportação solicitada. O PDF ficará disponível em instantes.
+      queue_unavailable: Exportação salva, mas a fila de processamento está indisponível. Tente novamente em instantes.
     show:
       title: Relatório mensal de %{name}
       period: Período %{month}

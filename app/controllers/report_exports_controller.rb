@@ -10,7 +10,12 @@ class ReportExportsController < AuthenticatedController
     authorize! :create, @report_export
     @report_export.save!
 
-    MonthlyReportPdfJob.perform_later(@report_export.id)
+    begin
+      MonthlyReportPdfJob.perform_later(@report_export.id)
+    rescue StandardError
+      @report_export.mark_failed!("queue_unavailable")
+      return redirect_to report_export_path(@report_export), alert: t(".queue_unavailable")
+    end
 
     redirect_to report_export_path(@report_export), notice: t(".requested")
   end

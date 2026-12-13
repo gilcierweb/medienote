@@ -33,6 +33,12 @@ class ReportExport < ApplicationRecord
 
   validates :month, presence: true
 
+  def mark_failed!(error_code)
+    with_lock do
+      update!(status: :failed, error_code: error_code) unless completed?
+    end
+  end
+
   def self.month_from_param(value)
     return Date.current.beginning_of_month unless value.to_s.match?(/\A\d{4}-\d{2}\z/)
 
