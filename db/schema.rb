@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_150000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_151000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -112,8 +112,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_150000) do
     t.datetime "updated_at", null: false
     t.text "incident_notes"
     t.bigint "shift_id", null: false
+    t.datetime "reopened_at"
+    t.text "reopen_reason"
+    t.bigint "reopened_by_id"
     t.index ["author_id"], name: "index_daily_records_on_author_id"
     t.index ["client_uuid"], name: "index_daily_records_on_client_uuid", unique: true
+    t.index ["reopened_by_id"], name: "index_daily_records_on_reopened_by_id"
     t.index ["resident_id", "recorded_on", "shift_id"], name: "idx_on_resident_id_recorded_on_shift_id_bd1d977eb8", unique: true
     t.index ["resident_id"], name: "index_daily_records_on_resident_id"
     t.index ["shift_id"], name: "index_daily_records_on_shift_id"
@@ -248,6 +252,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_150000) do
   add_foreign_key "daily_records", "residents", on_delete: :restrict
   add_foreign_key "daily_records", "shifts", on_delete: :restrict
   add_foreign_key "daily_records", "users", column: "author_id", on_delete: :restrict
+  add_foreign_key "daily_records", "users", column: "reopened_by_id", on_delete: :restrict
   add_foreign_key "devices", "users", on_delete: :restrict
   add_foreign_key "offline_sync_receipts", "daily_records", on_delete: :restrict
   add_foreign_key "offline_sync_receipts", "users", on_delete: :restrict

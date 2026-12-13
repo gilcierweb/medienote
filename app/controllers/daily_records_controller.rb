@@ -1,5 +1,5 @@
 class DailyRecordsController < AuthenticatedController
-  before_action :set_daily_record, only: %i[show edit update]
+  before_action :set_daily_record, only: %i[show edit update reopen]
   before_action :set_shift, only: %i[index new create]
 
   def index
@@ -63,6 +63,24 @@ class DailyRecordsController < AuthenticatedController
       follow_round
     else
       render_form_errors(:edit)
+    end
+  end
+
+  def reopen
+    authorize! :reopen, @daily_record
+    return redirect_to(daily_record_path(@daily_record), alert: t(".only_completed")) unless @daily_record.completed?
+
+    reason = params[:reopen_reason].to_s.strip
+    return redirect_to(daily_record_path(@daily_record), alert: t(".reason_required")) if reason.blank?
+
+    @daily_record.audit_comment = reason
+    @daily_record.assign_attributes(status: :draft, completed_at: nil, reopened_at: Time.current,
+                                    reopened_by: current_user, reopen_reason: reason)
+
+    if @daily_record.save
+      redirect_to edit_daily_record_path(@daily_record), notice: t(".reopened")
+    else
+      redirect_to daily_record_path(@daily_record), alert: @daily_record.errors.full_messages.to_sentence
     end
   end
 

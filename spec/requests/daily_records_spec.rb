@@ -224,6 +224,54 @@ RSpec.describe 'DailyRecords', type: :request do
     end
   end
 
+  describe 'PATCH /daily_records/:id/reopen' do
+    it 'lets a manager reopen a completed record with a reason' do
+      sign_in manager
+      record = create(:daily_record, :completed)
+
+      patch reopen_daily_record_path(record), params: { reopen_reason: 'Correção solicitada' }
+
+      expect(response).to redirect_to(edit_daily_record_path(record))
+      record.reload
+      expect(record).to be_draft
+      expect(record.completed_at).to be_nil
+      expect(record.reopened_by).to eq(manager)
+      expect(record.reopen_reason).to eq('Correção solicitada')
+      expect(record.audits.last.comment).to eq('Correção solicitada')
+    end
+
+    it 'denies a nurse' do
+      sign_in nurse
+      record = create(:daily_record, :completed)
+
+      patch reopen_daily_record_path(record), params: { reopen_reason: 'Correção' }
+
+      expect(response).to redirect_to(root_path)
+      expect(record.reload).to be_completed
+    end
+
+    it 'requires a reason' do
+      sign_in manager
+      record = create(:daily_record, :completed)
+
+      patch reopen_daily_record_path(record)
+
+      expect(response).to redirect_to(daily_record_path(record))
+      expect(record.reload).to be_completed
+      expect(record.reopened_at).to be_nil
+    end
+
+    it 'does not reopen a draft' do
+      sign_in manager
+      record = create(:daily_record)
+
+      patch reopen_daily_record_path(record), params: { reopen_reason: 'Correção' }
+
+      expect(response).to redirect_to(daily_record_path(record))
+      expect(record.reload.reopened_at).to be_nil
+    end
+  end
+
   describe 'GET /daily_records' do
     it 'lists only active residents in the round' do
       sign_in nurse

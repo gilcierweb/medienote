@@ -76,6 +76,24 @@
           </div>
         </div>
       </dl>
+
+      <% if @daily_record.reopened_at %>
+        <div class="alert alert-warning">
+          <span class="icon-[tabler--refresh] size-5"></span>
+          <span>
+            <%= t('.reopened_at', date: l(@daily_record.reopened_at, format: :default)) %>
+            <% if @daily_record.reopen_reason.present? %>· <%= @daily_record.reopen_reason %><% end %>
+          </span>
+        </div>
+      <% end %>
+
+      <% if @daily_record.completed? && can?(:reopen, @daily_record) %>
+        <%= form_with url: reopen_daily_record_path(@daily_record), method: :patch, class: 'flex flex-col gap-2' do |form| %>
+          <%= form.label :reopen_reason, t('.reopen_reason'), class: 'label-text' %>
+          <%= form.text_area :reopen_reason, class: 'textarea w-full', required: true %>
+          <%= form.submit t('.reopen'), class: 'btn btn-warning self-start' %>
+        <% end %>
+      <% end %>
     </div>
   </div>
 

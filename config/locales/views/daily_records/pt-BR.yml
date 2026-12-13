@@ -32,6 +32,9 @@ pt-BR:
       no_addenda: Nenhum aditivo registrado.
       new_addendum: Novo aditivo
       add_addendum: Adicionar aditivo
+      reopened_at: Reaberto em %{date}
+      reopen_reason: Motivo da reabertura
+      reopen: Reabrir registro
     new:
       title: Novo registro diário
       back: Voltar à ronda
@@ -54,6 +57,10 @@ pt-BR:
       already_exists: Já existe um registro para este residente neste turno.
     update:
       saved: Registro salvo.
+    reopen:
+      reopened: Registro reaberto para correção.
+      only_completed: Só registros concluídos podem ser reabertos.
+      reason_required: Informe o motivo da reabertura.
   daily_record_addenda:
     create:
       created: Aditivo registrado.
