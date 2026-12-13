@@ -1,0 +1,20 @@
+pt-BR:
+  devices:
+    index:
+      title: Dispositivos
+      enable: Habilitar este dispositivo
+      description: Dispositivos habilitados podem preparar a ronda e sincronizar dados offline. O segredo do dispositivo fica somente neste navegador.
+      device: Dispositivo
+      user: Usuário
+      expires_at: Expira em
+      status: Situação
+      actions: Ações
+      active: Ativo
+      expired: Expirado
+      revoked: Revogado
+      revoke: Revogar
+      none: Nenhum dispositivo habilitado.
+    create:
+      success: Dispositivo habilitado.
+    destroy:
+      success: Dispositivo revogado.

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_040200) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_050710) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -108,6 +108,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_040200) do
     t.check_constraint "status = 0 AND completed_at IS NULL OR status = 1 AND completed_at IS NOT NULL", name: "daily_records_status_completed_at"
   end
 
+  create_table "devices", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.uuid "device_id", null: false
+    t.string "secret_digest", null: false
+    t.datetime "last_used_at"
+    t.datetime "expires_at", null: false
+    t.datetime "revoked_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["device_id"], name: "index_devices_on_device_id", unique: true
+    t.index ["user_id", "revoked_at"], name: "index_devices_on_user_id_and_revoked_at"
+  end
+
   create_table "profiles", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "full_name", null: false
@@ -179,6 +192,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_040200) do
   add_foreign_key "daily_record_incidents", "daily_records", on_delete: :restrict
   add_foreign_key "daily_records", "residents", on_delete: :restrict
   add_foreign_key "daily_records", "users", column: "author_id", on_delete: :restrict
+  add_foreign_key "devices", "users", on_delete: :restrict
   add_foreign_key "profiles", "users", on_delete: :restrict
   add_foreign_key "users_roles", "roles", on_delete: :restrict
   add_foreign_key "users_roles", "users", on_delete: :restrict

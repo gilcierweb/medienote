@@ -7,11 +7,14 @@ class Ability
     return if user.nil?
 
     can %i[read update], Profile, user_id: user.id
+    can :create, Device
+    can %i[read destroy], Device, user_id: user.id
 
     if user.has_role?(:admin) || user.has_role?(:manager)
       can :manage, Resident
       can :manage, DailyRecord
       can :read, Audited::Audit
+      can %i[read destroy], Device
     elsif user.has_role?(:nurse) || user.has_role?(:caregiver)
       can :read, Resident
       can :read, DailyRecord

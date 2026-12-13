@@ -1,0 +1,51 @@
+<div class="flex flex-wrap items-center justify-between gap-2">
+  <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
+
+  <button type="button" class="btn btn-primary" data-controller="offline-queue" data-action="offline-queue#enableDevice">
+    <span class="icon-[tabler--device-mobile-plus] size-5"></span>
+    <%= t('.enable') %>
+  </button>
+</div>
+
+<p class="text-base-content/80"><%= t('.description') %></p>
+
+<% if @devices.any? %>
+  <div class="overflow-x-auto">
+    <table class="table">
+      <thead>
+        <tr>
+          <th><%= t('.device') %></th>
+          <th><%= t('.user') %></th>
+          <th><%= t('.expires_at') %></th>
+          <th><%= t('.status') %></th>
+          <th><span class="sr-only"><%= t('.actions') %></span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @devices.each do |device| %>
+          <tr>
+            <td class="font-mono text-sm"><%= device.device_id %></td>
+            <td><%= device.user.email %></td>
+            <td><%= l(device.expires_at, format: :short) %></td>
+            <td>
+              <% if device.revoked? %>
+                <span class="badge badge-error"><%= t('.revoked') %></span>
+              <% elsif device.expires_at.past? %>
+                <span class="badge badge-warning"><%= t('.expired') %></span>
+              <% else %>
+                <span class="badge badge-success"><%= t('.active') %></span>
+              <% end %>
+            </td>
+            <td>
+              <% unless device.revoked? %>
+                <%= button_to t('.revoke'), device_path(device), method: :delete, class: 'btn btn-sm btn-error' %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <p class="alert alert-info"><%= t('.none') %></p>
+<% end %>

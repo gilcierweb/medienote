@@ -7,6 +7,7 @@
         <ul class="menu menu-horizontal flex-wrap gap-1">
           <li><%= link_to t('.round'), daily_records_path %></li>
           <li><%= link_to t('.residents'), residents_path %></li>
+          <li><%= link_to t('.devices'), devices_path %></li>
           <% if can? :read, Audited::Audit %>
             <li><%= link_to t('.audits'), audits_path %></li>
           <% end %>

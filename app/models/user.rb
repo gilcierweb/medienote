@@ -38,6 +38,8 @@ class User < ApplicationRecord
   has_one :profile, dependent: :restrict_with_error
   accepts_nested_attributes_for :profile, update_only: true
 
+  has_many :devices, dependent: :restrict_with_error
+
   # :registerable is intentionally absent: accounts are created only by an admin.
   devise :database_authenticatable, :recoverable, :rememberable, :validatable,
          :trackable, :lockable, :timeoutable
