@@ -1,0 +1,153 @@
+require 'rails_helper'
+
+RSpec.describe 'Offline round', type: :system, js: true do
+  let(:user) { create(:user, :nurse) }
+
+  before do
+    driven_by(:headless_chrome)
+
+    visit new_user_session_path
+    clear_offline_databases
+
+    fill_in 'Email', with: user.email
+    fill_in 'Senha', with: 'password123'
+    click_button 'Entrar'
+    expect(page).to have_button('Sair')
+  end
+
+  def clear_offline_databases
+    evaluate_script(<<~JS)
+      (async () => {
+        const databases = await indexedDB.databases();
+        await Promise.all(databases.map((database) => new Promise((resolve) => {
+          const request = indexedDB.deleteDatabase(database.name);
+          request.onsuccess = () => resolve();
+          request.onerror = () => resolve();
+          request.onblocked = () => resolve();
+        })));
+      })()
+    JS
+  end
+
+  def local_database_names
+    evaluate_script(<<~JS)
+      (async () => {
+        const databases = await indexedDB.databases();
+        return databases.map((database) => database.name).filter((name) => name.startsWith('medienote-'));
+      })()
+    JS
+  end
+
+  def local_metadata
+    evaluate_script(<<~JS)
+      (async () => {
+        const name = (await indexedDB.databases()).map((database) => database.name).find((entry) => entry.startsWith('medienote-'));
+        if (!name) return null;
+        const db = await new Promise((resolve, reject) => {
+          const request = indexedDB.open(name);
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+        const entries = await new Promise((resolve, reject) => {
+          const request = db.transaction('metadata').objectStore('metadata').getAll();
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+        db.close();
+        return Object.fromEntries(entries.map(({ key, value }) => [key, value]));
+      })()
+    JS
+  end
+
+  def with_local_database(script)
+    name = "medienote-#{user.id}-#{Device.last.device_id}"
+    evaluate_script(<<~JS)
+      (async () => {
+        const db = await new Promise((resolve, reject) => {
+          const request = indexedDB.open(#{name.to_json});
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+        #{script}
+      })()
+    JS
+  end
+
+  it 'enables this device and keeps only the secret in IndexedDB' do
+    visit devices_path
+    click_button 'Habilitar este dispositivo'
+
+    expect(page).to have_content('Dispositivo habilitado')
+
+    metadata = local_metadata
+    expect(metadata['device_secret']).to be_present
+    expect(metadata['device_id']).to eq(Device.last.device_id)
+    expect(Device.last.secret_digest).to eq(Device.digest(metadata['device_secret']))
+  end
+
+  it 'clears the local database on confirmed logout' do
+    visit devices_path
+    click_button 'Habilitar este dispositivo'
+    expect(page).to have_content('Dispositivo habilitado')
+
+    click_button 'Sair'
+
+    expect(page).to have_link('Entrar')
+    expect(local_database_names).to be_empty
+  end
+
+  it 'refuses to promise offline persistence when IndexedDB is unavailable' do
+    visit devices_path
+    execute_script('Object.defineProperty(window, "indexedDB", { value: undefined, configurable: true })')
+
+    click_button 'Habilitar este dispositivo'
+
+    expect(page).to have_content('Armazenamento local indisponível')
+    expect(Device.count).to eq(0)
+  end
+
+  it 'clears the local device after an online revocation' do
+    visit devices_path
+    click_button 'Habilitar este dispositivo'
+    expect(page).to have_content('Dispositivo habilitado')
+
+    visit devices_path
+    click_button 'Revogar'
+
+    expect(page).to have_content('Dispositivo revogado')
+    expect(local_database_names).to be_empty
+  end
+
+  it 'drops an expired round package but keeps the device' do
+    visit devices_path
+    click_button 'Habilitar este dispositivo'
+    expect(page).to have_content('Dispositivo habilitado')
+
+    with_local_database(<<~JS)
+      await new Promise((resolve, reject) => {
+        const transaction = db.transaction(['metadata', 'round_package'], 'readwrite');
+        transaction.objectStore('metadata').put({ key: 'expires_at', value: #{1.minute.ago.iso8601.to_json} });
+        transaction.objectStore('round_package').put({ id: 'expired-resident' });
+        transaction.oncomplete = resolve;
+        transaction.onerror = () => reject(transaction.error);
+      });
+      db.close();
+      return true;
+    JS
+
+    visit devices_path
+
+    package_ids = with_local_database(<<~JS)
+      const records = await new Promise((resolve, reject) => {
+        const request = db.transaction('round_package').objectStore('round_package').getAll();
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      db.close();
+      return records.map((record) => record.id);
+    JS
+
+    expect(package_ids).to be_empty
+    expect(local_metadata['device_secret']).to be_present
+  end
+end

@@ -2,6 +2,13 @@
 import "@hotwired/turbo-rails"
 import "./controllers"
 
+// Registration failure must not break the app.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker").catch(() => {});
+  });
+}
+
 // FlyonUI
 // import "flyonui/flyonui"
 import "flyonui/dist/dropdown"

@@ -4,11 +4,17 @@
 
 import { application } from "./application"
 
+import ConnectivityController from "./connectivity_controller"
+application.register("connectivity", ConnectivityController)
+
 import HelloController from "./hello_controller"
 application.register("hello", HelloController)
 
 import NestedFormController from "./nested_form_controller"
 application.register("nested-form", NestedFormController)
+
+import OfflineQueueController from "./offline_queue_controller"
+application.register("offline-queue", OfflineQueueController)
 
 import PhotoPreviewController from "./photo_preview_controller"
 application.register("photo-preview", PhotoPreviewController)

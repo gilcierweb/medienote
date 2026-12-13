@@ -12,3 +12,5 @@ pt-BR:
         devices: Dispositivos
         sign_in: Entrar
         sign_out: Sair
+        online: Conectado
+        offline: Sem conexão

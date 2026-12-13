@@ -15,7 +15,7 @@ class DevicesController < ApplicationController
 
     if device.save
       respond_to do |format|
-        format.html { redirect_to devices_path, notice: t('.success') }
+        format.html { redirect_to devices_path, notice: t(".success") }
         format.json { render json: { device_id: device.device_id, expires_at: device.expires_at }, status: :created }
       end
     else
@@ -30,7 +30,7 @@ class DevicesController < ApplicationController
     authorize! :destroy, @device
     @device.revoke!
 
-    redirect_to devices_path, notice: t('.success'), status: :see_other
+    redirect_to devices_path, notice: t(".success"), status: :see_other
   end
 
   private

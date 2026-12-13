@@ -1,10 +1,19 @@
 <div class="flex flex-wrap items-center justify-between gap-2">
   <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
 
-  <button type="button" class="btn btn-primary" data-controller="offline-queue" data-action="offline-queue#enableDevice">
-    <span class="icon-[tabler--device-mobile-plus] size-5"></span>
-    <%= t('.enable') %>
-  </button>
+  <div class="flex flex-col items-end gap-1"
+       data-controller="offline-queue"
+       data-offline-queue-user-id-value="<%= current_user.id %>"
+       data-offline-queue-active-device-ids-value="<%= @devices.select(&:active?).map(&:device_id).to_json %>"
+       data-offline-queue-success-text-value="<%= t('.enabled') %>"
+       data-offline-queue-error-text-value="<%= t('.enable_error') %>"
+       data-offline-queue-unavailable-text-value="<%= t('.storage_unavailable') %>">
+    <button type="button" class="btn btn-primary" data-action="offline-queue#enableDevice">
+      <span class="icon-[tabler--device-mobile-plus] size-5"></span>
+      <%= t('.enable') %>
+    </button>
+    <p data-offline-queue-target="status" role="status" aria-live="polite" class="text-sm"></p>
+  </div>
 </div>
 
 <p class="text-base-content/80"><%= t('.description') %></p>

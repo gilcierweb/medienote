@@ -20,8 +20,21 @@
 
     <div class="flex items-center gap-2">
       <% if user_signed_in? %>
+        <div data-controller="connectivity" class="flex items-center gap-1 text-sm" aria-live="polite">
+          <span data-connectivity-target="online" class="hidden items-center gap-1 text-success">
+            <span class="icon-[tabler--wifi] size-4"></span><%= t('.online') %>
+          </span>
+          <span data-connectivity-target="offline" class="hidden items-center gap-1 text-warning">
+            <span class="icon-[tabler--wifi-off] size-4"></span><%= t('.offline') %>
+          </span>
+        </div>
         <span class="hidden text-sm md:inline"><%= current_user.email %></span>
-        <%= button_to t('.sign_out'), destroy_user_session_path, method: :delete, class: 'btn btn-secondary' %>
+        <%= button_to t('.sign_out'), destroy_user_session_path, method: :delete, class: 'btn btn-secondary',
+                      data: { controller: 'offline-queue',
+                              action: 'offline-queue#logout',
+                              'offline-queue-user-id-value': current_user.id,
+                              'offline-queue-error-text-value': t('devices.index.logout_error'),
+                              'offline-queue-pending-confirm-text-value': t('devices.index.pending_confirm') } %>
       <% else %>
         <%= link_to t('.sign_in'), new_user_session_path, class: 'btn btn-primary' %>
       <% end %>
