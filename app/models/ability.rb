@@ -36,7 +36,11 @@ class Ability
       else
         can :create_addendum, DailyRecord, author_id: user.id
         can :read, MedicationPrescription
-        can :manage, MedicationAdministration
+        can :create, MedicationAdministration
+        can :check, MedicationAdministration
+        cannot %i[create check], MedicationAdministration do |administration|
+          administration.medication_prescription&.high_alert?
+        end
       end
     end
 

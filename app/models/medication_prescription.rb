@@ -13,6 +13,7 @@
 #  name                :string           not null
 #  notes               :text
 #  route               :integer          not null
+#  source_document     :string
 #  starts_on           :date             not null
 #  created_at          :datetime         not null
 #  updated_at          :datetime         not null
@@ -55,6 +56,8 @@ class MedicationPrescription < ApplicationRecord
   normalizes :name, :dose, with: ->(value) { value.strip }
 
   validates :name, :dose, :starts_on, presence: true
+  validates :source_document, presence: true, on: :create
+  validates :source_document, length: { maximum: 255 }, allow_blank: true
   validates :notes, length: { maximum: 10_000 }, allow_blank: true
   validates :discontinued_reason, presence: true, if: :discontinued_at?
   validate :ends_on_after_starts_on

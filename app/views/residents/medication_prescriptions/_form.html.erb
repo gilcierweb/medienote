@@ -15,6 +15,11 @@
           <%= form.text_field :name, required: true, class: 'input w-full' %>
         </div>
 
+        <div class="sm:col-span-2">
+          <%= form.label :source_document, class: 'label-text' %>
+          <%= form.text_field :source_document, required: true, class: 'input w-full' %>
+        </div>
+
         <div>
           <%= form.label :dose, class: 'label-text' %>
           <%= form.text_field :dose, required: true, class: 'input w-full' %>

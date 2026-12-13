@@ -75,6 +75,18 @@ RSpec.describe MedicationAdministration, type: :model do
     expect(administration).to be_valid
   end
 
+  it 'requires a reason for an SOS dose even when administered' do
+    prescription = create(:medication_prescription, frequency: :as_needed)
+    administration = build(:medication_administration, medication_prescription: prescription,
+                                                       status: :administered, reason: nil)
+
+    expect(administration).not_to be_valid
+    expect(administration.errors[:reason]).to be_present
+
+    administration.reason = 'Dor intensa'
+    expect(administration).to be_valid
+  end
+
   it 'blocks an administered dose matching a resident allergy without an override' do
     resident = create(:resident)
     create(:resident_allergy, resident: resident, substance: 'Dipirona', severity: :severe)

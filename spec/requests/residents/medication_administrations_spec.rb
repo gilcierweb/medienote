@@ -74,6 +74,29 @@ RSpec.describe 'Residents::MedicationAdministrations', type: :request do
   end
 
   describe 'PATCH /residents/:resident_id/medication_prescriptions/:medication_prescription_id/administrations/:id/check' do
+    it 'denies a caregiver administering a high alert prescription' do
+      high_alert = create(:medication_prescription, :high_alert, resident: resident)
+      sign_in caregiver
+
+      expect do
+        post resident_medication_prescription_administrations_path(resident, high_alert), params: valid_params
+      end.not_to change(MedicationAdministration, :count)
+
+      expect(response).to redirect_to(root_path)
+    end
+
+    it 'denies a caregiver the second check of a high alert administration' do
+      high_alert = create(:medication_prescription, :high_alert, resident: resident)
+      administration = create(:medication_administration, medication_prescription: high_alert,
+                                                          administered_by: create(:user, :nurse))
+      sign_in caregiver
+
+      patch check_resident_medication_prescription_administration_path(resident, high_alert, administration)
+
+      expect(response).to redirect_to(root_path)
+      expect(administration.reload.second_check_by).to be_nil
+    end
+
     it 'records a second check by another professional' do
       sign_in nurse
       administration = create(:medication_administration, medication_prescription: prescription,

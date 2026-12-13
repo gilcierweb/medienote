@@ -49,6 +49,7 @@ pt-BR:
         ends_on: Término
         no_end: Sem data de término
         prescribed_by: Prescrita por
+        source_document: Documento de origem
         discontinued_by: Suspensa por
         notes: Observações
         discontinued_at: "Suspensa em %{date}"

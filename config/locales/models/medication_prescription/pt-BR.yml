@@ -16,6 +16,7 @@ pt-BR:
         ends_on: Término
         notes: Observações
         high_alert: Alta vigilância
+        source_document: Documento de origem
         discontinued_at: Suspensa em
         discontinued_reason: Motivo da suspensão
         schedules: Horários

@@ -130,7 +130,8 @@ residents.select(&:active?).each_with_index do |resident, index|
     dose: medication[:dose],
     route: medication[:route],
     frequency: :scheduled,
-    starts_on: rand(1..30).days.ago.to_date
+    starts_on: rand(1..30).days.ago.to_date,
+    source_document: 'Prescrição médica transcrita pela enfermagem'
   )
   medication[:times].each { |time| prescription.schedules.build(time_of_day: time) }
   prescription.save!

@@ -15,6 +15,7 @@ require 'rails_helper'
 #  name                :string           not null
 #  notes               :text
 #  route               :integer          not null
+#  source_document     :string
 #  starts_on           :date             not null
 #  created_at          :datetime         not null
 #  updated_at          :datetime         not null
@@ -89,6 +90,13 @@ RSpec.describe MedicationPrescription, type: :model do
     prescription.save!
 
     expect(prescription.client_uuid).to be_present
+  end
+
+  it 'requires the source document' do
+    prescription.source_document = ''
+
+    expect(prescription).not_to be_valid
+    expect(prescription.errors[:source_document]).to be_present
   end
 
   it 'is active until discontinued' do

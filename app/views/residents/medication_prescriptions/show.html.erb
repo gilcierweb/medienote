@@ -60,6 +60,10 @@
           <dt class="text-base-content/50 text-sm font-medium"><%= t('.prescribed_by') %></dt>
           <dd class="text-lg font-semibold"><%= @prescription.prescribed_by.email %></dd>
         </div>
+        <div>
+          <dt class="text-base-content/50 text-sm font-medium"><%= t('.source_document') %></dt>
+          <dd class="text-lg font-semibold"><%= @prescription.source_document %></dd>
+        </div>
         <% if @prescription.discontinued_at %>
           <div>
             <dt class="text-base-content/50 text-sm font-medium"><%= t('.discontinued_by') %></dt>
@@ -163,7 +167,7 @@
       <p class="text-base-content/60"><%= t('.no_administrations') %></p>
     <% end %>
 
-    <% if @prescription.active? && can?(:create, MedicationAdministration) %>
+    <% if @prescription.active? && can?(:create, @administration) %>
       <fieldset class="border-base-content/10 flex flex-col gap-3 border-t pt-4">
         <legend class="label-text"><%= t('.new_administration') %></legend>
 

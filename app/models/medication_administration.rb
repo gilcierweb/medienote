@@ -43,7 +43,7 @@ class MedicationAdministration < ApplicationRecord
 
   validates :scheduled_at, :administered_at, presence: true
   validates :scheduled_at, uniqueness: { scope: :medication_prescription_id }
-  validates :reason, presence: true, unless: :administered?
+  validates :reason, presence: true, if: :reason_required?
   validates :second_checked_at, presence: true, if: :second_check_by_id?
   validate :allergy_conflict_documented
   validate :second_checker_differs_from_administrator
@@ -66,6 +66,12 @@ class MedicationAdministration < ApplicationRecord
   end
 
   private
+
+  # A dose is only registered as given without a reason when it is not an SOS
+  # dose; SOS always needs the clinical justification of the moment.
+  def reason_required?
+    !administered? || medication_prescription&.as_needed?
+  end
 
   def second_checker_differs_from_administrator
     return if second_check_by.blank? || administered_by.blank? || second_check_by != administered_by
