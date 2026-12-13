@@ -476,7 +476,7 @@ This system handles personal and care-related data about older adults.
 - The **contracting care institution is the controller** and must appoint its own DPO (encarregado) and publish the contact channel. Whoever hosts or operates the system on its behalf acts as operator/subprocessor.
 - Care records rely on health protection and legal obligation; **consent is only used for accessory purposes** (photo, family communication, research).
 - Consent is recorded on the resident's Privacy page. The **legal guardian grants it for the resident**; the resident grants it when capable. The evidence field records who signed and any capacity assessment. Consent can be revoked and its history is kept.
-- Using a resident's photo requires recorded consent. The upload is not blocked by the application, so the team must confirm consent before attaching it.
+- Using a resident's photo requires recorded consent. The application blocks a new photo unless a photo consent is active; consent is recorded on the resident's Privacy page.
 - Handing data to the family is a **courtesy, not a direct export**: it happens only through a recorded data subject request, handled and authorized by a manager.
 
 ### Retention
