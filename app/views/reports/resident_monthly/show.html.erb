@@ -20,73 +20,105 @@
   </div>
 </div>
 
-<% if @daily_records.any? %>
-  <div class="flex flex-col gap-6">
-    <% @daily_records.each do |record| %>
-      <article class="card shadow-base-300/10 shadow-md">
-        <div class="card-body gap-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="card-title text-lg"><%= l(record.recorded_on) %></h2>
-            <span class="badge badge-soft rounded-field <%= daily_record_status_badge_class(record) %>">
-              <%= enum_label(record, :status) %>
-            </span>
-          </div>
+<% if @authors.present? %>
+  <%= form_with url: resident_monthly_report_path(resident_id: @resident.public_uuid, month: @month.strftime('%Y-%m')),
+                method: :get,
+                data: { turbo_frame: 'monthly_records', turbo_action: 'advance' },
+                class: 'mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4 xl:items-end' do |form| %>
+    <div>
+      <%= form.label :status, DailyRecord.human_attribute_name(:status), class: 'label-text' %>
+      <%= form.select :status,
+                      DailyRecord.statuses.keys.map { |status| [t("activerecord.enums.daily_record.status.#{status}"), status] },
+                      { include_blank: t('.all_statuses'), selected: params[:status] },
+                      class: 'select w-full' %>
+    </div>
 
-          <p class="text-base-content/60 text-sm">
-            <%= t('.author') %>: <%= record.author.profile&.full_name || record.author.email %>
-            · <%= t('.timestamps') %> <%= l(record.created_at) %>
-            <% if record.completed_at %>
-              · <%= t('.completed_at') %> <%= l(record.completed_at) %>
-            <% end %>
-          </p>
+    <div>
+      <%= form.label :author_id, DailyRecord.human_attribute_name(:author), class: 'label-text' %>
+      <%= form.select :author_id,
+                      @authors.map { |author| [author.profile&.full_name || author.email, author.id] },
+                      { include_blank: t('.all_authors'), selected: params[:author_id] },
+                      class: 'select w-full' %>
+    </div>
 
-          <dl class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            <% %i[appetite_status hydration_status hygiene_status sleep_status mood_status elimination_status].each do |attribute| %>
-              <div class="border-base-content/20 flex items-center justify-between gap-3 border-b pb-2">
-                <dt class="text-base-content/60 text-sm"><%= DailyRecord.human_attribute_name(attribute) %></dt>
-                <dd class="text-sm font-medium"><%= enum_label(record, attribute) %></dd>
+    <div>
+      <%= form.label :q, t('.search'), class: 'label-text' %>
+      <%= form.search_field :q, value: params[:q], class: 'input w-full', placeholder: t('.search_placeholder') %>
+    </div>
+
+    <%= form.submit t('.filter'), class: 'btn btn-soft btn-secondary' %>
+  <% end %>
+<% end %>
+
+<%= turbo_frame_tag 'monthly_records' do %>
+  <% if @daily_records.any? %>
+    <div class="flex flex-col gap-6">
+      <% @daily_records.each do |record| %>
+        <article class="card shadow-base-300/10 shadow-md">
+          <div class="card-body gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="card-title text-lg"><%= l(record.recorded_on) %></h2>
+              <span class="badge badge-soft rounded-field <%= daily_record_status_badge_class(record) %>">
+                <%= enum_label(record, :status) %>
+              </span>
+            </div>
+
+            <p class="text-base-content/60 text-sm">
+              <%= t('.author') %>: <%= record.author.profile&.full_name || record.author.email %>
+              · <%= t('.timestamps') %> <%= l(record.created_at) %>
+              <% if record.completed_at %>
+                · <%= t('.completed_at') %> <%= l(record.completed_at) %>
+              <% end %>
+            </p>
+
+            <dl class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              <% %i[appetite_status hydration_status hygiene_status sleep_status mood_status elimination_status].each do |attribute| %>
+                <div class="border-base-content/20 flex items-center justify-between gap-3 border-b pb-2">
+                  <dt class="text-base-content/60 text-sm"><%= DailyRecord.human_attribute_name(attribute) %></dt>
+                  <dd class="text-sm font-medium"><%= enum_label(record, attribute) %></dd>
+                </div>
+              <% end %>
+            </dl>
+
+            <p class="text-sm"><strong><%= t('.diaper_count') %>:</strong> <%= record.diaper_count %></p>
+
+            <div>
+              <p class="text-sm font-medium"><%= t('.general_notes') %>:</p>
+              <% if record.general_notes.present? %>
+                <div class="text-base-content/80 text-sm"><%= simple_format(record.general_notes) %></div>
+              <% else %>
+                <p class="text-base-content/60 text-sm"><%= t('.no_notes') %></p>
+              <% end %>
+            </div>
+
+            <% if record.daily_record_incidents.any? %>
+              <div>
+                <p class="text-sm font-medium"><%= t('.incidents') %>:</p>
+                <ul class="mt-2 flex flex-col gap-2">
+                  <% record.daily_record_incidents.sort_by(&:occurred_at).each do |incident| %>
+                    <li class="border-base-content/20 rounded-box flex flex-wrap items-center gap-2 border px-3 py-2 text-sm">
+                      <span class="text-base-content/70"><%= l(incident.occurred_at, format: :default) %></span>
+                      <span class="badge badge-soft rounded-field <%= incident_severity_badge_class(incident) %>">
+                        <%= enum_label(incident, :severity) %>
+                      </span>
+                      <span><%= incident.description %></span>
+                    </li>
+                  <% end %>
+                </ul>
               </div>
             <% end %>
-          </dl>
-
-          <p class="text-sm"><strong><%= t('.diaper_count') %>:</strong> <%= record.diaper_count %></p>
-
-          <div>
-            <p class="text-sm font-medium"><%= t('.general_notes') %>:</p>
-            <% if record.general_notes.present? %>
-              <div class="text-base-content/80 text-sm"><%= simple_format(record.general_notes) %></div>
-            <% else %>
-              <p class="text-base-content/60 text-sm"><%= t('.no_notes') %></p>
-            <% end %>
           </div>
-
-          <% if record.daily_record_incidents.any? %>
-            <div>
-              <p class="text-sm font-medium"><%= t('.incidents') %>:</p>
-              <ul class="mt-2 flex flex-col gap-2">
-                <% record.daily_record_incidents.sort_by(&:occurred_at).each do |incident| %>
-                  <li class="border-base-content/20 rounded-box flex flex-wrap items-center gap-2 border px-3 py-2 text-sm">
-                    <span class="text-base-content/70"><%= l(incident.occurred_at, format: :default) %></span>
-                    <span class="badge badge-soft rounded-field <%= incident_severity_badge_class(incident) %>">
-                      <%= enum_label(incident, :severity) %>
-                    </span>
-                    <span><%= incident.description %></span>
-                  </li>
-                <% end %>
-              </ul>
-            </div>
-          <% end %>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="card shadow-base-300/10 shadow-md">
+      <div class="card-body">
+        <div class="flex min-h-60 flex-col items-center justify-center gap-2 text-center">
+          <span class="icon-[tabler--clipboard-off] size-8"></span>
+          <span><%= t('.empty') %></span>
         </div>
-      </article>
-    <% end %>
-  </div>
-<% else %>
-  <div class="card shadow-base-300/10 shadow-md">
-    <div class="card-body">
-      <div class="flex min-h-60 flex-col items-center justify-center gap-2 text-center">
-        <span class="icon-[tabler--clipboard-off] size-8"></span>
-        <span><%= t('.empty') %></span>
       </div>
     </div>
-  </div>
+  <% end %>
 <% end %>

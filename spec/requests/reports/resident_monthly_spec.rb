@@ -4,8 +4,8 @@ RSpec.describe 'Reports::ResidentMonthly', type: :request do
   let(:nurse) { create(:user, :nurse) }
   let(:resident) { create(:resident, full_name: 'Maria Historico') }
 
-  def report_path(month: '2026-11')
-    resident_monthly_report_path(resident_id: resident.public_uuid, month: month)
+  def report_path(month: '2026-11', **params)
+    resident_monthly_report_path(resident_id: resident.public_uuid, month: month, **params)
   end
 
   it 'redirects anonymous visitors to sign in' do
@@ -65,5 +65,47 @@ RSpec.describe 'Reports::ResidentMonthly', type: :request do
 
     expect(response).to have_http_status(:ok)
     expect(response.body).to include('Nota do mes atual')
+  end
+
+  it 'filters the records by status inside a turbo frame' do
+    sign_in nurse
+    create(:daily_record, :completed, resident: resident, recorded_on: Date.new(2026, 11, 2),
+                           author: nurse, general_notes: 'Registro concluido')
+    create(:daily_record, resident: resident, recorded_on: Date.new(2026, 11, 3),
+                           author: nurse, general_notes: 'Registro rascunho')
+
+    get report_path(status: 'completed')
+
+    expect(response.body).to include('Registro concluido')
+    expect(response.body).not_to include('Registro rascunho')
+    expect(response.body).to include('turbo-frame id="monthly_records"')
+    expect(response.body).to include('data-turbo-frame="monthly_records"')
+  end
+
+  it 'filters the records by author' do
+    sign_in nurse
+    other_nurse = create(:user, :nurse)
+    create(:daily_record, resident: resident, recorded_on: Date.new(2026, 11, 2),
+                         author: nurse, general_notes: 'Feito por Dalila')
+    create(:daily_record, resident: resident, recorded_on: Date.new(2026, 11, 3),
+                         author: other_nurse, general_notes: 'Feito por Marina')
+
+    get report_path(author_id: nurse.id)
+
+    expect(response.body).to include('Feito por Dalila')
+    expect(response.body).not_to include('Feito por Marina')
+  end
+
+  it 'filters the records by notes content' do
+    sign_in nurse
+    create(:daily_record, resident: resident, recorded_on: Date.new(2026, 11, 2),
+                         general_notes: 'Paciente com febre alta')
+    create(:daily_record, resident: resident, recorded_on: Date.new(2026, 11, 3),
+                         general_notes: 'Paciente tranquilo')
+
+    get report_path(q: 'febre')
+
+    expect(response.body).to include('Paciente com febre alta')
+    expect(response.body).not_to include('Paciente tranquilo')
   end
 end

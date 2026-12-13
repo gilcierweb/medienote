@@ -14,3 +14,8 @@ pt-BR:
         back: Voltar
         empty: Nenhum registro neste período.
         no_notes: Sem anotações.
+        filter: Filtrar
+        all_statuses: Todas as situações
+        all_authors: Todos os autores
+        search: Buscar
+        search_placeholder: Buscar nas anotações

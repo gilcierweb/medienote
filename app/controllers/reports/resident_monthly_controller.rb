@@ -5,10 +5,29 @@ module Reports
       authorize! :read, @resident
       @can_export = can?(:create, ReportExport)
       @month = ReportExport.month_from_param(params[:month])
-      @daily_records = @resident.daily_records
-                               .where(recorded_on: @month.all_month)
-                               .includes(:daily_record_incidents, author: :profile)
-                               .order(:recorded_on)
+      records = @resident.daily_records
+                         .where(recorded_on: @month.all_month)
+                         .includes(:daily_record_incidents, author: :profile)
+                         .order(:recorded_on)
+      @authors = monthly_authors(records)
+      @daily_records = filtered(records)
+    end
+
+    private
+
+    def monthly_authors(records)
+      User.where(id: records.reorder(nil).distinct.pluck(:author_id))
+          .includes(:profile)
+          .sort_by { |user| user.profile&.full_name || user.email }
+    end
+
+    def filtered(records)
+      records = records.where(status: params[:status]) if DailyRecord.statuses.key?(params[:status])
+      records = records.where(author_id: params[:author_id]) if params[:author_id].present?
+      if params[:q].present?
+        records = records.where("general_notes ILIKE ?", "%#{ActiveRecord::Base.sanitize_sql_like(params[:q])}%")
+      end
+      records
     end
   end
 end

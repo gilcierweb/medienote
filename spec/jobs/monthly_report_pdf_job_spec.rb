@@ -43,6 +43,13 @@ RSpec.describe MonthlyReportPdfJob do
     expect(rendered_html.first).not_to include('Maria Synthetic', 'Mes anterior')
   end
 
+  it 'renders the report without the interactive filters' do
+    described_class.perform_now(report_export.id)
+
+    expect(rendered_html.first).to include('Histórico mensal')
+    expect(rendered_html.first).not_to include('data-turbo-frame="monthly_records"')
+  end
+
   it 'is idempotent and does not render again when completed' do
     described_class.perform_now(report_export.id)
     described_class.perform_now(report_export.id)
