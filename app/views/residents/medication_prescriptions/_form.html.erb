@@ -1,57 +1,59 @@
 <%= form_with model: [resident, prescription], class: 'flex flex-col gap-6' do |form| %>
-  <% if prescription.errors.any? %>
-    <ul role="alert" class="alert alert-error">
-      <% prescription.errors.full_messages.each do |message| %>
-        <li><%= message %></li>
-      <% end %>
-    </ul>
-  <% end %>
+  <%= render_form_errors(prescription.errors.full_messages) %>
 
   <div class="card shadow-base-300/10 shadow-md">
     <div class="card-body gap-6">
       <div class="grid gap-4 sm:grid-cols-2">
         <div class="sm:col-span-2">
           <%= form.label :name, class: 'label-text' %>
-          <%= form.text_field :name, required: true, class: 'input w-full' %>
+          <%= form.text_field :name, required: true, class: field_class(prescription, :name, 'input w-full') %>
+          <%= render_field_error(prescription, :name) %>
         </div>
 
         <div class="sm:col-span-2">
           <%= form.label :source_document, class: 'label-text' %>
-          <%= form.text_field :source_document, required: true, class: 'input w-full' %>
+          <%= form.text_field :source_document, required: true, class: field_class(prescription, :source_document, 'input w-full') %>
+          <%= render_field_error(prescription, :source_document) %>
         </div>
 
         <div>
           <%= form.label :dose, class: 'label-text' %>
-          <%= form.text_field :dose, required: true, class: 'input w-full' %>
+          <%= form.text_field :dose, required: true, class: field_class(prescription, :dose, 'input w-full') %>
+          <%= render_field_error(prescription, :dose) %>
         </div>
 
         <div>
           <%= form.label :route, class: 'label-text' %>
           <%= form.select :route,
                           MedicationPrescription.routes.keys.map { |route| [t("activerecord.enums.medication_prescription.route.#{route}"), route] },
-                          {}, class: 'select w-full' %>
+                          {}, class: field_class(prescription, :route, 'select w-full') %>
+          <%= render_field_error(prescription, :route) %>
         </div>
 
         <div>
           <%= form.label :frequency, class: 'label-text' %>
           <%= form.select :frequency,
                           MedicationPrescription.frequencies.keys.map { |frequency| [t("activerecord.enums.medication_prescription.frequency.#{frequency}"), frequency] },
-                          {}, class: 'select w-full' %>
+                          {}, class: field_class(prescription, :frequency, 'select w-full') %>
+          <%= render_field_error(prescription, :frequency) %>
         </div>
 
         <div>
           <%= form.label :starts_on, class: 'label-text' %>
-          <%= form.date_field :starts_on, required: true, class: 'input w-full' %>
+          <%= form.date_field :starts_on, required: true, class: field_class(prescription, :starts_on, 'input w-full') %>
+          <%= render_field_error(prescription, :starts_on) %>
         </div>
 
         <div>
           <%= form.label :ends_on, class: 'label-text' %>
-          <%= form.date_field :ends_on, class: 'input w-full' %>
+          <%= form.date_field :ends_on, class: field_class(prescription, :ends_on, 'input w-full') %>
+          <%= render_field_error(prescription, :ends_on) %>
         </div>
 
         <div class="sm:col-span-2">
           <%= form.label :notes, class: 'label-text' %>
-          <%= form.text_area :notes, rows: 3, class: 'textarea w-full' %>
+          <%= form.text_area :notes, rows: 3, class: field_class(prescription, :notes, 'textarea w-full') %>
+          <%= render_field_error(prescription, :notes) %>
         </div>
 
         <div class="flex items-center gap-3 sm:col-span-2">
@@ -67,9 +69,12 @@
         <%= form.fields_for :schedules do |schedule_form| %>
           <div class="flex items-center gap-3">
             <%= schedule_form.label :time_of_day, t('.time'), class: 'label-text' %>
-            <%= schedule_form.time_field :time_of_day, class: 'input' %>
+            <%= schedule_form.time_field :time_of_day, class: field_class(schedule_form.object, :time_of_day, 'input') %>
+            <%= render_field_error(schedule_form.object, :time_of_day) %>
           </div>
         <% end %>
+
+        <%= render_field_error(prescription, :schedules) %>
       </fieldset>
     </div>
   </div>

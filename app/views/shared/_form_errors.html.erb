@@ -1,0 +1,8 @@
+<%# locals: (messages:) %>
+<% if messages.present? %>
+  <ul role="alert" class="alert alert-error">
+    <% messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>

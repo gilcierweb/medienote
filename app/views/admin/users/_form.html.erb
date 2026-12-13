@@ -1,12 +1,6 @@
 <%= form_with model: [:admin, user], class: 'flex flex-col gap-6' do |form| %>
-  <% errors = user.errors.full_messages + Array(user.profile&.errors&.full_messages) %>
-  <% if errors.any? %>
-    <ul role="alert" class="alert alert-error">
-      <% errors.each do |message| %>
-        <li><%= message %></li>
-      <% end %>
-    </ul>
-  <% end %>
+  <% profile = user.profile || Profile.new %>
+  <%= render_form_errors(user.errors.full_messages + Array(user.profile&.errors&.full_messages)) %>
 
   <div class="card shadow-base-300/10 shadow-md">
     <div class="card-body gap-6">
@@ -43,12 +37,14 @@
         <div class="grid gap-4 sm:grid-cols-2">
           <div>
             <%= profile_form.label :full_name, class: "label-text" %>
-            <%= profile_form.text_field :full_name, required: true, class: 'input w-full' %>
+            <%= profile_form.text_field :full_name, required: true, class: field_class(profile, :full_name, 'input w-full') %>
+            <%= render_field_error(profile, :full_name) %>
           </div>
 
           <div>
             <%= profile_form.label :phone, class: "label-text" %>
-            <%= profile_form.telephone_field :phone, class: 'input w-full' %>
+            <%= profile_form.telephone_field :phone, class: field_class(profile, :phone, 'input w-full') %>
+            <%= render_field_error(profile, :phone) %>
           </div>
         </div>
       <% end %>

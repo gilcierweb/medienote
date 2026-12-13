@@ -3,13 +3,7 @@
                       action: 'submit->offline-queue#submit',
                       'offline-queue-user-id-value': current_user.id,
                       'offline-queue-texts-value': t('offline.texts').to_json } do |form| %>
-  <% if daily_record.errors.any? %>
-    <ul role="alert" class="alert alert-error">
-      <% daily_record.errors.full_messages.each do |message| %>
-        <li><%= message %></li>
-      <% end %>
-    </ul>
-  <% end %>
+  <%= render_form_errors(daily_record.errors.full_messages) %>
 
   <%= hidden_field_tag :resident, daily_record.resident&.public_uuid %>
   <%= hidden_field_tag :shift_id, @shift&.id %>
@@ -32,7 +26,8 @@
                               [t("activerecord.enums.daily_record.#{attribute}.#{name}"), name]
                             },
                             {},
-                            class: 'select w-full' %>
+                            class: field_class(daily_record, attribute, 'select w-full') %>
+            <%= render_field_error(daily_record, attribute) %>
           </div>
         <% end %>
       </div>
@@ -40,20 +35,23 @@
       <div class="grid gap-4 sm:grid-cols-2">
         <div>
           <%= form.label :diaper_count, class: 'label-text' %>
-          <%= form.number_field :diaper_count, min: 0, step: 1, class: 'input w-full' %>
+          <%= form.number_field :diaper_count, min: 0, step: 1, class: field_class(daily_record, :diaper_count, 'input w-full') %>
+          <%= render_field_error(daily_record, :diaper_count) %>
         </div>
 
         <% if daily_record.persisted? && daily_record.completed? %>
           <div>
             <%= form.label :audit_comment, class: 'label-text' %>
-            <%= form.text_area :audit_comment, class: 'textarea w-full' %>
+            <%= form.text_area :audit_comment, class: field_class(daily_record, :audit_comment, 'textarea w-full') %>
+            <%= render_field_error(daily_record, :audit_comment) %>
           </div>
         <% end %>
       </div>
 
       <div>
         <%= form.label :general_notes, class: 'label-text' %>
-        <%= form.text_area :general_notes, maxlength: 10_000, class: 'textarea w-full' %>
+        <%= form.text_area :general_notes, maxlength: 10_000, class: field_class(daily_record, :general_notes, 'textarea w-full') %>
+        <%= render_field_error(daily_record, :general_notes) %>
       </div>
     </div>
   </div>

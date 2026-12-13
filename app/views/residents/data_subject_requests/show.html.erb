@@ -60,31 +60,26 @@
       <%= form_with model: @data_subject_request,
                     url: resident_data_subject_request_path(@resident, @data_subject_request),
                     class: 'flex flex-col gap-4' do |form| %>
-        <% if @data_subject_request.errors.any? %>
-          <div class="alert alert-error">
-            <ul class="list-inside list-disc">
-              <% @data_subject_request.errors.full_messages.each do |message| %>
-                <li><%= message %></li>
-              <% end %>
-            </ul>
-          </div>
-        <% end %>
+        <%= render_form_errors(@data_subject_request.errors.full_messages) %>
 
         <div>
           <%= form.label :status, class: 'label-text' %>
           <%= form.select :status,
                           DataSubjectRequest.statuses.keys.map { |status| [t("activerecord.enums.data_subject_request.status.#{status}"), status] },
-                          {}, required: true, class: 'select w-full' %>
+                          {}, required: true, class: field_class(@data_subject_request, :status, 'select w-full') %>
+          <%= render_field_error(@data_subject_request, :status) %>
         </div>
 
         <div>
           <%= form.label :responded_at, class: 'label-text' %>
-          <%= form.datetime_local_field :responded_at, class: 'input w-full' %>
+          <%= form.datetime_local_field :responded_at, class: field_class(@data_subject_request, :responded_at, 'input w-full') %>
+          <%= render_field_error(@data_subject_request, :responded_at) %>
         </div>
 
         <div>
           <%= form.label :response_summary, class: 'label-text' %>
-          <%= form.text_area :response_summary, rows: 4, class: 'textarea w-full' %>
+          <%= form.text_area :response_summary, rows: 4, class: field_class(@data_subject_request, :response_summary, 'textarea w-full') %>
+          <%= render_field_error(@data_subject_request, :response_summary) %>
         </div>
 
         <%= form.submit t('.save'), class: 'btn btn-primary' %>

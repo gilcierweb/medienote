@@ -4,7 +4,8 @@
   <div class="grid gap-4 sm:grid-cols-2">
     <div>
       <%= form.label :occurred_at, class: 'label-text' %>
-      <%= form.datetime_local_field :occurred_at, class: 'input w-full' %>
+      <%= form.datetime_local_field :occurred_at, class: field_class(form.object, :occurred_at, 'input w-full') %>
+      <%= render_field_error(form.object, :occurred_at) %>
     </div>
 
     <div>
@@ -14,13 +15,15 @@
                         [t("activerecord.enums.daily_record_incident.severity.#{severity}"), severity]
                       },
                       {},
-                      class: 'select w-full' %>
+                      class: field_class(form.object, :severity, 'select w-full') %>
+      <%= render_field_error(form.object, :severity) %>
     </div>
   </div>
 
   <div class="mt-4">
     <%= form.label :description, class: 'label-text' %>
-    <%= form.text_area :description, maxlength: 10_000, class: 'textarea w-full' %>
+    <%= form.text_area :description, maxlength: 10_000, class: field_class(form.object, :description, 'textarea w-full') %>
+    <%= render_field_error(form.object, :description) %>
   </div>
 
   <div class="mt-4">

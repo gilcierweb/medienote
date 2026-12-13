@@ -1,23 +1,19 @@
 <%= form_with model: resident, class: 'flex flex-col gap-6' do |form| %>
-  <% if resident.errors.any? %>
-    <ul role="alert" class="alert alert-error">
-      <% resident.errors.full_messages.each do |message| %>
-        <li><%= message %></li>
-      <% end %>
-    </ul>
-  <% end %>
+  <%= render_form_errors(resident.errors.full_messages) %>
 
   <div class="card shadow-base-300/10 shadow-md">
     <div class="card-body gap-6">
       <div class="grid gap-4 sm:grid-cols-2">
         <div class="sm:col-span-2">
           <%= form.label :full_name, class: "label-text" %>
-          <%= form.text_field :full_name, required: true, class: 'input w-full' %>
+          <%= form.text_field :full_name, required: true, class: field_class(resident, :full_name, 'input w-full') %>
+          <%= render_field_error(resident, :full_name) %>
         </div>
 
         <div>
           <%= form.label :birth_date, class: "label-text" %>
-          <%= form.date_field :birth_date, class: 'input w-full' %>
+          <%= form.date_field :birth_date, class: field_class(resident, :birth_date, 'input w-full') %>
+          <%= render_field_error(resident, :birth_date) %>
         </div>
 
         <div>
@@ -43,8 +39,9 @@
             <%= form.label :photo, class: "label-text" %>
             <%= form.file_field :photo,
                                 accept: 'image/jpeg,image/png',
-                                class: 'input w-full',
+                                class: field_class(resident, :photo, 'input w-full'),
                                 data: { photo_preview_target: 'input', action: 'change->photo-preview#preview' } %>
+            <%= render_field_error(resident, :photo) %>
             <p class="text-base-content/60 mt-1 text-sm"><%= t('.photo_consent_hint') %></p>
             <img data-photo-preview-target="preview" class="mt-2 hidden max-w-xs rounded-box" alt="">
           </div>
