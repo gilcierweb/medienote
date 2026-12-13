@@ -55,7 +55,7 @@
                       </div>
                     </div>
                     <div>
-                      <%= link_to resident.full_name, resident_path(resident), class: 'resident-name font-medium' %>
+                      <%= link_to resident.full_name, resident_path(resident), class: 'resident-name font-medium', data: { turbo_frame: '_top' } %>
                       <div class="text-sm opacity-50">
                         <%= resident.room_number.present? ? "#{Resident.human_attribute_name(:room_number)} #{resident.room_number}" : t('.no_room') %>
                       </div>
@@ -70,10 +70,10 @@
                 <td><%= l(resident.admission_on, format: :default) if resident.admission_on %></td>
                 <td class="text-end">
                   <div class="flex justify-end">
-                    <%= link_to resident_path(resident), class: 'btn btn-circle btn-text btn-sm', aria: { label: t('.view') } do %>
+                    <%= link_to resident_path(resident), class: 'btn btn-circle btn-text btn-sm', aria: { label: t('.view') }, data: { turbo_frame: '_top' } do %>
                       <span class="icon-[tabler--eye] size-5"></span>
                     <% end %>
-                    <%= link_to edit_resident_path(resident), class: 'btn btn-circle btn-text btn-sm', aria: { label: t('.edit') } do %>
+                    <%= link_to edit_resident_path(resident), class: 'btn btn-circle btn-text btn-sm', aria: { label: t('.edit') }, data: { turbo_frame: '_top' } do %>
                       <span class="icon-[tabler--pencil] size-5"></span>
                     <% end %>
                   </div>

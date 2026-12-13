@@ -64,7 +64,7 @@
                 </td>
                 <td class="max-w-xs truncate"><%= audit.comment %></td>
                 <td class="text-end">
-                  <%= link_to audit_path(audit), class: 'btn btn-circle btn-text btn-sm', aria: { label: t('.show') } do %>
+                  <%= link_to audit_path(audit), class: 'btn btn-circle btn-text btn-sm', aria: { label: t('.show') }, data: { turbo_frame: '_top' } do %>
                     <span class="icon-[tabler--eye] size-5"></span>
                   <% end %>
                 </td>

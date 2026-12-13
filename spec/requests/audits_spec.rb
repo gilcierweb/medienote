@@ -20,6 +20,7 @@ RSpec.describe "Audits", type: :request do
       expect(response.body).to include('data-turbo-frame="audits_results"')
       expect(response.body).to include('data-turbo-action="advance"')
       expect(Nokogiri::HTML(response.body).css('nav.pagy a[data-turbo-frame="audits_results"]')).not_to be_empty
+      expect(Nokogiri::HTML(response.body).css('a[data-turbo-frame="_top"]')).not_to be_empty
     end
   end
 

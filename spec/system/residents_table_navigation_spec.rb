@@ -35,4 +35,15 @@ RSpec.describe 'Residents table navigation', type: :feature, js: true do
     expect(page).to have_content('Exibindo 11-11 de 11 residentes')
     expect(page.evaluate_script('window.__frameMarker')).to be(true)
   end
+
+  it 'leaves the results frame when opening a resident' do
+    resident = create(:resident, full_name: 'Aberta Synthetic')
+
+    visit residents_path
+    find("a[aria-label='Ver']").click
+
+    expect(page).to have_current_path(resident_path(resident))
+    expect(page).to have_content('Aberta Synthetic')
+    expect(page).not_to have_content('Content missing')
+  end
 end
