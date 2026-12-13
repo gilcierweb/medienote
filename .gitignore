@@ -51,6 +51,8 @@ docs/
 
 /node_modules
 .yarn
-coverage
+coverage/
 .pnp.cjs
 .pnp.loader.mjs
+
+.superpowers/

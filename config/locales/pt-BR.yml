@@ -1,0 +1,37 @@
+pt-BR:
+  roles:
+    admin: Administrador
+    manager: Gestor
+    nurse: Enfermeiro(a)
+    caregiver: Cuidador(a)
+  errors:
+    unauthorized: Acesso não autorizado.
+  dashboard:
+    index:
+      title: Painel
+      welcome: "Bem-vindo(a), %{name}."
+  admin:
+    users:
+      index:
+        title: Contas de usuário
+        new_user: Nova conta
+        email: Email
+        full_name: Nome
+        role: Perfil
+        show: Ver
+      show:
+        full_name: Nome
+        phone: Telefone
+        roles: Perfis
+        edit: Editar
+      new:
+        title: Nova conta
+      edit:
+        title: Editar conta
+      create:
+        success: Conta criada.
+      update:
+        success: Conta atualizada.
+      form:
+        role: Perfil
+        submit: Salvar

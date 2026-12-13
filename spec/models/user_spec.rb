@@ -1,5 +1,74 @@
 require 'rails_helper'
 
+# == Schema Information
+#
+# Table name: users
+#
+#  id                     :bigint           not null, primary key
+#  confirmation_sent_at   :datetime
+#  confirmation_token     :string
+#  confirmed_at           :datetime
+#  current_sign_in_at     :datetime
+#  current_sign_in_ip     :string
+#  email                  :string           default(""), not null
+#  encrypted_password     :string           default(""), not null
+#  failed_attempts        :integer          default(0), not null
+#  last_sign_in_at        :datetime
+#  last_sign_in_ip        :string
+#  locked_at              :datetime
+#  remember_created_at    :datetime
+#  reset_password_sent_at :datetime
+#  reset_password_token   :string
+#  sign_in_count          :integer          default(0), not null
+#  unconfirmed_email      :string
+#  unlock_token           :string
+#  created_at             :datetime         not null
+#  updated_at             :datetime         not null
+#
+# Indexes
+#
+#  index_users_on_confirmation_token    (confirmation_token) UNIQUE
+#  index_users_on_email                 (email) UNIQUE
+#  index_users_on_reset_password_token  (reset_password_token) UNIQUE
+#  index_users_on_unlock_token          (unlock_token) UNIQUE
+#
 RSpec.describe User, type: :model do
-  pending "add some examples to (or delete) #{__FILE__}"
+  subject(:user) { build(:user) }
+
+  it { is_expected.to be_valid }
+  it { is_expected.to have_one(:profile) }
+
+  it 'includes the trackable, lockable and timeoutable modules' do
+    expect(described_class.devise_modules).to include(:trackable, :lockable, :timeoutable)
+  end
+
+  it 'does not allow public registration' do
+    expect(described_class.devise_modules).not_to include(:registerable)
+  end
+
+  it 'keeps personal data out of the users table' do
+    expect(described_class.column_names).not_to include('full_name', 'phone', 'role')
+  end
+
+  it 'assigns roles through rolify' do
+    user.save!
+    user.add_role(:nurse)
+
+    expect(user.has_role?(:nurse)).to be(true)
+  end
+
+  it 'is not destroyed while a profile exists' do
+    user = create(:user)
+    create(:profile, user: user)
+
+    expect(user.destroy).to be(false)
+    expect(user.errors[:base]).to be_present
+  end
+
+  it 'enforces the profile foreign key at the database level' do
+    profile = create(:profile)
+
+    expect { profile.user.delete }
+      .to raise_error(ActiveRecord::StatementInvalid, /profiles/)
+  end
 end

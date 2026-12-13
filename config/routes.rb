@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
+  get "dashboard", to: "dashboard#index", as: :dashboard
+  namespace :admin do
+    resources :users, only: %i[index show new create edit update]
+  end
   get "home/index"
   get "home/show"
   devise_for :users

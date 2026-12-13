@@ -66,6 +66,7 @@ group :development, :test do
   gem 'factory_bot_rails'
   gem 'shoulda-matchers'
   gem 'faker'
+  gem 'bullet'
 end
 
 group :development do
@@ -75,7 +76,6 @@ group :development do
   gem "annotaterb", require: false
   gem "better_errors"
   gem "binding_of_caller"
-  gem "bullet"
 end
 
 group :test do

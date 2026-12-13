@@ -1,0 +1,43 @@
+<%= form_with model: [:admin, user] do |form| %>
+  <% errors = user.errors.full_messages + Array(user.profile&.errors&.full_messages) %>
+  <% if errors.any? %>
+    <ul role="alert" class="alert alert-error my-4">
+      <% errors.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <div class="my-4">
+    <%= form.label :email %><br>
+    <%= form.email_field :email, required: true, autocomplete: 'email', class: 'input' %>
+  </div>
+
+  <div class="my-4">
+    <%= form.label :password %><br>
+    <%= form.password_field :password, autocomplete: 'new-password', class: 'input' %>
+  </div>
+
+  <div class="my-4">
+    <%= label_tag :user_role, t('.role') %><br>
+    <%= select_tag 'user[role]',
+                   options_for_select(User::ROLE_NAMES.map { |name| [t("roles.#{name}"), name] },
+                                      user.roles.first&.name),
+                   id: 'user_role',
+                   class: 'select' %>
+  </div>
+
+  <%= form.fields_for :profile do |profile_form| %>
+    <div class="my-4">
+      <%= profile_form.label :full_name %><br>
+      <%= profile_form.text_field :full_name, required: true, class: 'input' %>
+    </div>
+
+    <div class="my-4">
+      <%= profile_form.label :phone %><br>
+      <%= profile_form.telephone_field :phone, class: 'input' %>
+    </div>
+  <% end %>
+
+  <%= form.submit t('.submit'), class: 'btn btn-primary' %>
+<% end %>
