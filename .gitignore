@@ -52,3 +52,5 @@ docs/
 /node_modules
 .yarn
 coverage
+.pnp.cjs
+.pnp.loader.mjs

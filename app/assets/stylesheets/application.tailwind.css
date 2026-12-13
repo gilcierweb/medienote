@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+@source "../../../public/*.html";
+@source "../../../app/views/**/*.html.erb";
+@source "../../../app/helpers/**/*.rb";
+@source "../../../app/assets/stylesheets/**/*.css";
+@source "../../../app/javascript/**/*.js";
+@source "../../../app/views/**/*";
+
+@plugin "flyonui";

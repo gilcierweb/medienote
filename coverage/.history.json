@@ -160,6 +160,57 @@
             "line": 0.0
           }
         }
+      },
+      {
+        "created_at": "2026-12-13T01:02:12Z",
+        "branch": "main",
+        "commit": "461bfd719f5db4185e0d0b6e148da56337c17110",
+        "totals": {
+          "line": 0.0
+        },
+        "groups": {
+          "Controllers": {
+            "line": 0.0
+          },
+          "Helpers": {
+            "line": 0.0
+          },
+          "Jobs": {
+            "line": 0.0
+          },
+          "Models": {
+            "line": 0.0
+          }
+        },
+        "files": {
+          "app/controllers/application_controller.rb": {
+            "line": 0.0
+          },
+          "app/controllers/home_controller.rb": {
+            "line": 0.0
+          },
+          "app/helpers/application_helper.rb": {
+            "line": 0.0
+          },
+          "app/helpers/home_helper.rb": {
+            "line": 0.0
+          },
+          "app/jobs/application_job.rb": {
+            "line": 0.0
+          },
+          "app/models/ability.rb": {
+            "line": 0.0
+          },
+          "app/models/application_record.rb": {
+            "line": 0.0
+          },
+          "app/models/role.rb": {
+            "line": 0.0
+          },
+          "app/models/user.rb": {
+            "line": 0.0
+          }
+        }
       }
     ]
   }
