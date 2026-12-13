@@ -4,8 +4,10 @@
 #
 #  id         :bigint           not null, primary key
 #  active     :boolean          default(TRUE), not null
+#  ends_at    :time
 #  name       :string           not null
 #  position   :integer          default(0), not null
+#  starts_at  :time
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #
