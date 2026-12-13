@@ -5,6 +5,8 @@ pt-BR:
     index:
       title: Ronda do dia
       round_date: 'Data: %{date}'
+      shift: Turno
+      switch_shift: Trocar
       edit: Editar
       view: Ver
       start: Iniciar
@@ -29,8 +31,8 @@ pt-BR:
     new:
       title: Novo registro diário
       back: Voltar à ronda
-      existing_record: Já existe um registro para este residente hoje. Abrindo o
-        registro existente.
+      existing_record: Já existe um registro para este residente neste turno.
+        Abrindo o registro existente.
     edit:
       title: Editar registro diário
       back: Voltar à ronda
@@ -45,6 +47,6 @@ pt-BR:
       remove: Remover
     create:
       saved: Registro salvo.
-      already_exists: Já existe um registro para este residente hoje.
+      already_exists: Já existe um registro para este residente neste turno.
     update:
       saved: Registro salvo.

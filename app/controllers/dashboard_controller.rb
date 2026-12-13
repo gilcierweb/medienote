@@ -5,7 +5,8 @@ class DashboardController < AuthenticatedController
     @active_residents = Resident.active
     @active_residents_count = @active_residents.count
 
-    @today_records = DailyRecord.where(recorded_on: Date.current, resident_id: @active_residents)
+    @current_shift = current_shift
+    @today_records = DailyRecord.where(recorded_on: Date.current, shift: @current_shift, resident_id: @active_residents)
     @today_completed_count = @today_records.completed.count
     @today_draft_count = @today_records.draft.count
     @today_progress = @active_residents_count.zero? ? 0 : (@today_completed_count * 100.0 / @active_residents_count).round

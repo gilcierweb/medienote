@@ -24,24 +24,28 @@
 #  updated_at          :datetime         not null
 #  author_id           :bigint           not null
 #  resident_id         :bigint           not null
+#  shift_id            :bigint           not null
 #
 # Indexes
 #
+#  idx_on_resident_id_recorded_on_shift_id_bd1d977eb8  (resident_id,recorded_on,shift_id) UNIQUE
 #  index_daily_records_on_author_id                    (author_id)
 #  index_daily_records_on_client_uuid                  (client_uuid) UNIQUE
 #  index_daily_records_on_resident_id                  (resident_id)
-#  index_daily_records_on_resident_id_and_recorded_on  (resident_id,recorded_on) UNIQUE
+#  index_daily_records_on_shift_id                     (shift_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (author_id => users.id) ON DELETE => restrict
 #  fk_rails_...  (resident_id => residents.id) ON DELETE => restrict
+#  fk_rails_...  (shift_id => shifts.id) ON DELETE => restrict
 #
 class DailyRecord < ApplicationRecord
   include ClientIdentifiable
 
   belongs_to :resident
   belongs_to :author, class_name: "User"
+  belongs_to :shift, optional: true
 
   audited
 
@@ -57,7 +61,10 @@ class DailyRecord < ApplicationRecord
   enum :elimination_status, { not_observed: 0, normal: 1, altered: 2 }, prefix: :elimination, validate: true
 
   validates :recorded_on, presence: true
-  validates :resident_id, uniqueness: { scope: :recorded_on }
+  # Transitional rule while records created before shifts keep a null shift_id.
+  # New records always belong to a shift.
+  validates :shift, presence: true, on: :create
+  validates :resident_id, uniqueness: { scope: %i[recorded_on shift_id] }
   validates :general_notes, length: { maximum: 10_000 }, allow_blank: true
   validates :incident_notes, length: { maximum: 10_000 }, allow_blank: true
   validates :diaper_count,

@@ -17,5 +17,7 @@ pt-BR:
         filter: Filtrar
         all_statuses: Todas as situações
         all_authors: Todos os autores
+        all_shifts: Todos os turnos
+        shift: Turno
         search: Buscar
         search_placeholder: Buscar nas anotações

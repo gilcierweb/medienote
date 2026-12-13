@@ -26,18 +26,21 @@ require 'rails_helper'
 #  updated_at          :datetime         not null
 #  author_id           :bigint           not null
 #  resident_id         :bigint           not null
+#  shift_id            :bigint           not null
 #
 # Indexes
 #
+#  idx_on_resident_id_recorded_on_shift_id_bd1d977eb8  (resident_id,recorded_on,shift_id) UNIQUE
 #  index_daily_records_on_author_id                    (author_id)
 #  index_daily_records_on_client_uuid                  (client_uuid) UNIQUE
 #  index_daily_records_on_resident_id                  (resident_id)
-#  index_daily_records_on_resident_id_and_recorded_on  (resident_id,recorded_on) UNIQUE
+#  index_daily_records_on_shift_id                     (shift_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (author_id => users.id) ON DELETE => restrict
 #  fk_rails_...  (resident_id => residents.id) ON DELETE => restrict
+#  fk_rails_...  (shift_id => shifts.id) ON DELETE => restrict
 #
 RSpec.describe DailyRecord, type: :model do
   subject(:daily_record) { build(:daily_record) }
@@ -199,6 +202,30 @@ RSpec.describe DailyRecord, type: :model do
       record = create(:daily_record, incident_notes: 'Queda registrada por texto')
 
       expect(record.offline_values[:incident_notes]).to eq('Queda registrada por texto')
+    end
+  end
+
+  describe 'shift uniqueness' do
+    it 'allows one record per resident and day in different shifts' do
+      resident = create(:resident)
+      recorded_on = Date.new(2026, 12, 13)
+      morning = create(:shift, name: 'Manhã', position: 0)
+      afternoon = create(:shift, name: 'Tarde', position: 1)
+      create(:daily_record, resident: resident, shift: morning, recorded_on: recorded_on)
+
+      expect(build(:daily_record, resident: resident, shift: afternoon, recorded_on: recorded_on)).to be_valid
+    end
+
+    it 'does not allow two records for the same resident, day and shift' do
+      resident = create(:resident)
+      recorded_on = Date.new(2026, 12, 13)
+      shift = create(:shift, name: 'Manhã')
+      create(:daily_record, resident: resident, shift: shift, recorded_on: recorded_on)
+
+      duplicate = build(:daily_record, resident: resident, shift: shift, recorded_on: recorded_on)
+
+      expect(duplicate).not_to be_valid
+      expect(duplicate.errors[:resident_id]).to be_present
     end
   end
 end

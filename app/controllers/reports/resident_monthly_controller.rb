@@ -7,9 +7,10 @@ module Reports
       @month = ReportExport.month_from_param(params[:month])
       records = @resident.daily_records
                          .where(recorded_on: @month.all_month)
-                         .includes(:daily_record_incidents, author: :profile)
+                         .includes(:daily_record_incidents, :shift, author: :profile)
                          .order(:recorded_on)
       @authors = monthly_authors(records)
+      @shifts = Shift.active.ordered
       @daily_records = filtered(records)
     end
 
@@ -22,6 +23,7 @@ module Reports
     end
 
     def filtered(records)
+      records = records.where(shift_id: params[:shift_id]) if params[:shift_id].present?
       records = records.where(status: params[:status]) if DailyRecord.statuses.key?(params[:status])
       records = records.where(author_id: params[:author_id]) if params[:author_id].present?
       if params[:q].present?

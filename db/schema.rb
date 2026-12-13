@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_131000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_140000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -100,10 +100,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_131000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.text "incident_notes"
+    t.bigint "shift_id", null: false
     t.index ["author_id"], name: "index_daily_records_on_author_id"
     t.index ["client_uuid"], name: "index_daily_records_on_client_uuid", unique: true
-    t.index ["resident_id", "recorded_on"], name: "index_daily_records_on_resident_id_and_recorded_on", unique: true
+    t.index ["resident_id", "recorded_on", "shift_id"], name: "idx_on_resident_id_recorded_on_shift_id_bd1d977eb8", unique: true
     t.index ["resident_id"], name: "index_daily_records_on_resident_id"
+    t.index ["shift_id"], name: "index_daily_records_on_shift_id"
     t.check_constraint "diaper_count IS NULL OR diaper_count >= 0", name: "daily_records_diaper_count_non_negative"
     t.check_constraint "general_notes IS NULL OR char_length(general_notes) <= 10000", name: "daily_records_general_notes_length"
     t.check_constraint "incident_notes IS NULL OR char_length(incident_notes) <= 10000", name: "daily_records_incident_notes_length"
@@ -231,6 +233,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_131000) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "daily_record_incidents", "daily_records", on_delete: :restrict
   add_foreign_key "daily_records", "residents", on_delete: :restrict
+  add_foreign_key "daily_records", "shifts", on_delete: :restrict
   add_foreign_key "daily_records", "users", column: "author_id", on_delete: :restrict
   add_foreign_key "devices", "users", on_delete: :restrict
   add_foreign_key "offline_sync_receipts", "daily_records", on_delete: :restrict

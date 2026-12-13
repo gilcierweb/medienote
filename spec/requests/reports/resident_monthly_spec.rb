@@ -108,4 +108,19 @@ RSpec.describe 'Reports::ResidentMonthly', type: :request do
     expect(response.body).to include('Paciente com febre alta')
     expect(response.body).not_to include('Paciente tranquilo')
   end
+
+  it 'filters the records by shift' do
+    sign_in nurse
+    morning = create(:shift, name: 'Manhã', position: 0)
+    afternoon = create(:shift, name: 'Tarde', position: 1)
+    create(:daily_record, resident: resident, shift: morning, recorded_on: Date.new(2026, 11, 2),
+                         general_notes: 'Registro da manhã')
+    create(:daily_record, resident: resident, shift: afternoon, recorded_on: Date.new(2026, 11, 3),
+                         general_notes: 'Registro da tarde')
+
+    get report_path(shift_id: afternoon.id)
+
+    expect(response.body).to include('Registro da tarde')
+    expect(response.body).not_to include('Registro da manhã')
+  end
 end

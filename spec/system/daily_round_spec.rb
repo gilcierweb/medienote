@@ -8,6 +8,8 @@ RSpec.describe 'Daily round', type: :system do
     login_as(nurse, scope: :user)
   end
 
+  let!(:shift) { create(:shift, name: 'Manhã', position: 0) }
+
   it 'saves a resident and advances to the next active one' do
     first = create(:resident, full_name: 'Ana Primeira')
     create(:resident, full_name: 'Bia Segunda')

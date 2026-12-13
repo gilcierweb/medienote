@@ -24,7 +24,15 @@
   <%= form_with url: resident_monthly_report_path(resident_id: @resident.public_uuid, month: @month.strftime('%Y-%m')),
                 method: :get,
                 data: { turbo_frame: 'monthly_records', turbo_action: 'advance' },
-                class: 'mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4 xl:items-end' do |form| %>
+                class: 'mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-5 xl:items-end' do |form| %>
+    <div>
+      <%= form.label :shift_id, t('.shift'), class: 'label-text' %>
+      <%= form.select :shift_id,
+                      @shifts.map { |shift| [ shift.name, shift.id ] },
+                      { include_blank: t('.all_shifts'), selected: params[:shift_id] },
+                      class: 'select w-full' %>
+    </div>
+
     <div>
       <%= form.label :status, DailyRecord.human_attribute_name(:status), class: 'label-text' %>
       <%= form.select :status,
@@ -58,9 +66,14 @@
           <div class="card-body gap-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="card-title text-lg"><%= l(record.recorded_on) %></h2>
-              <span class="badge badge-soft rounded-field <%= daily_record_status_badge_class(record) %>">
-                <%= enum_label(record, :status) %>
-              </span>
+              <div class="flex flex-wrap items-center gap-2">
+                <% if record.shift %>
+                  <span class="badge badge-soft rounded-field"><%= record.shift.name %></span>
+                <% end %>
+                <span class="badge badge-soft rounded-field <%= daily_record_status_badge_class(record) %>">
+                  <%= enum_label(record, :status) %>
+                </span>
+              </div>
             </div>
 
             <p class="text-base-content/60 text-sm">

@@ -6,6 +6,7 @@ pt-BR:
         recorded_on: Data do registro
         status: Situação
         author: Autor
+        shift: Turno
         appetite_status: Apetite
         hydration_status: Hidratação
         hygiene_status: Higiene

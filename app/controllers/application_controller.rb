@@ -4,6 +4,8 @@ class ApplicationController < ActionController::Base
 
   layout :layout_by_controller
 
+  helper_method :current_shift
+
   before_action :sync_pagy_locale
 
   rescue_from CanCan::AccessDenied do
@@ -21,6 +23,12 @@ class ApplicationController < ActionController::Base
   # Pagy 43 uses its own I18n and defaults to English.
   def sync_pagy_locale
     Pagy::I18n.locale = I18n.locale
+  end
+
+  # The shift in progress drives the round, the dashboard and offline packages.
+  # Without a configured shift, the first active one is used.
+  def current_shift
+    @current_shift ||= Shift.current || Shift.active.ordered.first
   end
 
   # Devise views live under app/views/users and render inside the auth layout.

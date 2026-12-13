@@ -49,4 +49,18 @@ RSpec.describe 'Dashboard', type: :request do
     expect(response.body).to include('Queda no corredor')
     expect(response.body).to include('Ana Synthetic')
   end
+
+  it 'counts only the rounds of the current shift' do
+    user = create(:user)
+    sign_in user
+    resident = create(:resident)
+    morning = create(:shift, name: 'Manhã', position: 0)
+    afternoon = create(:shift, name: 'Tarde', position: 1)
+    create(:daily_record, :completed, resident: resident, author: user, shift: morning)
+    create(:daily_record, :completed, resident: resident, author: user, shift: afternoon)
+
+    get dashboard_path
+
+    expect(response.body).to include('1/1')
+  end
 end

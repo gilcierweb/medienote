@@ -4,6 +4,7 @@ RSpec.describe 'DailyRecords', type: :request do
   let(:nurse) { create(:user, :nurse) }
   let(:manager) { create(:user, :manager) }
   let(:resident) { create(:resident) }
+  let!(:shift) { create(:shift, name: 'Manhã', position: 0) }
 
   let(:valid_params) do
     {
@@ -46,6 +47,18 @@ RSpec.describe 'DailyRecords', type: :request do
 
       expect { post daily_records_path, params: valid_params }.not_to change(DailyRecord, :count)
       expect(response).to redirect_to(edit_daily_record_path(existing))
+    end
+
+    it 'creates a record in another shift for the same resident and day' do
+      sign_in nurse
+      afternoon = create(:shift, name: 'Tarde', position: 1)
+      create(:daily_record, resident: resident, shift: shift, recorded_on: Date.current)
+
+      expect do
+        post daily_records_path, params: valid_params.merge(shift_id: afternoon.id)
+      end.to change(DailyRecord, :count).by(1)
+
+      expect(DailyRecord.last.shift).to eq(afternoon)
     end
 
     it 'returns 422 without mutation for an invalid check value' do
@@ -116,7 +129,7 @@ RSpec.describe 'DailyRecords', type: :request do
       }
 
       expect(DailyRecord.find_by(resident: first, recorded_on: Date.current)).to be_present
-      expect(response).to redirect_to(new_daily_record_path(resident: next_one.public_uuid))
+      expect(response).to redirect_to(new_daily_record_path(resident: next_one.public_uuid, shift_id: shift.id))
     end
 
     it 'returns to the list when the last active resident is saved' do
@@ -221,6 +234,18 @@ RSpec.describe 'DailyRecords', type: :request do
 
       expect(response.body).to include('Ativa Ronda')
       expect(response.body).not_to include('Arquivada Ronda')
+    end
+
+    it 'lists only the selected shift records' do
+      sign_in nurse
+      afternoon = create(:shift, name: 'Tarde', position: 1)
+      morning_record = create(:daily_record, resident: resident, shift: shift, recorded_on: Date.current)
+      afternoon_record = create(:daily_record, resident: resident, shift: afternoon, recorded_on: Date.current)
+
+      get daily_records_path(shift_id: afternoon.id)
+
+      expect(response.body).to include(edit_daily_record_path(afternoon_record))
+      expect(response.body).not_to include(edit_daily_record_path(morning_record))
     end
   end
 

@@ -32,7 +32,7 @@ class MonthlyReportPdfJob < ApplicationJob
   def report_html(report_export)
     daily_records = report_export.resident.daily_records
                                  .where(recorded_on: report_export.month.all_month)
-                                 .includes(:daily_record_incidents, author: :profile)
+                                 .includes(:daily_record_incidents, :shift, author: :profile)
                                  .order(:recorded_on)
 
     ApplicationController.render(

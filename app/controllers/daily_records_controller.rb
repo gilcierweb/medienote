@@ -1,10 +1,11 @@
 class DailyRecordsController < AuthenticatedController
   before_action :set_daily_record, only: %i[show edit update]
+  before_action :set_shift, only: %i[index new create]
 
   def index
     authorize! :read, DailyRecord
     @residents = Resident.active.order(:full_name, :id)
-    @records_by_resident = DailyRecord.where(recorded_on: Date.current).index_by(&:resident_id)
+    @records_by_resident = DailyRecord.where(recorded_on: Date.current, shift: @shift).index_by(&:resident_id)
   end
 
   def show
@@ -13,14 +14,14 @@ class DailyRecordsController < AuthenticatedController
 
   def new
     @resident = find_resident!
-    existing = DailyRecord.find_by(resident: @resident, recorded_on: Date.current)
+    existing = DailyRecord.find_by(resident: @resident, recorded_on: Date.current, shift: @shift)
 
     if existing
       redirect_to edit_daily_record_path(existing), notice: t(".existing_record")
       return
     end
 
-    @daily_record = DailyRecord.new(resident: @resident)
+    @daily_record = DailyRecord.new(resident: @resident, shift: @shift)
     authorize! :new, @daily_record
   end
 
@@ -29,6 +30,7 @@ class DailyRecordsController < AuthenticatedController
     @daily_record = DailyRecord.new(daily_record_params)
     @daily_record.resident = @resident
     @daily_record.author = current_user
+    @daily_record.shift = @shift
     @daily_record.recorded_on = Date.current
     authorize! :create, @daily_record
 
@@ -69,6 +71,11 @@ class DailyRecordsController < AuthenticatedController
     @daily_record = DailyRecord.includes(:resident, :daily_record_incidents).find(params[:id])
   end
 
+  def set_shift
+    @shift = Shift.find_by(id: params[:shift_id]) || current_shift
+    @shifts = Shift.active.ordered
+  end
+
   def find_resident!
     Resident.find_by!(public_uuid: params[:resident])
   end
@@ -91,7 +98,7 @@ class DailyRecordsController < AuthenticatedController
     case params[:commit]
     when "next", "complete"
       if next_resident_uuid
-        redirect_to new_daily_record_path(resident: next_resident_uuid), notice: t(".saved")
+        redirect_to new_daily_record_path(resident: next_resident_uuid, shift_id: @shift&.id), notice: t(".saved")
       else
         redirect_to daily_records_path, notice: t("daily_records.round_complete")
       end
@@ -108,7 +115,7 @@ class DailyRecordsController < AuthenticatedController
   end
 
   def open_existing_record
-    existing = DailyRecord.find_by!(resident: @resident, recorded_on: Date.current)
+    existing = DailyRecord.find_by!(resident: @resident, recorded_on: Date.current, shift: @shift)
 
     redirect_to edit_daily_record_path(existing), alert: t(".already_exists")
   end

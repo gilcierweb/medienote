@@ -6,7 +6,7 @@ class Api::V1::Offline::RoundPackagesController < Api::V1::Offline::BaseControll
     return unless recorded_on
 
     residents = Resident.where(status: :active).order(:full_name, :id)
-    records = DailyRecord.where(resident_id: residents.select(:id), recorded_on: recorded_on)
+    records = DailyRecord.where(resident_id: residents.select(:id), recorded_on: recorded_on, shift: current_shift)
                          .includes(:daily_record_incidents)
                          .index_by(&:resident_id)
     residents = residents.to_a

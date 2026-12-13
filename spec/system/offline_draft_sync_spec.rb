@@ -7,6 +7,7 @@ RSpec.describe 'Offline draft sync', type: :feature, js: true do
   before do
     visit new_user_session_path
     clear_offline_databases
+    create(:shift, name: 'Manhã', position: 0)
 
     fill_in 'Email', with: user.email
     fill_in 'Senha', with: 'password123'

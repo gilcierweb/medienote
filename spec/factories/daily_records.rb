@@ -24,23 +24,27 @@
 #  updated_at          :datetime         not null
 #  author_id           :bigint           not null
 #  resident_id         :bigint           not null
+#  shift_id            :bigint           not null
 #
 # Indexes
 #
+#  idx_on_resident_id_recorded_on_shift_id_bd1d977eb8  (resident_id,recorded_on,shift_id) UNIQUE
 #  index_daily_records_on_author_id                    (author_id)
 #  index_daily_records_on_client_uuid                  (client_uuid) UNIQUE
 #  index_daily_records_on_resident_id                  (resident_id)
-#  index_daily_records_on_resident_id_and_recorded_on  (resident_id,recorded_on) UNIQUE
+#  index_daily_records_on_shift_id                     (shift_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (author_id => users.id) ON DELETE => restrict
 #  fk_rails_...  (resident_id => residents.id) ON DELETE => restrict
+#  fk_rails_...  (shift_id => shifts.id) ON DELETE => restrict
 #
 FactoryBot.define do
   factory :daily_record do
     resident
     author factory: %i[user nurse]
+    shift { Shift.first || association(:shift) }
     recorded_on { Date.current }
     status { :draft }
 

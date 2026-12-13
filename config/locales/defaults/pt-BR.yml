@@ -209,3 +209,8 @@ pt-BR:
     manager: Gestor
     nurse: Enfermeiro(a)
     caregiver: Cuidador(a)
+  shifts:
+    morning: Manhã
+    afternoon: Tarde
+    night: Noite
+    dawn: Madrugada

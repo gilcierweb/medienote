@@ -12,6 +12,7 @@
   <% end %>
 
   <%= hidden_field_tag :resident, daily_record.resident&.public_uuid %>
+  <%= hidden_field_tag :shift_id, @shift&.id %>
   <%= hidden_field_tag :offline_action, daily_record.persisted? ? 'update_daily_record' : 'create_daily_record' %>
   <%= hidden_field_tag :offline_resident_uuid, daily_record.resident&.public_uuid %>
   <%= hidden_field_tag :offline_recorded_on, daily_record.recorded_on || Date.current %>

@@ -68,7 +68,12 @@
   <div class="card shadow-base-300/10 shadow-md xl:col-span-2">
     <div class="card-body gap-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="card-title text-lg"><%= t('.rounds.title') %></h2>
+        <h2 class="card-title text-lg">
+          <%= t('.rounds.title') %>
+          <% if @current_shift %>
+            <span class="badge badge-soft rounded-field"><%= @current_shift.name %></span>
+          <% end %>
+        </h2>
         <%= link_to daily_records_path, class: 'btn btn-text btn-sm' do %>
           <%= t('.rounds.open') %>
           <span class="icon-[tabler--arrow-right] size-4"></span>

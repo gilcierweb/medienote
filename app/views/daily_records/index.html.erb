@@ -1,8 +1,17 @@
-<div class="my-6 flex flex-wrap items-center justify-between gap-3">
+<div class="my-6 flex flex-wrap items-end justify-between gap-3">
   <div>
     <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
-    <p class="text-base-content/70"><%= t('.round_date', date: l(Date.current)) %></p>
+    <p class="text-base-content/70">
+      <%= t('.round_date', date: l(Date.current)) %>
+      <% if @shift %>· <%= @shift.name %><% end %>
+    </p>
   </div>
+
+  <%= form_with url: daily_records_path, method: :get, class: 'flex items-end gap-2' do |form| %>
+    <%= form.select :shift_id, @shifts.map { |shift| [ shift.name, shift.id ] }, { selected: @shift&.id },
+                    class: 'select', aria: { label: t('.shift') } %>
+    <%= form.submit t('.switch_shift'), class: 'btn btn-soft btn-secondary' %>
+  <% end %>
 </div>
 
 <div class="card shadow-base-300/10 shadow-md">
@@ -37,7 +46,7 @@
                   <%= t('.view') %>
                 <% end %>
               <% else %>
-                <%= link_to new_daily_record_path(resident: resident.public_uuid), class: 'btn btn-primary btn-sm' do %>
+                <%= link_to new_daily_record_path(resident: resident.public_uuid, shift_id: @shift&.id), class: 'btn btn-primary btn-sm' do %>
                   <span class="icon-[tabler--player-play] size-4"></span>
                   <%= t('.start') %>
                 <% end %>

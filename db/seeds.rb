@@ -5,14 +5,15 @@ seed_password = ENV.fetch('SEED_PASSWORD', 'ChangeMe123!')
 
 # Shift names and hours are a starting point: they are editable rows, not a fixed enum.
 shift_defaults = [
-  { name: 'Manhã', position: 0, starts_at: '07:00', ends_at: '13:00' },
-  { name: 'Tarde', position: 1, starts_at: '13:00', ends_at: '19:00' },
-  { name: 'Noite', position: 2, starts_at: '19:00', ends_at: '01:00' },
-  { name: 'Madrugada', position: 3, starts_at: '01:00', ends_at: '07:00' }
+  { key: :morning, position: 0, starts_at: '07:00', ends_at: '13:00' },
+  { key: :afternoon, position: 1, starts_at: '13:00', ends_at: '19:00' },
+  { key: :night, position: 2, starts_at: '19:00', ends_at: '01:00' },
+  { key: :dawn, position: 3, starts_at: '01:00', ends_at: '07:00' }
 ]
 
 shift_defaults.each do |attributes|
-  shift = Shift.find_or_initialize_by(name: attributes[:name])
+  name = I18n.t("shifts.#{attributes[:key]}")
+  shift = Shift.find_or_initialize_by(name: name)
   shift.position = attributes[:position] if shift.new_record?
   shift.starts_at ||= attributes[:starts_at]
   shift.ends_at ||= attributes[:ends_at]
@@ -90,6 +91,7 @@ residents.select(&:active?).each do |resident|
       daily_record.elimination_status = %i[not_observed normal altered].sample
       daily_record.diaper_count = rand(0..5)
       daily_record.general_notes = Faker::Lorem.sentence if rand < 0.3
+      daily_record.shift = Shift.active.ordered.sample
     end
 
     next unless record.previously_new_record? && rand < 0.1

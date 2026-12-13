@@ -73,7 +73,9 @@ class Api::V1::Offline::SynchronizationsController < Api::V1::Offline::BaseContr
   def apply_create(mutation, resident, digest)
     return rejected(mutation, "forbidden") unless can?(:create, DailyRecord)
 
+    shift = Shift.current(parse_time(mutation["client_created_at"])) || Shift.active.ordered.first
     record = DailyRecord.new(resident: resident, author: current_user, client_uuid: mutation["client_uuid"],
+                             shift: shift,
                              recorded_on: Date.iso8601(mutation["recorded_on"]),
                              client_created_at: Time.zone.parse(mutation["client_created_at"]),
                              client_completed_at: parse_time(mutation["client_completed_at"]),

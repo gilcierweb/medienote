@@ -4,6 +4,7 @@ RSpec.describe 'Offline synchronizations', type: :request do
   let(:user) { create(:user, :nurse) }
   let(:device) { create(:device, user: user) }
   let(:resident) { create(:resident) }
+  let!(:shift) { create(:shift, name: 'Manhã', position: 0) }
   let(:headers) { { 'X-Device-Id' => device.device_id, 'X-Device-Secret' => 'device-secret' } }
   let(:recorded_on) { Date.new(2026, 12, 13) }
   let(:values) do
