@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_163000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_172000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -154,6 +154,34 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_163000) do
     t.index ["user_id", "revoked_at"], name: "index_devices_on_user_id_and_revoked_at"
   end
 
+  create_table "medication_prescriptions", force: :cascade do |t|
+    t.bigint "resident_id", null: false
+    t.bigint "prescribed_by_id", null: false
+    t.bigint "discontinued_by_id"
+    t.string "name", null: false
+    t.string "dose", null: false
+    t.integer "route", limit: 2, null: false
+    t.integer "frequency", limit: 2, null: false
+    t.date "starts_on", null: false
+    t.date "ends_on"
+    t.text "notes"
+    t.datetime "discontinued_at"
+    t.text "discontinued_reason"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["discontinued_by_id"], name: "index_medication_prescriptions_on_discontinued_by_id"
+    t.index ["prescribed_by_id"], name: "index_medication_prescriptions_on_prescribed_by_id"
+    t.index ["resident_id"], name: "index_medication_prescriptions_on_resident_id"
+  end
+
+  create_table "medication_schedules", force: :cascade do |t|
+    t.bigint "medication_prescription_id", null: false
+    t.time "time_of_day", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["medication_prescription_id", "time_of_day"], name: "idx_on_medication_prescription_id_time_of_day_dd32ae4003", unique: true
+  end
+
   create_table "offline_sync_receipts", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "daily_record_id", null: false
@@ -188,6 +216,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_163000) do
     t.index ["resident_id", "month"], name: "index_report_exports_on_resident_id_and_month"
     t.index ["resident_id"], name: "index_report_exports_on_resident_id"
     t.index ["status", "created_at"], name: "index_report_exports_on_status_and_created_at"
+  end
+
+  create_table "resident_allergies", force: :cascade do |t|
+    t.bigint "resident_id", null: false
+    t.string "substance", null: false
+    t.integer "severity", limit: 2, null: false
+    t.text "reaction"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["resident_id", "substance"], name: "index_resident_allergies_on_resident_id_and_substance", unique: true
   end
 
   create_table "residents", force: :cascade do |t|
@@ -269,11 +307,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_163000) do
   add_foreign_key "daily_records", "users", column: "author_id", on_delete: :restrict
   add_foreign_key "daily_records", "users", column: "reopened_by_id", on_delete: :restrict
   add_foreign_key "devices", "users", on_delete: :restrict
+  add_foreign_key "medication_prescriptions", "residents", on_delete: :restrict
+  add_foreign_key "medication_prescriptions", "users", column: "discontinued_by_id", on_delete: :restrict
+  add_foreign_key "medication_prescriptions", "users", column: "prescribed_by_id", on_delete: :restrict
+  add_foreign_key "medication_schedules", "medication_prescriptions", on_delete: :restrict
   add_foreign_key "offline_sync_receipts", "daily_records", on_delete: :restrict
   add_foreign_key "offline_sync_receipts", "users", on_delete: :restrict
   add_foreign_key "profiles", "users", on_delete: :restrict
   add_foreign_key "report_exports", "residents"
   add_foreign_key "report_exports", "users", column: "requested_by_id"
+  add_foreign_key "resident_allergies", "residents", on_delete: :restrict
   add_foreign_key "users_roles", "roles", on_delete: :restrict
   add_foreign_key "users_roles", "users", on_delete: :restrict
 end

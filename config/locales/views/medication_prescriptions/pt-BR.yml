@@ -1,0 +1,65 @@
+---
+pt-BR:
+  residents:
+    medication_prescriptions:
+      index:
+        title: "Medicações de %{name}"
+        subtitle: Prescrições, horários e alergias do residente.
+        back: Voltar ao residente
+        new_prescription: Nova prescrição
+        allergies: Alergias
+        allergies_empty: Nenhuma alergia registrada.
+        add_allergy: Adicionar alergia
+        remove: Remover
+        confirm_remove: Remover esta alergia?
+        prescriptions: Prescrições
+        prescriptions_empty: Nenhuma prescrição registrada.
+        name: Medicamento
+        dose: Dose
+        route: Via
+        times: Horários
+        status: Situação
+        actions: Ações
+        active: Ativa
+        discontinued: Suspensa
+        view: Ver
+      new:
+        title: Nova prescrição
+        back: Voltar às medicações
+      form:
+        schedules: Horários de administração
+        schedules_hint: Informe até três horários. Prescrições SOS podem ficar sem horário.
+        time: Horário
+        submit: Salvar prescrição
+        cancel: Cancelar
+      create:
+        success: Prescrição criada.
+      show:
+        resident: "Residente: %{name}"
+        back: Voltar às medicações
+        details: Dados da prescrição
+        active: Ativa
+        discontinued: Suspensa
+        dose: Dose
+        route: Via
+        frequency: Frequência
+        times: Horários
+        starts_on: Início
+        ends_on: Término
+        no_end: Sem data de término
+        prescribed_by: Prescrita por
+        discontinued_by: Suspensa por
+        notes: Observações
+        discontinued_at: "Suspensa em %{date}"
+        discontinue: Suspender prescrição
+        discontinued_reason: Motivo da suspensão
+        discontinue_action: Suspender
+      discontinue:
+        success: Prescrição suspensa.
+        already: Esta prescrição já está suspensa.
+        reason_required: Informe o motivo da suspensão.
+    allergies:
+      create:
+        success: Alergia registrada.
+      destroy:
+        success: Alergia removida.

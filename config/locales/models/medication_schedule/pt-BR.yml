@@ -1,0 +1,9 @@
+---
+pt-BR:
+  activerecord:
+    models:
+      medication_schedule: Horário de medicação
+    attributes:
+      medication_schedule:
+        medication_prescription: Prescrição
+        time_of_day: Horário

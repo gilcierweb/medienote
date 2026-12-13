@@ -104,6 +104,38 @@ residents.select(&:active?).each do |resident|
   end
 end
 
+# Allergies and prescriptions for part of the active residents (deterministic gating keeps re-runs idempotent).
+allergy_substances = [ 'Penicilina', 'Dipirona', 'Látex', 'Sulfa', 'AAS' ]
+medication_catalog = [
+  { name: 'Losartana', dose: '50 mg', route: :oral, times: [ '08:00' ] },
+  { name: 'Metformina', dose: '850 mg', route: :oral, times: [ '08:00', '20:00' ] },
+  { name: 'Dipirona', dose: '500 mg', route: :oral, times: [ '06:00', '12:00', '18:00' ] },
+  { name: 'Insulina NPH', dose: '10 UI', route: :subcutaneous, times: [ '07:00', '19:00' ] },
+  { name: 'Omeprazol', dose: '20 mg', route: :oral, times: [ '07:00' ] }
+]
+
+residents.select(&:active?).each_with_index do |resident, index|
+  if (index % 3).zero? && resident.allergies.empty?
+    resident.allergies.create!(substance: allergy_substances.sample,
+                               severity: %i[mild moderate severe].sample,
+                               reaction: Faker::Lorem.word)
+  end
+
+  next unless (index % 2).zero? && resident.medication_prescriptions.empty?
+
+  medication = medication_catalog.sample
+  prescription = resident.medication_prescriptions.new(
+    prescribed_by: team[:nurse].sample,
+    name: medication[:name],
+    dose: medication[:dose],
+    route: medication[:route],
+    frequency: :scheduled,
+    starts_on: rand(1..30).days.ago.to_date
+  )
+  medication[:times].each { |time| prescription.schedules.build(time_of_day: time) }
+  prescription.save!
+end
+
 # One registered device per clinical user, a few of them revoked.
 (team[:nurse] + team[:caregiver]).each_with_index do |user, index|
   next if user.devices.exists?
@@ -132,4 +164,5 @@ puts 'Seeds concluídos:'
 puts "  Usuários:    #{User.count} (#{User.with_role(:manager).count} gestores, #{User.with_role(:nurse).count} enfermeiros, #{User.with_role(:caregiver).count} cuidadores)"
 puts "  Residentes:  #{Resident.count} (#{Resident.active.count} ativos)"
 puts "  Registros:   #{DailyRecord.count} diários, #{DailyRecordIncident.count} incidentes, #{Device.count} dispositivos"
+puts "  Medicação:   #{MedicationPrescription.count} prescrições, #{MedicationSchedule.count} horários, #{ResidentAllergy.count} alergias"
 puts "  Exportações: #{ReportExport.count} relatórios"

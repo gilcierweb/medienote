@@ -1,0 +1,99 @@
+<div class="my-6 flex flex-wrap items-center justify-between gap-3">
+  <div>
+    <h1 class="text-2xl font-bold"><%= @prescription.name %></h1>
+    <p class="text-base-content/70"><%= t('.resident', name: @resident.full_name) %></p>
+  </div>
+
+  <%= link_to resident_medication_prescriptions_path(@resident), class: 'btn btn-text' do %>
+    <span class="icon-[tabler--arrow-left] size-5"></span>
+    <%= t('.back') %>
+  <% end %>
+</div>
+
+<div class="grid gap-6 xl:grid-cols-3">
+  <div class="card shadow-base-300/10 shadow-md xl:col-span-2">
+    <div class="card-body gap-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="card-title text-xl"><%= t('.details') %></h2>
+        <% if @prescription.active? %>
+          <span class="badge badge-soft badge-success rounded-field"><%= t('.active') %></span>
+        <% else %>
+          <span class="badge badge-soft badge-error rounded-field"><%= t('.discontinued') %></span>
+        <% end %>
+      </div>
+
+      <dl class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <dt class="text-base-content/50 text-sm font-medium"><%= t('.dose') %></dt>
+          <dd class="text-lg font-semibold"><%= @prescription.dose %></dd>
+        </div>
+        <div>
+          <dt class="text-base-content/50 text-sm font-medium"><%= t('.route') %></dt>
+          <dd class="text-lg font-semibold"><%= enum_label(@prescription, :route) %></dd>
+        </div>
+        <div>
+          <dt class="text-base-content/50 text-sm font-medium"><%= t('.frequency') %></dt>
+          <dd class="text-lg font-semibold"><%= enum_label(@prescription, :frequency) %></dd>
+        </div>
+        <div>
+          <dt class="text-base-content/50 text-sm font-medium"><%= t('.times') %></dt>
+          <dd class="text-lg font-semibold">
+            <%= @prescription.schedules.map { |schedule| schedule.time_of_day.strftime('%H:%M') }.join(', ') %>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-base-content/50 text-sm font-medium"><%= t('.starts_on') %></dt>
+          <dd class="text-lg font-semibold"><%= l(@prescription.starts_on, format: :default) %></dd>
+        </div>
+        <div>
+          <dt class="text-base-content/50 text-sm font-medium"><%= t('.ends_on') %></dt>
+          <dd class="text-lg font-semibold">
+            <%= @prescription.ends_on ? l(@prescription.ends_on, format: :default) : t('.no_end') %>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-base-content/50 text-sm font-medium"><%= t('.prescribed_by') %></dt>
+          <dd class="text-lg font-semibold"><%= @prescription.prescribed_by.email %></dd>
+        </div>
+        <% if @prescription.discontinued_at %>
+          <div>
+            <dt class="text-base-content/50 text-sm font-medium"><%= t('.discontinued_by') %></dt>
+            <dd class="text-lg font-semibold"><%= @prescription.discontinued_by&.email %></dd>
+          </div>
+        <% end %>
+      </dl>
+
+      <% if @prescription.notes.present? %>
+        <div>
+          <h3 class="font-semibold"><%= t('.notes') %></h3>
+          <p class="whitespace-pre-line"><%= @prescription.notes %></p>
+        </div>
+      <% end %>
+
+      <% if @prescription.discontinued_at %>
+        <div class="alert alert-warning">
+          <span class="icon-[tabler--ban] size-5"></span>
+          <span>
+            <%= t('.discontinued_at', date: l(@prescription.discontinued_at, format: :default)) %>
+            <% if @prescription.discontinued_reason.present? %>· <%= @prescription.discontinued_reason %><% end %>
+          </span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <% if @prescription.active? && can?(:discontinue, @prescription) %>
+    <div class="card shadow-base-300/10 shadow-md">
+      <div class="card-body gap-4">
+        <h2 class="card-title text-xl"><%= t('.discontinue') %></h2>
+
+        <%= form_with url: discontinue_resident_medication_prescription_path(@resident, @prescription),
+                      method: :patch, class: 'flex flex-col gap-3' do |form| %>
+          <%= form.label :discontinued_reason, t('.discontinued_reason'), class: 'label-text' %>
+          <%= form.text_area :discontinued_reason, required: true, class: 'textarea w-full' %>
+          <%= form.submit t('.discontinue_action'), class: 'btn btn-warning self-start' %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

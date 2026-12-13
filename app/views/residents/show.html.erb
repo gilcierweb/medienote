@@ -27,6 +27,9 @@
         <%= link_to t('.monthly_history'),
                     resident_monthly_report_path(resident_id: @resident.public_uuid, month: Date.current.strftime('%Y-%m')),
                     class: 'btn btn-soft btn-secondary' %>
+        <% if can?(:read, MedicationPrescription) %>
+          <%= link_to t('.medications'), resident_medication_prescriptions_path(@resident), class: 'btn btn-soft btn-accent' %>
+        <% end %>
         <%= link_to t('.back'), residents_path, class: 'btn btn-text' %>
       </div>
     </div>

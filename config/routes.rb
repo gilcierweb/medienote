@@ -31,6 +31,10 @@ Rails.application.routes.draw do
   end
   resources :residents, except: :destroy do
     resource :photo, only: :show, module: :residents
+    resources :medication_prescriptions, only: %i[index new create show], module: :residents do
+      member { patch :discontinue }
+    end
+    resources :allergies, only: %i[create destroy], module: :residents
   end
   get "home/index"
   get "home/show"

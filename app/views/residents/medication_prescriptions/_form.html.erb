@@ -1,0 +1,71 @@
+<%= form_with model: [resident, prescription], class: 'flex flex-col gap-6' do |form| %>
+  <% if prescription.errors.any? %>
+    <ul role="alert" class="alert alert-error">
+      <% prescription.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <div class="card shadow-base-300/10 shadow-md">
+    <div class="card-body gap-6">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          <%= form.label :name, class: 'label-text' %>
+          <%= form.text_field :name, required: true, class: 'input w-full' %>
+        </div>
+
+        <div>
+          <%= form.label :dose, class: 'label-text' %>
+          <%= form.text_field :dose, required: true, class: 'input w-full' %>
+        </div>
+
+        <div>
+          <%= form.label :route, class: 'label-text' %>
+          <%= form.select :route,
+                          MedicationPrescription.routes.keys.map { |route| [t("activerecord.enums.medication_prescription.route.#{route}"), route] },
+                          {}, class: 'select w-full' %>
+        </div>
+
+        <div>
+          <%= form.label :frequency, class: 'label-text' %>
+          <%= form.select :frequency,
+                          MedicationPrescription.frequencies.keys.map { |frequency| [t("activerecord.enums.medication_prescription.frequency.#{frequency}"), frequency] },
+                          {}, class: 'select w-full' %>
+        </div>
+
+        <div>
+          <%= form.label :starts_on, class: 'label-text' %>
+          <%= form.date_field :starts_on, required: true, class: 'input w-full' %>
+        </div>
+
+        <div>
+          <%= form.label :ends_on, class: 'label-text' %>
+          <%= form.date_field :ends_on, class: 'input w-full' %>
+        </div>
+
+        <div class="sm:col-span-2">
+          <%= form.label :notes, class: 'label-text' %>
+          <%= form.text_area :notes, rows: 3, class: 'textarea w-full' %>
+        </div>
+      </div>
+
+      <fieldset class="flex flex-col gap-3">
+        <legend class="label-text"><%= t('.schedules') %></legend>
+        <p class="text-base-content/60 text-sm"><%= t('.schedules_hint') %></p>
+
+        <%= form.fields_for :schedules do |schedule_form| %>
+          <div class="flex items-center gap-3">
+            <%= schedule_form.label :time_of_day, t('.time'), class: 'label-text' %>
+            <%= schedule_form.time_field :time_of_day, class: 'input' %>
+          </div>
+        <% end %>
+      </fieldset>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-2">
+    <%= form.submit t('.submit'), class: 'btn btn-primary' %>
+    <%= link_to t('.cancel'), resident_medication_prescriptions_path(resident), class: 'btn btn-text' %>
+  </div>
+<% end %>

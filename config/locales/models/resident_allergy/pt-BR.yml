@@ -1,0 +1,17 @@
+---
+pt-BR:
+  activerecord:
+    models:
+      resident_allergy: Alergia
+    attributes:
+      resident_allergy:
+        resident: Residente
+        substance: Substância
+        severity: Gravidade
+        reaction: Reação
+    enums:
+      resident_allergy:
+        severity:
+          mild: Leve
+          moderate: Moderada
+          severe: Grave

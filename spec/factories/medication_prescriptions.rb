@@ -1,0 +1,52 @@
+# == Schema Information
+#
+# Table name: medication_prescriptions
+#
+#  id                  :bigint           not null, primary key
+#  discontinued_at     :datetime
+#  discontinued_reason :text
+#  dose                :string           not null
+#  ends_on             :date
+#  frequency           :integer          not null
+#  name                :string           not null
+#  notes               :text
+#  route               :integer          not null
+#  starts_on           :date             not null
+#  created_at          :datetime         not null
+#  updated_at          :datetime         not null
+#  discontinued_by_id  :bigint
+#  prescribed_by_id    :bigint           not null
+#  resident_id         :bigint           not null
+#
+# Indexes
+#
+#  index_medication_prescriptions_on_discontinued_by_id  (discontinued_by_id)
+#  index_medication_prescriptions_on_prescribed_by_id    (prescribed_by_id)
+#  index_medication_prescriptions_on_resident_id         (resident_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (discontinued_by_id => users.id) ON DELETE => restrict
+#  fk_rails_...  (prescribed_by_id => users.id) ON DELETE => restrict
+#  fk_rails_...  (resident_id => residents.id) ON DELETE => restrict
+#
+FactoryBot.define do
+  factory :medication_prescription do
+    resident
+    prescribed_by { association :user, :nurse }
+    name { 'Losartana' }
+    dose { '50 mg' }
+    route { :oral }
+    frequency { :scheduled }
+    starts_on { Date.current }
+
+    after(:build) do |prescription|
+      prescription.schedules.build(time_of_day: '08:00') if prescription.schedules.empty?
+    end
+  end
+
+  factory :medication_schedule do
+    medication_prescription
+    time_of_day { '12:00' }
+  end
+end

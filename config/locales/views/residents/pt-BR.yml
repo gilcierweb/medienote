@@ -30,6 +30,7 @@ pt-BR:
       photo_alt: Foto de %{name}
       edit: Editar
       monthly_history: Histórico mensal
+      medications: Medicações
       back: Voltar
     new:
       title: Novo residente

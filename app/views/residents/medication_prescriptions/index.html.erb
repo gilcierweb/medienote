@@ -1,0 +1,122 @@
+<div class="my-6 flex flex-wrap items-center justify-between gap-3">
+  <div>
+    <h1 class="text-2xl font-bold"><%= t('.title', name: @resident.full_name) %></h1>
+    <p class="text-base-content/70"><%= t('.subtitle') %></p>
+  </div>
+
+  <div class="flex flex-wrap gap-2">
+    <%= link_to resident_path(@resident), class: 'btn btn-text' do %>
+      <span class="icon-[tabler--arrow-left] size-5"></span>
+      <%= t('.back') %>
+    <% end %>
+    <%= link_to new_resident_medication_prescription_path(@resident), class: 'btn btn-primary' do %>
+      <span class="icon-[tabler--plus] size-5"></span>
+      <%= t('.new_prescription') %>
+    <% end %>
+  </div>
+</div>
+
+<div class="grid gap-6 xl:grid-cols-3">
+  <div class="card shadow-base-300/10 shadow-md">
+    <div class="card-body gap-4">
+      <h2 class="card-title text-xl">
+        <span class="icon-[tabler--alert-triangle] text-warning size-5"></span>
+        <%= t('.allergies') %>
+      </h2>
+
+      <% if @allergies.any? %>
+        <ul class="flex flex-col gap-2">
+          <% @allergies.each do |allergy| %>
+            <li class="border-base-content/20 rounded-box flex items-center justify-between gap-2 border px-3 py-2">
+              <div>
+                <p class="font-semibold"><%= allergy.substance %></p>
+                <p class="text-base-content/60 text-sm">
+                  <%= enum_label(allergy, :severity) %>
+                  <% if allergy.reaction.present? %>· <%= allergy.reaction %><% end %>
+                </p>
+              </div>
+              <%= button_to resident_allergy_path(@resident, allergy), method: :delete,
+                            class: 'btn btn-circle btn-text btn-sm text-error',
+                            form: { data: { turbo_confirm: t('.confirm_remove') } } do %>
+                <span class="icon-[tabler--trash] size-5"></span>
+                <span class="sr-only"><%= t('.remove') %></span>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="text-base-content/60"><%= t('.allergies_empty') %></p>
+      <% end %>
+
+      <%= form_with url: resident_allergies_path(@resident), scope: :resident_allergy,
+                    class: 'border-base-content/10 flex flex-col gap-3 border-t pt-4' do |form| %>
+        <div>
+          <%= form.label :substance, class: 'label-text' %>
+          <%= form.text_field :substance, required: true, class: 'input w-full' %>
+        </div>
+        <div>
+          <%= form.label :severity, class: 'label-text' %>
+          <%= form.select :severity,
+                          ResidentAllergy.severities.keys.map { |severity| [t("activerecord.enums.resident_allergy.severity.#{severity}"), severity] },
+                          { include_blank: true },
+                          required: true,
+                          class: 'select w-full' %>
+        </div>
+        <div>
+          <%= form.label :reaction, class: 'label-text' %>
+          <%= form.text_field :reaction, class: 'input w-full' %>
+        </div>
+        <%= form.submit t('.add_allergy'), class: 'btn btn-secondary self-start' %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="rounded-box shadow-base-300/10 bg-base-100 shadow-md xl:col-span-2">
+    <div class="p-4">
+      <h2 class="card-title text-xl"><%= t('.prescriptions') %></h2>
+    </div>
+
+    <% if @prescriptions.any? %>
+      <div class="overflow-x-auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th><%= t('.name') %></th>
+              <th><%= t('.dose') %></th>
+              <th><%= t('.route') %></th>
+              <th><%= t('.times') %></th>
+              <th><%= t('.status') %></th>
+              <th><%= t('.actions') %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @prescriptions.each do |prescription| %>
+              <tr>
+                <td class="font-semibold"><%= prescription.name %></td>
+                <td><%= prescription.dose %></td>
+                <td><%= enum_label(prescription, :route) %></td>
+                <td><%= prescription.schedules.map { |schedule| schedule.time_of_day.strftime('%H:%M') }.join(', ') %></td>
+                <td>
+                  <% if prescription.active? %>
+                    <span class="badge badge-soft badge-success rounded-field"><%= t('.active') %></span>
+                  <% else %>
+                    <span class="badge badge-soft badge-error rounded-field"><%= t('.discontinued') %></span>
+                  <% end %>
+                </td>
+                <td>
+                  <%= link_to t('.view'), resident_medication_prescription_path(@resident, prescription),
+                              class: 'btn btn-text btn-sm' %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="flex min-h-40 flex-col items-center justify-center gap-2 text-center">
+        <span class="icon-[tabler--pill] size-8"></span>
+        <span><%= t('.prescriptions_empty') %></span>
+      </div>
+    <% end %>
+  </div>
+</div>

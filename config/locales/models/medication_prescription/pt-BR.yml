@@ -1,0 +1,36 @@
+---
+pt-BR:
+  activerecord:
+    models:
+      medication_prescription: Prescrição de medicação
+    attributes:
+      medication_prescription:
+        resident: Residente
+        prescribed_by: Prescrita por
+        discontinued_by: Suspensa por
+        name: Medicamento
+        dose: Dose
+        route: Via
+        frequency: Frequência
+        starts_on: Início
+        ends_on: Término
+        notes: Observações
+        discontinued_at: Suspensa em
+        discontinued_reason: Motivo da suspensão
+        schedules: Horários
+    enums:
+      medication_prescription:
+        route:
+          oral: Oral
+          topical: Tópica
+          ocular: Ocular
+          nasal: Nasal
+          inhaled: Inalatória
+          subcutaneous: Subcutânea
+          intramuscular: Intramuscular
+          intravenous: Intravenosa
+          rectal: Retal
+        frequency:
+          scheduled: Fixa por horário
+          as_needed: Se necessário (SOS)
+          once: Dose única
