@@ -27,6 +27,8 @@ class Resident < ApplicationRecord
   has_many :report_exports, dependent: :restrict_with_error
   has_many :allergies, class_name: "ResidentAllergy", dependent: :restrict_with_error
   has_many :medication_prescriptions, dependent: :restrict_with_error
+  has_many :data_subject_requests, dependent: :restrict_with_error
+  has_many :consents, as: :subject, dependent: :restrict_with_error
   has_one_attached :photo
 
   audited

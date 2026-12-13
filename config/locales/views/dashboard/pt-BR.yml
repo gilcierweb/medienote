@@ -4,6 +4,11 @@ pt-BR:
     index:
       title: Painel
       welcome: Bem-vindo(a), %{name}.
+      privacy:
+        overdue_title:
+          one: Pedido de titular vencido
+          other: Pedidos de titular vencidos
+        overdue_hint: Responda ou registre a recusa com fundamento.
       stats:
         residents: Residentes ativos
         rounds: Rondas de hoje

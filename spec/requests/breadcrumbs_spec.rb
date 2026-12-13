@@ -42,4 +42,10 @@ RSpec.describe 'Breadcrumbs', type: :request do
 
     expect(breadcrumb_texts).to eq([ 'Painel', 'Residentes', 'Maria Trilha', 'Medicações', 'Losartana' ])
   end
+
+  it 'renders the privacy trail' do
+    get resident_data_subject_requests_path(resident)
+
+    expect(breadcrumb_texts).to eq([ 'Painel', 'Residentes', 'Maria Trilha', 'Privacidade' ])
+  end
 end

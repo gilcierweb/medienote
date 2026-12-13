@@ -24,3 +24,6 @@ pt-BR:
     medication_prescription: Prescrição
     new_medication_prescription: Nova prescrição
     report_export: Relatório em PDF
+    data_subject_requests: Privacidade
+    data_subject_request: "Pedido #%{id}"
+    new_data_subject_request: Novo pedido

@@ -16,6 +16,8 @@ class Ability
       can :manage, MedicationPrescription
       can :manage, MedicationAdministration
       can :manage, ResidentAllergy
+      can :manage, DataSubjectRequest
+      can :manage, Consent
       can :read, Audited::Audit
       can :read, AccessLog
       can %i[read create], ReportExport

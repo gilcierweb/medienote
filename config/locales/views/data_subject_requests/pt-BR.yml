@@ -1,0 +1,54 @@
+---
+pt-BR:
+  residents:
+    data_subject_requests:
+      index:
+        title: "Privacidade e LGPD de %{name}"
+        subtitle: Pedidos de titular e consentimentos registrados.
+        back: Voltar ao residente
+        new_request: Novo pedido
+        consents: Consentimentos
+        consents_empty: Nenhum consentimento registrado.
+        add_consent: Registrar consentimento
+        consent_active: Ativo
+        consent_revoked: Revogado
+        revoke: Revogar
+        confirm_revoke: Revogar este consentimento?
+        requests: Pedidos de titular
+        requests_empty: Nenhum pedido registrado.
+        received_at: Recebido em
+        kind: Tipo
+        status: Situação
+        actions: Ações
+        view: Ver
+      new:
+        title: Novo pedido de titular
+        back: Voltar
+      form:
+        submit: Registrar pedido
+        cancel: Cancelar
+      show:
+        title: "Pedido de titular #%{id}"
+        resident: "Titular: %{name}"
+        back: Voltar
+        details: Detalhes do pedido
+        kind: Tipo
+        status: Situação
+        received_at: Recebido em
+        responded_at: Respondido em
+        handled_by: Responsável
+        no_response: Sem resposta registrada.
+        response_summary: Resumo da resposta
+        response: Resposta ao titular
+        response_hint: Obrigatória para atender ou recusar o pedido.
+        save: Salvar resposta
+      create:
+        success: Pedido registrado.
+      update:
+        success: Resposta atualizada.
+    consents:
+      create:
+        success: Consentimento registrado.
+      revoke:
+        success: Consentimento revogado.
+        already: Este consentimento já foi revogado.

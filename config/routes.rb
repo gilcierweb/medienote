@@ -38,6 +38,10 @@ Rails.application.routes.draw do
       end
     end
     resources :allergies, only: %i[create destroy], module: :residents
+    resources :data_subject_requests, only: %i[index new create show update], module: :residents
+    resources :consents, only: %i[create], module: :residents do
+      member { patch :revoke }
+    end
   end
   get "home/index"
   get "home/show"

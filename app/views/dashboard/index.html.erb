@@ -4,6 +4,25 @@
   <p class="text-base-content/70"><%= t('.welcome', name: current_user.profile&.full_name || current_user.email) %></p>
 </div>
 
+<% if @overdue_data_subject_requests.any? %>
+  <div class="alert alert-warning mb-6 items-start" role="alert">
+    <span class="icon-[tabler--shield-alert] size-5"></span>
+    <div class="flex flex-col gap-1">
+      <span class="font-semibold"><%= t('.privacy.overdue_title', count: @overdue_data_subject_requests.size) %></span>
+      <span class="text-sm"><%= t('.privacy.overdue_hint') %></span>
+      <ul class="flex flex-col gap-1 text-sm">
+        <% @overdue_data_subject_requests.each do |data_subject_request| %>
+          <li>
+            <%= link_to resident_data_subject_request_path(data_subject_request.resident, data_subject_request), class: 'link link-hover' do %>
+              <%= data_subject_request.resident.full_name %> · <%= enum_label(data_subject_request, :kind) %> · <%= l(data_subject_request.received_at, format: :default) %>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+<% end %>
+
 <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
   <%= link_to residents_path, class: 'card shadow-base-300/10 shadow-md hover:bg-base-200' do %>
     <div class="card-body flex-row items-center gap-4">

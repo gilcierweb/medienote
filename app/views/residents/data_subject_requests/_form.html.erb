@@ -1,0 +1,29 @@
+<%= form_with model: @data_subject_request, url: resident_data_subject_requests_path(@resident),
+              class: 'flex flex-col gap-4' do |form| %>
+  <% if @data_subject_request.errors.any? %>
+    <div class="alert alert-error">
+      <ul class="list-inside list-disc">
+        <% @data_subject_request.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :kind, class: 'label-text' %>
+    <%= form.select :kind,
+                    DataSubjectRequest.kinds.keys.map { |kind| [t("activerecord.enums.data_subject_request.kind.#{kind}"), kind] },
+                    {}, required: true, class: 'select w-full' %>
+  </div>
+
+  <div>
+    <%= form.label :received_at, class: 'label-text' %>
+    <%= form.datetime_local_field :received_at, required: true, class: 'input w-full' %>
+  </div>
+
+  <div class="flex flex-wrap gap-2">
+    <%= form.submit t('.submit'), class: 'btn btn-primary' %>
+    <%= link_to t('.cancel'), resident_data_subject_requests_path(@resident), class: 'btn btn-text' %>
+  </div>
+<% end %>

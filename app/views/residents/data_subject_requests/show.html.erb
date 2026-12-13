@@ -1,0 +1,94 @@
+<% breadcrumb :data_subject_request, @resident, @data_subject_request %>
+<div class="my-6 flex flex-wrap items-center justify-between gap-3">
+  <div>
+    <h1 class="text-2xl font-bold"><%= t('.title', id: @data_subject_request.id) %></h1>
+    <p class="text-base-content/70"><%= t('.resident', name: @resident.full_name) %></p>
+  </div>
+
+  <%= link_to resident_data_subject_requests_path(@resident), class: 'btn btn-text' do %>
+    <span class="icon-[tabler--arrow-left] size-5"></span>
+    <%= t('.back') %>
+  <% end %>
+</div>
+
+<div class="grid gap-6 xl:grid-cols-3">
+  <div class="card shadow-base-300/10 shadow-md xl:col-span-2">
+    <div class="card-body gap-6">
+      <h2 class="card-title text-xl"><%= t('.details') %></h2>
+
+      <dl class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <dt class="text-base-content/50 text-sm font-medium"><%= t('.kind') %></dt>
+          <dd class="text-lg font-semibold"><%= enum_label(@data_subject_request, :kind) %></dd>
+        </div>
+        <div>
+          <dt class="text-base-content/50 text-sm font-medium"><%= t('.status') %></dt>
+          <dd>
+            <span class="badge badge-soft rounded-field <%= @data_subject_request.closed? ? 'badge-success' : 'badge-warning' %>">
+              <%= enum_label(@data_subject_request, :status) %>
+            </span>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-base-content/50 text-sm font-medium"><%= t('.received_at') %></dt>
+          <dd class="text-lg font-semibold"><%= l(@data_subject_request.received_at, format: :default) %></dd>
+        </div>
+        <div>
+          <dt class="text-base-content/50 text-sm font-medium"><%= t('.responded_at') %></dt>
+          <dd class="text-lg font-semibold">
+            <%= @data_subject_request.responded_at ? l(@data_subject_request.responded_at, format: :default) : t('.no_response') %>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-base-content/50 text-sm font-medium"><%= t('.handled_by') %></dt>
+          <dd class="text-lg font-semibold"><%= @data_subject_request.handled_by&.email || '—' %></dd>
+        </div>
+      </dl>
+
+      <div>
+        <h3 class="font-semibold"><%= t('.response_summary') %></h3>
+        <p class="text-base-content/70"><%= @data_subject_request.response_summary.presence || t('.no_response') %></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-base-300/10 shadow-md">
+    <div class="card-body gap-4">
+      <h2 class="card-title text-xl"><%= t('.response') %></h2>
+      <p class="text-base-content/60 text-sm"><%= t('.response_hint') %></p>
+
+      <%= form_with model: @data_subject_request,
+                    url: resident_data_subject_request_path(@resident, @data_subject_request),
+                    class: 'flex flex-col gap-4' do |form| %>
+        <% if @data_subject_request.errors.any? %>
+          <div class="alert alert-error">
+            <ul class="list-inside list-disc">
+              <% @data_subject_request.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div>
+          <%= form.label :status, class: 'label-text' %>
+          <%= form.select :status,
+                          DataSubjectRequest.statuses.keys.map { |status| [t("activerecord.enums.data_subject_request.status.#{status}"), status] },
+                          {}, required: true, class: 'select w-full' %>
+        </div>
+
+        <div>
+          <%= form.label :responded_at, class: 'label-text' %>
+          <%= form.datetime_local_field :responded_at, class: 'input w-full' %>
+        </div>
+
+        <div>
+          <%= form.label :response_summary, class: 'label-text' %>
+          <%= form.text_area :response_summary, rows: 4, class: 'textarea w-full' %>
+        </div>
+
+        <%= form.submit t('.save'), class: 'btn btn-primary' %>
+      <% end %>
+    </div>
+  </div>
+</div>

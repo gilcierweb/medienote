@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_193000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_201000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -78,6 +78,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_193000) do
     t.index ["user_id", "user_type"], name: "user_index"
   end
 
+  create_table "consents", force: :cascade do |t|
+    t.string "subject_type", null: false
+    t.bigint "subject_id", null: false
+    t.integer "purpose", null: false
+    t.integer "legal_basis", null: false
+    t.bigint "granted_by_id", null: false
+    t.datetime "granted_at", null: false
+    t.datetime "revoked_at"
+    t.text "evidence"
+    t.string "version"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["granted_by_id"], name: "index_consents_on_granted_by_id"
+    t.index ["subject_type", "subject_id", "purpose"], name: "index_consents_on_subject_type_and_subject_id_and_purpose"
+    t.index ["subject_type", "subject_id"], name: "index_consents_on_subject"
+  end
+
   create_table "daily_record_addenda", force: :cascade do |t|
     t.bigint "daily_record_id", null: false
     t.bigint "author_id", null: false
@@ -139,6 +156,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_193000) do
     t.check_constraint "general_notes IS NULL OR char_length(general_notes) <= 10000", name: "daily_records_general_notes_length"
     t.check_constraint "incident_notes IS NULL OR char_length(incident_notes) <= 10000", name: "daily_records_incident_notes_length"
     t.check_constraint "status = 0 AND completed_at IS NULL OR status = 1 AND completed_at IS NOT NULL", name: "daily_records_status_completed_at"
+  end
+
+  create_table "data_subject_requests", force: :cascade do |t|
+    t.bigint "resident_id", null: false
+    t.integer "kind", null: false
+    t.integer "status", default: 0, null: false
+    t.datetime "received_at", null: false
+    t.datetime "responded_at"
+    t.text "response_summary"
+    t.bigint "handled_by_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["handled_by_id"], name: "index_data_subject_requests_on_handled_by_id"
+    t.index ["resident_id"], name: "index_data_subject_requests_on_resident_id"
+    t.index ["status", "received_at"], name: "index_data_subject_requests_on_status_and_received_at"
   end
 
   create_table "devices", force: :cascade do |t|
@@ -324,6 +356,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_193000) do
   add_foreign_key "access_logs", "users", on_delete: :restrict
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "consents", "users", column: "granted_by_id", on_delete: :restrict
   add_foreign_key "daily_record_addenda", "daily_records", on_delete: :restrict
   add_foreign_key "daily_record_addenda", "users", column: "author_id", on_delete: :restrict
   add_foreign_key "daily_record_incidents", "daily_records", on_delete: :restrict
@@ -331,6 +364,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_193000) do
   add_foreign_key "daily_records", "shifts", on_delete: :restrict
   add_foreign_key "daily_records", "users", column: "author_id", on_delete: :restrict
   add_foreign_key "daily_records", "users", column: "reopened_by_id", on_delete: :restrict
+  add_foreign_key "data_subject_requests", "residents", on_delete: :restrict
+  add_foreign_key "data_subject_requests", "users", column: "handled_by_id", on_delete: :restrict
   add_foreign_key "devices", "users", on_delete: :restrict
   add_foreign_key "medication_administrations", "medication_prescriptions", on_delete: :restrict
   add_foreign_key "medication_administrations", "users", column: "administered_by_id", on_delete: :restrict

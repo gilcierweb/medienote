@@ -27,6 +27,8 @@ RSpec.describe Ability do
     it { is_expected.to be_able_to(:read, own_profile) }
     it { is_expected.not_to be_able_to(:read, create(:profile)) }
     it { is_expected.to be_able_to(:manage, resident) }
+    it { is_expected.to be_able_to(:manage, DataSubjectRequest) }
+    it { is_expected.to be_able_to(:manage, Consent) }
   end
 
   context 'when nurse' do
@@ -37,6 +39,8 @@ RSpec.describe Ability do
     it { is_expected.not_to be_able_to(:manage, User) }
     it { is_expected.to be_able_to(:update, own_profile) }
     it { is_expected.not_to be_able_to(:update, create(:profile)) }
+    it { is_expected.not_to be_able_to(:read, DataSubjectRequest) }
+    it { is_expected.not_to be_able_to(:read, Consent) }
     it { is_expected.to be_able_to(:read, resident) }
     it { is_expected.not_to be_able_to(:create, resident) }
     it { is_expected.to be_able_to(:create, DailyRecord) }

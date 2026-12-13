@@ -63,4 +63,37 @@ RSpec.describe 'Dashboard', type: :request do
 
     expect(response.body).to include('1/1')
   end
+
+  describe 'data subject request alerts' do
+    before { allow(DataSubjectRequest).to receive(:deadline_days).and_return(15) }
+
+    it 'alerts managers about overdue requests' do
+      sign_in create(:user, :manager)
+      create(:data_subject_request, resident: create(:resident, full_name: 'Maria Synthetic'), received_at: 20.days.ago)
+
+      get dashboard_path
+
+      expect(response.body).to include('Pedido de titular vencido')
+      expect(response.body).to include('Maria Synthetic')
+    end
+
+    it 'does not alert caregivers' do
+      sign_in create(:user, :caregiver)
+      create(:data_subject_request, received_at: 20.days.ago)
+
+      get dashboard_path
+
+      expect(response.body).not_to include('Pedido de titular')
+    end
+
+    it 'does not alert while the deadline is not configured' do
+      allow(DataSubjectRequest).to receive(:deadline_days).and_return(nil)
+      sign_in create(:user, :manager)
+      create(:data_subject_request, received_at: 20.days.ago)
+
+      get dashboard_path
+
+      expect(response.body).not_to include('Pedido de titular')
+    end
+  end
 end

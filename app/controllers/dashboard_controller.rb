@@ -20,5 +20,12 @@ class DashboardController < AuthenticatedController
     @recent_incidents = DailyRecordIncident.includes(daily_record: :resident).order(occurred_at: :desc).limit(RECENT_LIMIT)
     @recent_records = DailyRecord.includes(:resident, author: :profile).order(created_at: :desc).limit(RECENT_LIMIT)
     @active_devices_count = Device.accessible_by(current_ability).active.count
+
+    @overdue_data_subject_requests =
+      if can?(:read, DataSubjectRequest)
+        DataSubjectRequest.overdue.includes(:resident).order(:received_at)
+      else
+        DataSubjectRequest.none
+      end
   end
 end

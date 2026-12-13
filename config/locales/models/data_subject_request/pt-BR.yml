@@ -1,0 +1,33 @@
+---
+pt-BR:
+  activerecord:
+    models:
+      data_subject_request: Pedido de titular
+    attributes:
+      data_subject_request:
+        resident: Residente
+        kind: Tipo
+        status: Situação
+        received_at: Recebido em
+        responded_at: Respondido em
+        response_summary: Resumo da resposta
+        handled_by: Responsável
+    enums:
+      data_subject_request:
+        kind:
+          access: Acesso
+          correction: Correção
+          portability: Portabilidade
+          deletion: Eliminação
+          information: Informação
+        status:
+          received: Recebido
+          in_review: Em análise
+          fulfilled: Atendido
+          denied: Recusado
+    errors:
+      models:
+        data_subject_request:
+          attributes:
+            responded_at:
+              before_received_at: deve ser posterior ao recebimento do pedido

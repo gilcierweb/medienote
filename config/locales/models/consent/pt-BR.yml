@@ -1,0 +1,33 @@
+---
+pt-BR:
+  activerecord:
+    models:
+      consent: Consentimento
+    attributes:
+      consent:
+        subject: Titular
+        purpose: Finalidade
+        legal_basis: Base legal
+        granted_by: Coletado por
+        granted_at: Concedido em
+        revoked_at: Revogado em
+        evidence: Evidência
+        version: Versão
+    enums:
+      consent:
+        purpose:
+          care: Cuidado
+          family_communication: Comunicação com a família
+          photo: Foto
+          research: Pesquisa
+        legal_basis:
+          health_protection: Tutela da saúde
+          legal_obligation: Obrigação legal
+          consent: Consentimento
+          contract: Contrato
+    errors:
+      models:
+        consent:
+          attributes:
+            revoked_at:
+              before_grant: deve ser posterior à concessão

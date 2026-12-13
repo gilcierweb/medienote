@@ -1,0 +1,15 @@
+<% breadcrumb :new_data_subject_request, @resident %>
+<div class="my-6 flex flex-wrap items-center justify-between gap-3">
+  <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
+
+  <%= link_to resident_data_subject_requests_path(@resident), class: 'btn btn-text' do %>
+    <span class="icon-[tabler--arrow-left] size-5"></span>
+    <%= t('.back') %>
+  <% end %>
+</div>
+
+<div class="card shadow-base-300/10 max-w-2xl shadow-md">
+  <div class="card-body">
+    <%= render 'form' %>
+  </div>
+</div>
