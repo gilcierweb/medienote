@@ -19,6 +19,7 @@ pt-BR:
       room_number: Quarto
       photo_alt: Foto de %{name}
       edit: Editar
+      monthly_history: Histórico mensal
       back: Voltar
     new:
       title: Novo residente

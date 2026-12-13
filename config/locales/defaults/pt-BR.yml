@@ -3,6 +3,7 @@ pt-BR:
   date:
     formats:
       default: "%d/%m/%Y"
+      month: "%m/%Y"
   time:
     formats:
       default: "%d/%m/%Y %H:%M"

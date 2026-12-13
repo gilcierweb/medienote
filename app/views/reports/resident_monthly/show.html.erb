@@ -1,0 +1,39 @@
+<h1 class="text-2xl font-bold my-4"><%= t('.title', name: @resident.full_name) %></h1>
+
+<p class="my-2"><%= t('.period', month: l(@month, format: :month)) %></p>
+
+<% @daily_records.each do |record| %>
+  <article class="my-6 border p-4">
+    <h2 class="text-xl font-bold">
+      <%= l(record.recorded_on) %>
+      <span class="badge"><%= enum_label(record, :status) %></span>
+    </h2>
+
+    <p><%= t('.author') %>: <%= record.author.profile&.full_name || record.author.email %></p>
+
+    <% %i[appetite_status hydration_status hygiene_status sleep_status mood_status elimination_status].each do |attribute| %>
+      <p>
+        <strong><%= DailyRecord.human_attribute_name(attribute) %>:</strong>
+        <%= enum_label(record, attribute) %>
+      </p>
+    <% end %>
+
+    <p><strong><%= t('.diaper_count') %>:</strong> <%= record.diaper_count %></p>
+
+    <p><strong><%= t('.general_notes') %>:</strong></p>
+    <%= simple_format(record.general_notes) %>
+
+    <% if record.daily_record_incidents.any? %>
+      <h3 class="font-bold"><%= t('.incidents') %></h3>
+      <ul>
+        <% record.daily_record_incidents.sort_by(&:occurred_at).each do |incident| %>
+          <li>
+            <%= l(incident.occurred_at, format: :default) %>
+            <%= enum_label(incident, :severity) %>
+            <%= incident.description %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </article>
+<% end %>

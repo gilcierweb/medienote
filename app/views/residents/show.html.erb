@@ -21,4 +21,7 @@
 <% end %>
 
 <%= link_to t('.edit'), edit_resident_path(@resident), class: 'btn btn-primary' %>
+<%= link_to t('.monthly_history'),
+            resident_monthly_report_path(resident_id: @resident.public_uuid, month: Date.current.strftime('%Y-%m')),
+            class: 'btn btn-secondary' %>
 <%= link_to t('.back'), residents_path, class: 'btn btn-secondary' %>

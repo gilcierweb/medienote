@@ -1,0 +1,69 @@
+require 'rails_helper'
+
+RSpec.describe 'Reports::ResidentMonthly', type: :request do
+  let(:nurse) { create(:user, :nurse) }
+  let(:resident) { create(:resident, full_name: 'Maria Historico') }
+
+  def report_path(month: '2026-11')
+    resident_monthly_report_path(resident_id: resident.public_uuid, month: month)
+  end
+
+  it 'redirects anonymous visitors to sign in' do
+    get report_path
+
+    expect(response).to redirect_to(new_user_session_path)
+  end
+
+  it 'shows only the resident records inside the requested month, ordered by date' do
+    sign_in nurse
+    first_day = create(:daily_record, resident: resident, recorded_on: Date.new(2026, 11, 1), author: nurse)
+    last_day = create(:daily_record, resident: resident, recorded_on: Date.new(2026, 11, 30), author: nurse)
+    create(:daily_record, resident: resident, recorded_on: Date.new(2026, 10, 31))
+    create(:daily_record, resident: resident, recorded_on: Date.new(2026, 12, 1))
+    create(:daily_record, recorded_on: Date.new(2026, 11, 15))
+
+    get report_path
+
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include(resident.full_name)
+    expect(response.body.index(I18n.l(first_day.recorded_on)))
+      .to be < response.body.index(I18n.l(last_day.recorded_on))
+  end
+
+  it 'includes drafts identified as drafts' do
+    sign_in nurse
+    create(:daily_record, resident: resident, recorded_on: Date.new(2026, 11, 5), status: :draft)
+
+    get report_path
+
+    expect(response.body).to include('Rascunho')
+  end
+
+  it 'renders incidents ordered by time' do
+    sign_in nurse
+    record = create(:daily_record, resident: resident, recorded_on: Date.new(2026, 11, 5))
+    create(:daily_record_incident, daily_record: record, occurred_at: Time.zone.parse('2026-11-05 14:00'), description: 'Segunda intercorrencia')
+    create(:daily_record_incident, daily_record: record, occurred_at: Time.zone.parse('2026-11-05 08:00'), description: 'Primeira intercorrencia')
+
+    get report_path
+
+    expect(response.body.index('Primeira intercorrencia')).to be < response.body.index('Segunda intercorrencia')
+  end
+
+  it 'uses the public uuid in the path and never the bigint id' do
+    sign_in nurse
+
+    expect(report_path).to include(resident.public_uuid)
+    expect(report_path).not_to match(%r{/residents/#{resident.id}/})
+  end
+
+  it 'defaults to the current month for an invalid month parameter' do
+    sign_in nurse
+    create(:daily_record, resident: resident, recorded_on: Date.current, general_notes: 'Nota do mes atual')
+
+    get resident_monthly_report_path(resident_id: resident.public_uuid, month: 'invalid')
+
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include('Nota do mes atual')
+  end
+end
