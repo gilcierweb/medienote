@@ -14,7 +14,12 @@ class MonthlyReportPdfJob < ApplicationJob
     report_export.processing!
     pdf = FerrumPdf.render_pdf(html: report_html(report_export))
     report_export.pdf.attach(io: StringIO.new(pdf), filename: pdf_filename(report_export), content_type: "application/pdf")
-    report_export.completed!
+    report_export.update!(status: :completed, error_code: nil)
+  rescue Ferrum::Error
+    raise
+  rescue StandardError => error
+    report_export&.update!(status: :failed, error_code: "render_failed")
+    raise error
   end
 
   private

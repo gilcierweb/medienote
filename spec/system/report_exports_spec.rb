@@ -29,4 +29,16 @@ RSpec.describe 'Report exports', type: :feature, js: true do
     expect(page).to have_link('Baixar PDF', href: report_export_path(ReportExport.last, format: :pdf))
     expect(page).to have_no_content('Preparando exportação')
   end
+
+  it 'retries a failed export outside the frame' do
+    report_export = create(:report_export, resident: resident, month: Date.new(2026, 11, 1), status: :failed,
+                                           error_code: 'chrome_unavailable')
+    visit report_export_path(report_export)
+
+    expect(page).to have_content('Exportação indisponível no momento')
+    click_button 'Tentar novamente'
+
+    expect(page).to have_content('Preparando exportação')
+    expect(page).to have_content(ReportExport.last.resident.full_name)
+  end
 end

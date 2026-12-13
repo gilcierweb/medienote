@@ -47,4 +47,15 @@ RSpec.describe OfflineDataCleanupJob do
     expect { run_cleanup }.not_to change(Device, :count)
     expect { run_cleanup }.not_to change(OfflineSyncReceipt, :count)
   end
+
+  it 'runs on the maintenance queue' do
+    expect(described_class.queue_name).to eq('maintenance')
+  end
+
+  it 'is scheduled by sidekiq-cron' do
+    schedule = YAML.load_file(Rails.root.join('config/schedule.yml'))
+
+    expect(schedule.dig('offline_data_cleanup', 'class')).to eq('OfflineDataCleanupJob')
+    expect(schedule.dig('offline_data_cleanup', 'queue')).to eq('maintenance')
+  end
 end

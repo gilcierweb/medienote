@@ -98,6 +98,24 @@ RSpec.describe 'ReportExports', type: :request do
 
       expect(response).to redirect_to(root_path)
     end
+
+    it 'lets the download escape the Turbo frame' do
+      sign_in manager
+      report_export = completed_export
+
+      get report_export_path(report_export)
+
+      expect(response.body).to include('data-turbo="false"')
+    end
+
+    it 'lets the retry escape the Turbo frame' do
+      sign_in manager
+      report_export = create(:report_export, resident: resident, month: month, status: :failed, error_code: 'chrome_unavailable')
+
+      get report_export_path(report_export)
+
+      expect(response.body).to include('data-turbo-frame="_top"')
+    end
   end
 
   describe 'GET /report_exports/:id.pdf' do
@@ -132,6 +150,15 @@ RSpec.describe 'ReportExports', type: :request do
 
       expect(response).to have_http_status(:not_found)
       expect(response.body).not_to include(pdf_content)
+    end
+
+    it 'returns not found when the export is completed but the PDF is gone' do
+      sign_in manager
+      report_export = create(:report_export, resident: resident, month: month, status: :completed)
+
+      get report_export_path(report_export, format: :pdf)
+
+      expect(response).to have_http_status(:not_found)
     end
   end
 end

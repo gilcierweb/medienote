@@ -15,6 +15,8 @@ RSpec.describe MonthlyReportPdfJob do
                           mood_status: :calm, general_notes: 'Dormiu bem')
     create(:daily_record, resident: resident, author: author, recorded_on: month + 5.days,
                           status: :draft, general_notes: 'Rascunho do mes')
+    create(:daily_record, resident: resident, author: author, recorded_on: month.prev_month.beginning_of_month + 3.days,
+                          general_notes: 'Mes anterior')
     create(:daily_record, recorded_on: month + 6.days)
 
     allow(FerrumPdf).to receive(:render_pdf) do |html:|
@@ -36,7 +38,7 @@ RSpec.describe MonthlyReportPdfJob do
     described_class.perform_now(report_export.id)
 
     expect(rendered_html.first).to include('Maria Exportada', 'Dormiu bem', 'Rascunho do mes', 'Rascunho')
-    expect(rendered_html.first).not_to include('Maria Synthetic')
+    expect(rendered_html.first).not_to include('Maria Synthetic', 'Mes anterior')
   end
 
   it 'is idempotent and does not render again when completed' do
@@ -59,6 +61,16 @@ RSpec.describe MonthlyReportPdfJob do
     expect(export.error_code).to eq('chrome_unavailable')
   ensure
     clear_enqueued_jobs
+  end
+
+  it 'marks the export failed on a permanent render error' do
+    allow(ApplicationController).to receive(:render).and_raise(RuntimeError, 'template quebrado')
+
+    expect { described_class.perform_now(report_export.id) }.to raise_error(RuntimeError)
+
+    export = report_export.reload
+    expect(export).to be_failed
+    expect(export.error_code).to eq('render_failed')
   end
 
   it 'generates a real PDF with Chrome', :smoke do

@@ -47,4 +47,16 @@ RSpec.describe ReportExport, type: :model do
     expect(report_export).not_to be_valid
     expect(report_export.errors[:status]).to be_present
   end
+
+  describe '.month_from_param' do
+    it 'parses a valid month' do
+      expect(described_class.month_from_param('2026-11')).to eq(Date.new(2026, 11, 1))
+    end
+
+    it 'falls back to the current month for an invalid value' do
+      expect(described_class.month_from_param('2026-13')).to eq(Date.current.beginning_of_month)
+      expect(described_class.month_from_param('invalido')).to eq(Date.current.beginning_of_month)
+      expect(described_class.month_from_param(nil)).to eq(Date.current.beginning_of_month)
+    end
+  end
 end
