@@ -78,6 +78,16 @@ RSpec.describe 'Residents::MedicationPrescriptions', type: :request do
     end
   end
 
+  describe 'GET /residents/:resident_id/medication_prescriptions/new' do
+    it 'renders the prescription form with the source document field' do
+      sign_in nurse
+
+      get new_resident_medication_prescription_path(resident)
+
+      expect(response.body).to include('Documento de origem', 'Alta vigilância', 'Horário')
+    end
+  end
+
   describe 'POST /residents/:resident_id/medication_prescriptions' do
     it 'creates a prescription with schedules for the resident' do
       sign_in nurse
