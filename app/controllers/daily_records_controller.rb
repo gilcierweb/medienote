@@ -67,7 +67,7 @@ class DailyRecordsController < ApplicationController
   private
 
   def set_daily_record
-    @daily_record = DailyRecord.includes(:resident, :daily_record_incidents, author: :profile).find(params[:id])
+    @daily_record = DailyRecord.includes(:resident, :daily_record_incidents).find(params[:id])
   end
 
   def find_resident!
