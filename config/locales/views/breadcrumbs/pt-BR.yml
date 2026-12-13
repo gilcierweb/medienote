@@ -1,0 +1,26 @@
+---
+pt-BR:
+  breadcrumbs:
+    label: Trilha de navegação
+    dashboard: Painel
+    residents: Residentes
+    resident: Residente
+    new_resident: Novo residente
+    edit_resident: Editar residente
+    daily_records: Ronda
+    daily_record: "Registro de %{date}"
+    new_daily_record: Novo registro
+    edit_daily_record: Editar registro
+    devices: Dispositivos
+    audits: Auditoria
+    audit: "Alteração #%{id}"
+    access_logs: Acessos
+    users: Contas
+    user: Usuário
+    new_user: Nova conta
+    edit_user: Editar conta
+    resident_monthly_report: Histórico mensal
+    medication_prescriptions: Medicações
+    medication_prescription: Prescrição
+    new_medication_prescription: Nova prescrição
+    report_export: Relatório em PDF

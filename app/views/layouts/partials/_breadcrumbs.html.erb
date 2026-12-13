@@ -1,0 +1,19 @@
+<% links = breadcrumbs(display_single_fragment: true, autoroot: false) %>
+<% if links.any? %>
+  <nav class="breadcrumbs" aria-label="<%= t('breadcrumbs.label') %>">
+    <ul>
+      <% links.each_with_index do |link, index| %>
+        <% if index.positive? %>
+          <li class="breadcrumbs-separator rtl:rotate-180"><span class="icon-[tabler--chevron-right]"></span></li>
+        <% end %>
+        <li <%= 'aria-current="page"'.html_safe if link.current? %>>
+          <% if link.current? %>
+            <%= link.text %>
+          <% else %>
+            <%= link_to link.text, link.url %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </nav>
+<% end %>

@@ -45,9 +45,12 @@ gem "cancancan"
 gem "rolify"
 gem "pagy"
 gem "sidekiq"
+gem "sidekiq-cron", "~> 2.4"
 gem "pg_search"
 gem "friendly_id"
 gem "audited"
+gem "ferrum_pdf", "~> 3.2"
+gem "gretel"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -85,7 +88,3 @@ group :test do
 
   gem "simplecov", require: false
 end
-
-gem "ferrum_pdf", "~> 3.2"
-
-gem "sidekiq-cron", "~> 2.4"
