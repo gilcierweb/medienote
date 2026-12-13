@@ -1,16 +1,19 @@
-<div class="flex w-full flex-wrap items-center gap-2 py-1 text-sm"
+<div class="rounded-box border-base-content/10 bg-base-100 flex w-full flex-wrap items-center gap-3 border px-4 py-3 text-sm shadow-sm"
      data-controller="offline-queue"
      data-offline-queue-user-id-value="<%= current_user.id %>"
      data-offline-queue-texts-value="<%= t('offline.texts').to_json %>"
      data-action="offline-queue:report@window->offline-queue#showReport">
-  <span class="badge badge-ghost" data-offline-queue-target="pending"><%= t('offline.texts.pending') %> 0</span>
+  <span class="badge badge-soft gap-1.5">
+    <span class="icon-[tabler--cloud-off] size-4" aria-hidden="true"></span>
+    <span data-offline-queue-target="pending"><%= t('offline.texts.pending') %> 0</span>
+  </span>
 
-  <button type="button" class="btn btn-xs btn-secondary" data-action="offline-queue#syncNow">
-    <span class="icon-[tabler--refresh] size-4"></span>
+  <button type="button" class="btn btn-soft btn-primary" data-action="offline-queue#syncNow">
+    <span class="icon-[tabler--refresh] size-4" aria-hidden="true"></span>
     <%= t('offline.status.sync') %>
   </button>
 
-  <p class="text-base-content/80" data-offline-queue-target="status" role="status" aria-live="polite"></p>
+  <p class="text-base-content/80 min-w-40 flex-1 empty:hidden" data-offline-queue-target="status" role="status" aria-live="polite"></p>
 
-  <ul class="w-full" data-offline-queue-target="conflicts"></ul>
+  <ul class="w-full space-y-2 empty:hidden" data-offline-queue-target="conflicts"></ul>
 </div>
