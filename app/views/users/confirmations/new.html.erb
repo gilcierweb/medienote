@@ -1,16 +1,19 @@
-<h2>Resend confirmation instructions</h2>
+<h1 class="my-4 text-2xl font-bold"><%= t('.title') %></h1>
 
-<%= form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post }) do |f| %>
-  <%= render "users/shared/error_messages", resource: resource %>
+<%= form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post, class: 'my-4' }) do |form| %>
+  <%= render 'users/shared/error_messages', resource: resource %>
 
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email", value: (resource.pending_reconfirmation? ? resource.unconfirmed_email : resource.email) %></p>
+  <div class="my-4">
+    <%= form.label :email, class: 'label-text' %>
+    <%= form.email_field :email,
+                         autofocus: true,
+                         autocomplete: 'email',
+                         required: true,
+                         value: (resource.pending_reconfirmation? ? resource.unconfirmed_email : resource.email),
+                         class: 'input' %>
   </div>
 
-  <div class="actions">
-    <%= f.submit "Resend confirmation instructions" %>
-  </div>
+  <%= form.submit t('.submit'), class: 'btn btn-primary' %>
 <% end %>
 
-<%= render "users/shared/links" %>
+<%= render 'users/shared/links' %>

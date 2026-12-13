@@ -1,3 +1,4 @@
+---
 pt-BR:
   activerecord:
     attributes:
@@ -6,6 +7,7 @@ pt-BR:
         password: Senha
         password_confirmation: Confirmação de senha
         remember_me: Lembrar de mim
+        current_password: Senha atual
       profile:
         full_name: Nome completo
         phone: Telefone

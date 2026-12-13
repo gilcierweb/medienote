@@ -14,6 +14,20 @@ RSpec.describe 'Authentication', type: :request do
     expect(response.body).not_to include(I18n.t('navigation.primary'))
   end
 
+  it 'renders the password recovery page in pt-BR' do
+    get new_user_password_path
+
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include('Recuperar senha')
+  end
+
+  it 'renders the unlock page in pt-BR' do
+    get new_user_unlock_path
+
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include('Reenviar instruções de desbloqueio')
+  end
+
   it 'does not expose a public registration route' do
     expect { Rails.application.routes.recognize_path('/users/sign_up', method: :get) }
       .to raise_error(ActionController::RoutingError)

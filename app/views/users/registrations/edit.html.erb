@@ -1,42 +1,48 @@
-<h2>Edit <%= resource_name.to_s.humanize %></h2>
+<h1 class="my-4 text-2xl font-bold"><%= t('.title') %></h1>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "users/shared/error_messages", resource: resource %>
+<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: 'my-4' }) do |form| %>
+  <%= render 'users/shared/error_messages', resource: resource %>
 
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
+  <div class="my-4">
+    <%= form.label :email, class: 'label-text' %>
+    <%= form.email_field :email, autofocus: true, autocomplete: 'email', required: true, class: 'input' %>
   </div>
 
   <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-    <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
+    <p class="my-4 text-sm"><%= t('.pending_reconfirmation', email: resource.unconfirmed_email) %></p>
   <% end %>
 
-  <div class="field">
-    <p><%= f.label :password %> <i>(leave blank if you don't want to change it)</i></p>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
+  <div class="my-4">
+    <%= form.label :password, class: 'label-text' %>
+    <p class="text-sm"><%= t('.leave_blank') %></p>
+    <%= form.password_field :password, autocomplete: 'new-password', class: 'input' %>
     <% if @minimum_password_length %>
-      <p><em><%= @minimum_password_length %> characters minimum</em></p>
+      <p class="text-sm"><%= t('.minimum_password_length', count: @minimum_password_length) %></p>
     <% end %>
   </div>
 
-  <div class="field">
-    <p><%= f.label :password_confirmation %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
+  <div class="my-4">
+    <%= form.label :password_confirmation, class: 'label-text' %>
+    <%= form.password_field :password_confirmation, autocomplete: 'new-password', class: 'input' %>
   </div>
 
-  <div class="field">
-    <p><%= f.label :current_password %> <i>(we need your current password to confirm your changes)</i></p>
-    <p><%= f.password_field :current_password, autocomplete: "current-password" %></p>
+  <div class="my-4">
+    <%= form.label :current_password, class: 'label-text' %>
+    <p class="text-sm"><%= t('.current_password_hint') %></p>
+    <%= form.password_field :current_password, autocomplete: 'current-password', required: true, class: 'input' %>
   </div>
 
-  <div class="actions">
-    <%= f.submit "Update" %>
-  </div>
+  <%= form.submit t('.submit'), class: 'btn btn-primary' %>
 <% end %>
 
-<h3>Cancel my account</h3>
+<h2 class="my-4 text-xl font-bold"><%= t('.cancel_title') %></h2>
 
-<div>Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %></div>
+<p class="my-2"><%= t('.unhappy') %></p>
 
-<%= link_to "Back", :back %>
+<%= button_to t('.cancel_account'),
+              registration_path(resource_name),
+              method: :delete,
+              class: 'btn btn-error',
+              data: { turbo_confirm: t('.cancel_confirm') } %>
+
+<p class="my-4"><%= link_to t('.back'), :back, class: 'link' %></p>

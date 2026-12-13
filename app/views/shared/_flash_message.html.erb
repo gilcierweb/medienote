@@ -1,0 +1,14 @@
+<% if flash.any? %>
+  <%
+    flash.each do |key, value|
+      flash = flash_class_flyonui(key)
+  %>
+    <div class="<%= flash[:class] %> removing:translate-x-5 removing:opacity-0 flex items-center gap-4 transition duration-300 ease-in-out mt-6" role="alert" id="dismiss-alert1">
+      <i class="<%= flash[:icon] %> size-6 shrink-0"></i>
+      <%= value %>
+      <button class="ms-auto leading-none" data-remove-element="#dismiss-alert1" aria-label="Close Button">
+        <span class="icon-[tabler--x] size-5"></span>
+      </button>
+    </div>
+  <% end %>
+<% end %>

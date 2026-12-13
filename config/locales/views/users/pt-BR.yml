@@ -1,3 +1,4 @@
+---
 pt-BR:
   users:
     sessions:
@@ -17,3 +18,30 @@ pt-BR:
         sign_in: Entrar
         forgot_password: Esqueceu sua senha?
         unlock_instructions: Não recebeu instruções de desbloqueio?
+    confirmations:
+      new:
+        title: Reenviar instruções de confirmação
+        submit: Reenviar instruções
+    unlocks:
+      new:
+        title: Reenviar instruções de desbloqueio
+        submit: Reenviar instruções
+    registrations:
+      new:
+        title: Criar conta
+        submit: Criar conta
+        minimum_password_length: &1
+          one: mínimo de %{count} caractere
+          other: mínimo de %{count} caracteres
+      edit:
+        title: Editar conta
+        submit: Atualizar
+        pending_reconfirmation: 'Aguardando confirmação para: %{email}'
+        leave_blank: "(deixe em branco para manter a senha atual)"
+        current_password_hint: "(precisamos da senha atual para confirmar as alterações)"
+        minimum_password_length: *1
+        cancel_title: Cancelar minha conta
+        unhappy: Infeliz?
+        cancel_account: Cancelar minha conta
+        cancel_confirm: Tem certeza?
+        back: Voltar
