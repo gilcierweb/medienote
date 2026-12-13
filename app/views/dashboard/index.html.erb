@@ -3,6 +3,204 @@
   <p class="text-base-content/70"><%= t('.welcome', name: current_user.profile&.full_name || current_user.email) %></p>
 </div>
 
+<div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+  <%= link_to residents_path, class: 'card shadow-base-300/10 shadow-md hover:bg-base-200' do %>
+    <div class="card-body flex-row items-center gap-4">
+      <div class="avatar avatar-placeholder">
+        <div class="text-success bg-success/20 rounded-field size-11.5">
+          <span class="icon-[tabler--users] size-6.5"></span>
+        </div>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-base-content/60 text-sm"><%= t('.stats.residents') %></span>
+        <span class="text-2xl font-bold"><%= @active_residents_count %></span>
+      </div>
+    </div>
+  <% end %>
+
+  <%= link_to daily_records_path, class: 'card shadow-base-300/10 shadow-md hover:bg-base-200' do %>
+    <div class="card-body flex-row items-center gap-4">
+      <div class="avatar avatar-placeholder">
+        <div class="text-primary bg-primary/20 rounded-field size-11.5">
+          <span class="icon-[tabler--clipboard-check] size-6.5"></span>
+        </div>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-base-content/60 text-sm"><%= t('.stats.rounds') %></span>
+        <span class="text-2xl font-bold"><%= @today_completed_count %>/<%= @active_residents_count %></span>
+        <span class="text-base-content/60 text-xs"><%= t('.stats.rounds_hint') %></span>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="card shadow-base-300/10 shadow-md">
+    <div class="card-body flex-row items-center gap-4">
+      <div class="avatar avatar-placeholder">
+        <div class="text-error bg-error/20 rounded-field size-11.5">
+          <span class="icon-[tabler--alert-triangle] size-6.5"></span>
+        </div>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-base-content/60 text-sm"><%= t('.stats.incidents') %></span>
+        <span class="text-2xl font-bold"><%= @incidents_last_7_days_count %></span>
+        <span class="text-base-content/60 text-xs"><%= t('.stats.incidents_hint') %></span>
+      </div>
+    </div>
+  </div>
+
+  <%= link_to devices_path, class: 'card shadow-base-300/10 shadow-md hover:bg-base-200' do %>
+    <div class="card-body flex-row items-center gap-4">
+      <div class="avatar avatar-placeholder">
+        <div class="text-warning bg-warning/20 rounded-field size-11.5">
+          <span class="icon-[tabler--device-tablet] size-6.5"></span>
+        </div>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-base-content/60 text-sm"><%= t('.stats.devices') %></span>
+        <span class="text-2xl font-bold"><%= @active_devices_count %></span>
+        <span class="text-base-content/60 text-xs"><%= t('.stats.devices_hint') %></span>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<div class="grid gap-6 xl:grid-cols-3">
+  <div class="card shadow-base-300/10 shadow-md xl:col-span-2">
+    <div class="card-body gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="card-title text-lg"><%= t('.rounds.title') %></h2>
+        <%= link_to daily_records_path, class: 'btn btn-text btn-sm' do %>
+          <%= t('.rounds.open') %>
+          <span class="icon-[tabler--arrow-right] size-4"></span>
+        <% end %>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2 text-sm">
+          <span class="font-medium"><%= t('.rounds.progress', completed: @today_completed_count, total: @active_residents_count) %></span>
+          <span class="text-base-content/60"><%= @today_progress %>%</span>
+        </div>
+        <progress class="progress progress-success" value="<%= @today_progress %>" max="100" aria-label="<%= t('.rounds.progress', completed: @today_completed_count, total: @active_residents_count) %>"></progress>
+      </div>
+
+      <dl class="grid gap-3 sm:grid-cols-3">
+        <div class="border-base-content/20 rounded-box flex items-center gap-3 border px-4 py-3">
+          <span class="icon-[tabler--circle-check] text-success size-6"></span>
+          <div class="flex flex-col">
+            <dd class="text-xl font-bold"><%= @today_completed_count %></dd>
+            <dt class="text-base-content/60 text-xs"><%= t('.rounds.completed') %></dt>
+          </div>
+        </div>
+        <div class="border-base-content/20 rounded-box flex items-center gap-3 border px-4 py-3">
+          <span class="icon-[tabler--clock] text-warning size-6"></span>
+          <div class="flex flex-col">
+            <dd class="text-xl font-bold"><%= @today_draft_count %></dd>
+            <dt class="text-base-content/60 text-xs"><%= t('.rounds.draft') %></dt>
+          </div>
+        </div>
+        <div class="border-base-content/20 rounded-box flex items-center gap-3 border px-4 py-3">
+          <span class="icon-[tabler--minus] text-base-content/60 size-6"></span>
+          <div class="flex flex-col">
+            <dd class="text-xl font-bold"><%= @today_pending_count %></dd>
+            <dt class="text-base-content/60 text-xs"><%= t('.rounds.pending') %></dt>
+          </div>
+        </div>
+      </dl>
+
+      <% if @today_pending_preview.any? %>
+        <ul class="flex flex-col gap-2">
+          <% @today_pending_preview.each do |resident| %>
+            <li class="border-base-content/20 rounded-box flex flex-wrap items-center justify-between gap-2 border px-4 py-2">
+              <span class="flex items-center gap-2 text-sm font-medium">
+                <span class="icon-[tabler--user] text-base-content/60 size-4"></span>
+                <%= resident.full_name %>
+              </span>
+              <%= link_to new_daily_record_path(resident: resident.public_uuid), class: 'btn btn-primary btn-xs' do %>
+                <span class="icon-[tabler--player-play] size-3.5"></span>
+                <%= t('.rounds.start') %>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+        <% if @today_pending_remaining.positive? %>
+          <p class="text-base-content/60 text-sm"><%= t('.rounds.more', count: @today_pending_remaining) %></p>
+        <% end %>
+      <% else %>
+        <p class="text-base-content/60 text-sm"><%= t('.rounds.all_done') %></p>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="card shadow-base-300/10 shadow-md">
+    <div class="card-body gap-4">
+      <h2 class="card-title text-lg"><%= t('.incidents.title') %></h2>
+
+      <% if @recent_incidents.any? %>
+        <ul class="flex flex-col gap-3">
+          <% @recent_incidents.each do |incident| %>
+            <li class="border-base-content/20 rounded-box flex flex-col gap-1 border px-4 py-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="badge badge-soft rounded-field <%= incident_severity_badge_class(incident) %>">
+                  <%= enum_label(incident, :severity) %>
+                </span>
+                <span class="text-base-content/60 text-xs"><%= l(incident.occurred_at) %></span>
+              </div>
+              <span class="text-sm"><%= truncate(incident.description, length: 90) %></span>
+              <%= link_to incident.daily_record.resident.full_name, daily_record_path(incident.daily_record), class: 'link text-sm font-medium' %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="text-base-content/60 text-sm"><%= t('.incidents.empty') %></p>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<div class="rounded-box shadow-base-300/10 bg-base-100 w-full shadow-md">
+  <div class="flex flex-wrap items-center justify-between gap-2 px-6 pt-6">
+    <h2 class="text-xl font-semibold"><%= t('.recent_records.title') %></h2>
+    <%= link_to daily_records_path, class: 'btn btn-text btn-sm' do %>
+      <%= t('.recent_records.view_all') %>
+      <span class="icon-[tabler--arrow-right] size-4"></span>
+    <% end %>
+  </div>
+
+  <% if @recent_records.any? %>
+    <div class="mt-2 overflow-x-auto">
+      <table class="table">
+        <thead>
+          <tr>
+            <th><%= t('.recent_records.resident') %></th>
+            <th><%= t('.recent_records.date') %></th>
+            <th><%= t('.recent_records.status') %></th>
+            <th><%= t('.recent_records.author') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @recent_records.each do |record| %>
+            <tr>
+              <td><%= link_to record.resident.full_name, daily_record_path(record), class: 'link font-medium' %></td>
+              <td><%= l(record.recorded_on) %></td>
+              <td>
+                <span class="badge badge-soft rounded-field <%= daily_record_status_badge_class(record) %>">
+                  <%= enum_label(record, :status) %>
+                </span>
+              </td>
+              <td><%= record.author.profile&.full_name || record.author.email %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="flex min-h-40 flex-col items-center justify-center gap-2 px-4 pb-6 text-center">
+      <span class="icon-[tabler--clipboard-off] size-8"></span>
+      <span class="text-base-content/60 text-sm"><%= t('.recent_records.empty') %></span>
+    </div>
+  <% end %>
+</div>
+
 <div class="card shadow-base-300/10 shadow-md">
   <div class="card-body gap-4">
     <h2 class="card-title text-lg"><%= t('.shortcuts') %></h2>

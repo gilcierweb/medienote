@@ -4,6 +4,37 @@ pt-BR:
     index:
       title: Painel
       welcome: Bem-vindo(a), %{name}.
+      stats:
+        residents: Residentes ativos
+        rounds: Rondas de hoje
+        rounds_hint: concluídas
+        incidents: Incidentes
+        incidents_hint: nos últimos 7 dias
+        devices: Dispositivos ativos
+        devices_hint: prontos para uso offline
+      rounds:
+        title: Rondas de hoje
+        open: Abrir ronda
+        progress: "%{completed} de %{total} rondas concluídas"
+        completed: Concluídas
+        draft: Em andamento
+        pending: Sem registro
+        start: Iniciar
+        more:
+          one: "e mais %{count} residente sem registro"
+          other: "e mais %{count} residentes sem registro"
+        all_done: Todas as rondas de hoje foram registradas.
+      incidents:
+        title: Incidentes recentes
+        empty: Nenhum incidente registrado.
+      recent_records:
+        title: Últimos registros
+        view_all: Ver todos
+        resident: Residente
+        date: Data
+        status: Status
+        author: Autor
+        empty: Nenhum registro ainda.
       shortcuts: Acesso rápido
       round_hint: Registrar a ronda de hoje
       residents_hint: Consultar e cadastrar residentes

@@ -14,4 +14,39 @@ RSpec.describe 'Dashboard', type: :request do
 
     expect(response).to have_http_status(:ok)
   end
+
+  it 'summarizes the rounds of active residents' do
+    user = create(:user)
+    sign_in user
+    resident = create(:resident, full_name: 'Maria Synthetic')
+    create(:daily_record, :completed, resident: resident, author: user)
+
+    get dashboard_path
+
+    expect(response.body).to include('Maria Synthetic')
+    expect(response.body).to include('1/1')
+    expect(response.body).to include('Todas as rondas de hoje foram registradas.')
+  end
+
+  it 'lists residents without a record today' do
+    sign_in create(:user)
+    create(:resident, full_name: 'João Synthetic')
+
+    get dashboard_path
+
+    expect(response.body).to include('João Synthetic')
+    expect(response.body.include?('Todas as rondas de hoje foram registradas.')).to be(false)
+  end
+
+  it 'lists recent incidents with severity and resident' do
+    user = create(:user)
+    sign_in user
+    record = create(:daily_record, resident: create(:resident, full_name: 'Ana Synthetic'), author: user)
+    create(:daily_record_incident, daily_record: record, severity: :high, description: 'Queda no corredor')
+
+    get dashboard_path
+
+    expect(response.body).to include('Queda no corredor')
+    expect(response.body).to include('Ana Synthetic')
+  end
 end
