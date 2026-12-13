@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -99,12 +99,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_120000) do
     t.datetime "synced_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.text "incident_notes"
     t.index ["author_id"], name: "index_daily_records_on_author_id"
     t.index ["client_uuid"], name: "index_daily_records_on_client_uuid", unique: true
     t.index ["resident_id", "recorded_on"], name: "index_daily_records_on_resident_id_and_recorded_on", unique: true
     t.index ["resident_id"], name: "index_daily_records_on_resident_id"
     t.check_constraint "diaper_count IS NULL OR diaper_count >= 0", name: "daily_records_diaper_count_non_negative"
     t.check_constraint "general_notes IS NULL OR char_length(general_notes) <= 10000", name: "daily_records_general_notes_length"
+    t.check_constraint "incident_notes IS NULL OR char_length(incident_notes) <= 10000", name: "daily_records_incident_notes_length"
     t.check_constraint "status = 0 AND completed_at IS NULL OR status = 1 AND completed_at IS NOT NULL", name: "daily_records_status_completed_at"
   end
 

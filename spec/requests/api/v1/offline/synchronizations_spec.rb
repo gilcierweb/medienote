@@ -116,4 +116,11 @@ RSpec.describe 'Offline synchronizations', type: :request do
     expect(result['status']).to eq('rejected')
     expect(result.dig('error', 'code')).to eq('invalid_payload')
   end
+
+  it 'applies the incident notes sent by the client' do
+    post_sync([ mutation.merge(values: values.merge(incident_notes: 'Observação de intercorrência')) ])
+
+    expect(result['status']).to eq('applied')
+    expect(DailyRecord.last.incident_notes).to eq('Observação de intercorrência')
+  end
 end

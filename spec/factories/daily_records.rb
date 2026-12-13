@@ -13,6 +13,7 @@
 #  general_notes       :text
 #  hydration_status    :integer          default("not_observed"), not null
 #  hygiene_status      :integer          default("not_observed"), not null
+#  incident_notes      :text
 #  lock_version        :integer          default(0), not null
 #  mood_status         :integer          default("not_observed"), not null
 #  recorded_on         :date             not null

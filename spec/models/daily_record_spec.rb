@@ -15,6 +15,7 @@ require 'rails_helper'
 #  general_notes       :text
 #  hydration_status    :integer          default("not_observed"), not null
 #  hygiene_status      :integer          default("not_observed"), not null
+#  incident_notes      :text
 #  lock_version        :integer          default(0), not null
 #  mood_status         :integer          default("not_observed"), not null
 #  recorded_on         :date             not null
@@ -190,6 +191,14 @@ RSpec.describe DailyRecord, type: :model do
 
       expect(record.update(general_notes: 'Corrected')).to be(true)
       expect(record.audits.last.comment).to eq('Correção solicitada')
+    end
+  end
+
+  describe '#offline_values' do
+    it 'includes the incident notes stored on the record' do
+      record = create(:daily_record, incident_notes: 'Queda registrada por texto')
+
+      expect(record.offline_values[:incident_notes]).to eq('Queda registrada por texto')
     end
   end
 end

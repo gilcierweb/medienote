@@ -180,7 +180,6 @@ class Api::V1::Offline::SynchronizationsController < Api::V1::Offline::BaseContr
     return false unless ENUMS.all? { |key, allowed| values[key].nil? || allowed.include?(values[key]) }
     return false unless values["incidents"].is_a?(Array) && values["incidents"].size <= MAX_INCIDENTS
     return false unless %w[general_notes incident_notes].all? { |key| values[key].nil? || text_within_limit?(values[key]) }
-    return false if values["incident_notes"].present?
     return false if values.key?("diaper_count") && !values["diaper_count"].nil? && !valid_diaper_count?(values["diaper_count"])
 
     values["incidents"].all? { |incident| valid_incident?(incident) }

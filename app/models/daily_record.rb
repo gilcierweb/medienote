@@ -13,6 +13,7 @@
 #  general_notes       :text
 #  hydration_status    :integer          default("not_observed"), not null
 #  hygiene_status      :integer          default("not_observed"), not null
+#  incident_notes      :text
 #  lock_version        :integer          default(0), not null
 #  mood_status         :integer          default("not_observed"), not null
 #  recorded_on         :date             not null
@@ -58,6 +59,7 @@ class DailyRecord < ApplicationRecord
   validates :recorded_on, presence: true
   validates :resident_id, uniqueness: { scope: :recorded_on }
   validates :general_notes, length: { maximum: 10_000 }, allow_blank: true
+  validates :incident_notes, length: { maximum: 10_000 }, allow_blank: true
   validates :diaper_count,
             numericality: { only_integer: true, greater_than_or_equal_to: 0 },
             allow_nil: true
@@ -68,7 +70,7 @@ class DailyRecord < ApplicationRecord
     update!(status: :completed, completed_at: Time.current)
   end
 
-  # incident_notes is a contract field without a column yet; it is always null until a migration adds it.
+  # incident_notes is a contract field persisted on the record.
   def offline_values
     {
       status: status,
@@ -79,7 +81,7 @@ class DailyRecord < ApplicationRecord
       mood_status: mood_status,
       elimination_status: elimination_status,
       general_notes: general_notes,
-      incident_notes: nil,
+      incident_notes: incident_notes,
       diaper_count: diaper_count,
       incidents: daily_record_incidents.order(:occurred_at).map(&:offline_payload)
     }
