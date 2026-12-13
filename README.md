@@ -469,8 +469,56 @@ This system handles personal and care-related data about older adults.
 - Do not store care data in `localStorage` or `sessionStorage`.
 - Keep Redis free of resident records.
 - Restrict offline use to managed devices.
-- Define retention and disposal for generated PDFs and local offline data.
 - Do not treat this documentation as a legal certification of LGPD or healthcare compliance.
+
+### LGPD roles and legal basis
+
+- The **contracting care institution is the controller** and must appoint its own DPO (encarregado) and publish the contact channel. Whoever hosts or operates the system on its behalf acts as operator/subprocessor.
+- Care records rely on health protection and legal obligation; **consent is only used for accessory purposes** (photo, family communication, research).
+- Consent is recorded on the resident's Privacy page. The **legal guardian grants it for the resident**; the resident grants it when capable. The evidence field records who signed and any capacity assessment. Consent can be revoked and its history is kept.
+- Using a resident's photo requires recorded consent. The upload is not blocked by the application, so the team must confirm consent before attaching it.
+- Handing data to the family is a **courtesy, not a direct export**: it happens only through a recorded data subject request, handled and authorized by a manager.
+
+### Retention
+
+Retention is a declared policy, not a hardcoded legal guess:
+
+| Data | Default | Configuration |
+|---|---|---|
+| Care records, addenda, incidents, audits | kept | no purge job |
+| Access logs | kept | `DATA_RETENTION_ACCESS_LOGS_DAYS` |
+| Finished report exports and PDFs | kept | `DATA_RETENTION_REPORT_EXPORTS_DAYS` |
+| Offline sync receipts, expired or revoked devices | 90 days | `OfflineDataCleanupJob::RETENTION` |
+
+`DataRetentionCleanupJob` runs daily and purges only when the variables are set. Care records are never purged automatically. Subject request deadlines come from `DATA_SUBJECT_REQUEST_DEADLINE_DAYS`; without it, no overdue alert is shown.
+
+### Subprocessors
+
+Before production, list every external service that processes personal data. The deployment layout in this repository uses:
+
+| Service | Provider | Data | Notes |
+|---|---|---|---|
+| Hosting and servers | the institution's infrastructure | everything | Kamal deployment target |
+| PostgreSQL | the institution's database service | care data | primary database |
+| Redis | the institution's Redis service | cache and queues | never resident records |
+| File storage | persistent volume on the app server | photos, PDFs | Active Storage `:local` |
+| SMTP/e-mail | not configured | notifications | configure before enabling mail |
+| Backups | to be defined by the institution | database and files | same retention policy |
+
+Replace each row with the real provider before going live. No third-party SaaS is configured in this repository.
+
+### Incident response
+
+1. Contain: revoke compromised credentials, isolate the device or server, disable affected accounts.
+2. Assess: which data, how many subjects, whether there is relevant risk, and what must be preserved.
+3. Record: discovery time, systems, timeline and decisions in an incident log - never the care content itself.
+4. Notify: the institution's DPO decides with legal counsel. ANPD and the affected subjects are notified when there is relevant risk, within the legal deadline (ANPD currently sets three business days).
+5. Remediate: fix the cause, rotate secrets, review audit logs.
+6. Review: update this runbook and the risk assessment.
+
+### DPIA
+
+Before using real resident data, the institution must complete a DPIA covering legal basis, necessity and proportionality, safeguards, retention, subject rights and incident response. This documentation does not replace it.
 
 ## Deployment
 
