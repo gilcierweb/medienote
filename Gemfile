@@ -40,14 +40,14 @@ gem "thruster", require: false
 gem "image_processing", "~> 2.0"
 
 # ======== gem using in project ==========
-gem 'devise'
-gem 'cancancan'
-gem 'rolify'
-gem 'pagy'
-gem 'sidekiq'
-gem 'pg_search'
-gem 'friendly_id'
-gem 'audited'
+gem "devise"
+gem "cancancan"
+gem "rolify"
+gem "pagy"
+gem "sidekiq"
+gem "pg_search"
+gem "friendly_id"
+gem "audited"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -62,11 +62,11 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 
-  gem 'rspec-rails'
-  gem 'factory_bot_rails'
-  gem 'shoulda-matchers'
-  gem 'faker'
-  gem 'bullet'
+  gem "rspec-rails"
+  gem "factory_bot_rails"
+  gem "shoulda-matchers"
+  gem "faker"
+  gem "bullet"
 end
 
 group :development do
@@ -83,7 +83,7 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 
-  gem 'simplecov', require: false 
+  gem "simplecov", require: false
 end
 
 gem "ferrum_pdf", "~> 3.2"
