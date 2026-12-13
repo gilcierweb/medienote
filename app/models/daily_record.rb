@@ -50,7 +50,7 @@ class DailyRecord < ApplicationRecord
 
   belongs_to :resident
   belongs_to :author, class_name: "User"
-  belongs_to :shift, optional: true
+  belongs_to :shift
   belongs_to :reopened_by, class_name: "User", optional: true
 
   audited
@@ -69,9 +69,6 @@ class DailyRecord < ApplicationRecord
   enum :elimination_status, { not_observed: 0, normal: 1, altered: 2 }, prefix: :elimination, validate: true
 
   validates :recorded_on, presence: true
-  # Transitional rule while records created before shifts keep a null shift_id.
-  # New records always belong to a shift.
-  validates :shift, presence: true, on: :create
   validates :resident_id, uniqueness: { scope: %i[recorded_on shift_id] }
   validates :general_notes, length: { maximum: 10_000 }, allow_blank: true
   validates :incident_notes, length: { maximum: 10_000 }, allow_blank: true

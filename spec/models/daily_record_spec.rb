@@ -53,7 +53,21 @@ RSpec.describe DailyRecord, type: :model do
   it { is_expected.to be_valid }
   it { is_expected.to belong_to(:resident) }
   it { is_expected.to belong_to(:author).class_name('User') }
+  it { is_expected.to belong_to(:shift) }
   it { is_expected.to have_many(:daily_record_incidents).dependent(:restrict_with_error) }
+
+  it 'requires a shift' do
+    record = build(:daily_record, shift: nil)
+
+    expect(record).not_to be_valid
+    expect(record.errors[:shift]).to be_present
+  end
+
+  it 'enforces the shift at the database level' do
+    column = ActiveRecord::Base.connection.columns(:daily_records).find { |candidate| candidate.name == 'shift_id' }
+
+    expect(column.null).to be(false)
+  end
 
   describe 'enums' do
     it do
