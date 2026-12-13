@@ -479,6 +479,7 @@ This system handles personal and care-related data about older adults.
 - Consent is recorded on the resident's Privacy page. The **legal guardian grants it for the resident**; the resident grants it when capable. The evidence field records who signed and any capacity assessment. Consent can be revoked and its history is kept.
 - Using a resident's photo requires recorded consent. The application blocks a new photo unless a photo consent is active; consent is recorded on the resident's Privacy page.
 - Handing data to the family is a **courtesy, not a direct export**: it happens only through a recorded data subject request, handled and authorized by a manager.
+- An **access request** can generate a complete JSON export of the resident's data from the Privacy page. Each export is recorded in the access log.
 
 ### Retention
 

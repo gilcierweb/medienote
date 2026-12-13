@@ -111,8 +111,14 @@
                   </span>
                 </td>
                 <td>
-                  <%= link_to t('.view'), resident_data_subject_request_path(@resident, data_subject_request),
-                              class: 'btn btn-text btn-sm' %>
+                  <div class="flex flex-wrap gap-1">
+                    <%= link_to t('.view'), resident_data_subject_request_path(@resident, data_subject_request),
+                                class: 'btn btn-text btn-sm' %>
+                    <% if data_subject_request.access? %>
+                      <%= link_to t('.export'), export_resident_data_subject_request_path(@resident, data_subject_request),
+                                  class: 'btn btn-text btn-sm' %>
+                    <% end %>
+                  </div>
                 </td>
               </tr>
             <% end %>

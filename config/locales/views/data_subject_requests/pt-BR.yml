@@ -21,6 +21,7 @@ pt-BR:
         status: Situação
         actions: Ações
         view: Ver
+        export: Exportar
         inventory:
           title: Inventário de dados
           subtitle: O que existe deste residente, onde fica, para quê e por quanto tempo.
@@ -90,6 +91,8 @@ pt-BR:
         success: Pedido registrado.
       update:
         success: Resposta atualizada.
+      export:
+        not_access: A exportação completa só é gerada para pedidos de acesso.
     consents:
       create:
         success: Consentimento registrado.

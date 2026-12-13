@@ -1,7 +1,7 @@
 module Residents
   class DataSubjectRequestsController < AuthenticatedController
     before_action :set_resident
-    before_action :set_request, only: %i[show update]
+    before_action :set_request, only: %i[show update export]
 
     def index
       authorize! :read, DataSubjectRequest
@@ -30,6 +30,21 @@ module Residents
 
     def show
       authorize! :read, @data_subject_request
+    end
+
+    # Complete subject access export, delivered as a readable JSON file. The
+    # read itself is part of the privacy trail.
+    def export
+      authorize! :read, @data_subject_request
+      unless @data_subject_request.access?
+        return redirect_to resident_data_subject_request_path(@resident, @data_subject_request),
+                           alert: t(".not_access")
+      end
+
+      log_access(@data_subject_request, "download")
+      send_data ResidentDataExport.new(@resident).as_json.to_json,
+                filename: "dados-residente-#{@resident.public_uuid}-#{Date.current.iso8601}.json",
+                type: :json
     end
 
     def update

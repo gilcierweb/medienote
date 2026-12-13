@@ -38,7 +38,9 @@ Rails.application.routes.draw do
       end
     end
     resources :allergies, only: %i[create destroy], module: :residents
-    resources :data_subject_requests, only: %i[index new create show update], module: :residents
+    resources :data_subject_requests, only: %i[index new create show update], module: :residents do
+      member { get :export }
+    end
     resources :consents, only: %i[create], module: :residents do
       member { patch :revoke }
     end

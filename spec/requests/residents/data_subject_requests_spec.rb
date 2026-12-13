@@ -134,4 +134,42 @@ RSpec.describe 'Residents::DataSubjectRequests', type: :request do
       expect(data_subject_request.reload.status).to eq('received')
     end
   end
+
+  describe 'GET /residents/:resident_id/data_subject_requests/:id/export' do
+    it 'downloads the complete data of the resident for an access request' do
+      sign_in manager
+      access_request = create(:data_subject_request, resident: resident, kind: :access)
+      create(:consent, subject: resident, purpose: :photo)
+
+      get export_resident_data_subject_request_path(resident, access_request)
+
+      expect(response).to have_http_status(:ok)
+      expect(response.media_type).to eq('application/json')
+      expect(response.headers['Content-Disposition']).to include('attachment')
+      body = JSON.parse(response.body)
+      expect(body['resident']['full_name']).to eq(resident.full_name)
+      expect(body['consents'].size).to eq(1)
+      expect(AccessLog.where(resource: access_request, action: 'download')).to exist
+    end
+
+    it 'refuses to export when the request is not about access' do
+      sign_in manager
+      correction_request = create(:data_subject_request, resident: resident, kind: :correction)
+
+      get export_resident_data_subject_request_path(resident, correction_request)
+
+      expect(response).to redirect_to(resident_data_subject_request_path(resident, correction_request))
+      expect(flash[:alert]).to be_present
+    end
+
+    it 'denies a nurse' do
+      sign_in nurse
+      access_request = create(:data_subject_request, resident: resident, kind: :access)
+
+      get export_resident_data_subject_request_path(resident, access_request)
+
+      expect(response).to redirect_to(root_path)
+      expect(AccessLog.where(action: 'download')).not_to exist
+    end
+  end
 end
