@@ -50,6 +50,21 @@ RSpec.describe 'Reports::ResidentMonthly', type: :request do
     expect(response.body.index('Primeira intercorrencia')).to be < response.body.index('Segunda intercorrencia')
   end
 
+  it 'shows the medication administrations of the month only' do
+    sign_in nurse
+    prescription = create(:medication_prescription, resident: resident, name: 'Losartana')
+    november = Time.zone.local(2026, 11, 5, 8, 0)
+    december = Time.zone.local(2026, 12, 5, 8, 0)
+    create(:medication_administration, medication_prescription: prescription, scheduled_at: november)
+    create(:medication_administration, medication_prescription: prescription, scheduled_at: december)
+
+    get report_path
+
+    expect(response.body).to include('Losartana')
+    expect(response.body).to include(I18n.l(november, format: :default))
+    expect(response.body).not_to include(I18n.l(december, format: :default))
+  end
+
   it 'uses the public uuid in the path and never the bigint id' do
     sign_in nurse
 

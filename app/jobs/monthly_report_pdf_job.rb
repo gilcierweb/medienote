@@ -38,7 +38,9 @@ class MonthlyReportPdfJob < ApplicationJob
     ApplicationController.render(
       template: "reports/resident_monthly/show",
       layout: "pdf",
-      assigns: { resident: report_export.resident, month: report_export.month, daily_records: daily_records }
+      assigns: { resident: report_export.resident, month: report_export.month, daily_records: daily_records,
+                 medication_administrations: MedicationAdministration.monthly_for(report_export.resident,
+                                                                                   report_export.month) }
     )
   end
 

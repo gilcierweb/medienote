@@ -35,6 +35,13 @@ class MedicationAdministration < ApplicationRecord
   validates :reason, presence: true, unless: :administered?
   validate :allergy_conflict_documented
 
+  scope :monthly_for, lambda { |resident, month|
+    where(medication_prescription_id: resident.medication_prescriptions.select(:id),
+          scheduled_at: month.all_month)
+      .includes(:administered_by, :medication_prescription)
+      .order(:scheduled_at)
+  }
+
   private
 
   # Simple name match against the registered allergies: it cannot know cross

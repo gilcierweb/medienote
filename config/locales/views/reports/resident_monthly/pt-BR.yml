@@ -22,3 +22,12 @@ pt-BR:
         shift: Turno
         search: Buscar
         search_placeholder: Buscar nas anotações
+        medications: Medicações do mês
+        medication: Medicamento
+        dose: Dose
+        scheduled_at: Horário previsto
+        administered_at: Horário real
+        status: Situação
+        reason: Motivo
+        administered_by: Registrada por
+        no_medications: Nenhuma medicação registrada neste período.

@@ -50,6 +50,19 @@ RSpec.describe MonthlyReportPdfJob do
     expect(rendered_html.first).not_to include('data-turbo-frame="monthly_records"')
   end
 
+  it 'includes the medication administrations of the month in the PDF' do
+    prescription = create(:medication_prescription, resident: resident, name: 'Losartana')
+    november = Time.zone.local(2026, 11, 5, 8, 0)
+    december = Time.zone.local(2026, 12, 5, 8, 0)
+    create(:medication_administration, medication_prescription: prescription, scheduled_at: november)
+    create(:medication_administration, medication_prescription: prescription, scheduled_at: december)
+
+    described_class.perform_now(report_export.id)
+
+    expect(rendered_html.first).to include('Losartana', I18n.l(november, format: :default))
+    expect(rendered_html.first).not_to include(I18n.l(december, format: :default))
+  end
+
   it 'is idempotent and does not render again when completed' do
     described_class.perform_now(report_export.id)
     described_class.perform_now(report_export.id)

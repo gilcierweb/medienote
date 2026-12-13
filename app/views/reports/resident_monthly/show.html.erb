@@ -152,3 +152,46 @@
     </div>
   <% end %>
 <% end %>
+
+<div class="card shadow-base-300/10 mt-6 shadow-md">
+  <div class="card-body gap-4">
+    <h2 class="card-title text-xl"><%= t('.medications') %></h2>
+
+    <% if @medication_administrations.any? %>
+      <div class="overflow-x-auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th><%= t('.medication') %></th>
+              <th><%= t('.dose') %></th>
+              <th><%= t('.scheduled_at') %></th>
+              <th><%= t('.administered_at') %></th>
+              <th><%= t('.status') %></th>
+              <th><%= t('.reason') %></th>
+              <th><%= t('.administered_by') %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @medication_administrations.each do |administration| %>
+              <tr>
+                <td class="font-semibold"><%= administration.medication_prescription.name %></td>
+                <td><%= administration.medication_prescription.dose %></td>
+                <td class="whitespace-nowrap"><%= l(administration.scheduled_at, format: :default) %></td>
+                <td class="whitespace-nowrap"><%= l(administration.administered_at, format: :default) %></td>
+                <td>
+                  <span class="badge badge-soft rounded-field <%= administration.administered? ? 'badge-success' : 'badge-warning' %>">
+                    <%= enum_label(administration, :status) %>
+                  </span>
+                </td>
+                <td><%= administration.reason %></td>
+                <td><%= administration.administered_by.email %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="text-base-content/60"><%= t('.no_medications') %></p>
+    <% end %>
+  </div>
+</div>

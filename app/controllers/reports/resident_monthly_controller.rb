@@ -13,6 +13,7 @@ module Reports
       @authors = monthly_authors(records)
       @shifts = Shift.active.ordered
       @daily_records = filtered(records)
+      @medication_administrations = MedicationAdministration.monthly_for(@resident, @month)
     end
 
     private
