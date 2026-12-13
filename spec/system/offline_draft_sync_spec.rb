@@ -157,6 +157,10 @@ RSpec.describe 'Offline draft sync', type: :feature, js: true do
     visit resident_medication_prescription_path(resident, prescription)
     go_offline
 
+    expect(page).to have_css("form[data-controller='offline-queue']")
+    expect(find("input[name='medication_administration[scheduled_at]']").value).to be_present
+    expect(evaluate_script('navigator.onLine')).to be(false)
+
     click_button 'Registrar'
 
     expect(page).to have_content('Rascunho salvo neste dispositivo')
