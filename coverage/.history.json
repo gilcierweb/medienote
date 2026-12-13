@@ -1,0 +1,124 @@
+{
+  "simplecov_history": {
+    "format_version": 1,
+    "entries": [
+      {
+        "created_at": "2026-12-13T00:24:29Z",
+        "branch": "main",
+        "commit": "254ef8dfa51512286e9297c5e7de17685f362aec",
+        "totals": {
+          "line": 0.0
+        },
+        "groups": {
+          "Controllers": {
+            "line": 0.0
+          },
+          "Helpers": {
+            "line": 0.0
+          },
+          "Jobs": {
+            "line": 0.0
+          },
+          "Models": {
+            "line": 0.0
+          }
+        },
+        "files": {
+          "app/controllers/application_controller.rb": {
+            "line": 0.0
+          },
+          "app/helpers/application_helper.rb": {
+            "line": 0.0
+          },
+          "app/jobs/application_job.rb": {
+            "line": 0.0
+          },
+          "app/models/application_record.rb": {
+            "line": 0.0
+          },
+          "app/models/user.rb": {
+            "line": 0.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-12-13T00:36:53Z",
+        "branch": "main",
+        "commit": "254ef8dfa51512286e9297c5e7de17685f362aec",
+        "totals": {
+          "line": 0.0
+        },
+        "groups": {
+          "Controllers": {
+            "line": 0.0
+          },
+          "Helpers": {
+            "line": 0.0
+          },
+          "Jobs": {
+            "line": 0.0
+          },
+          "Models": {
+            "line": 0.0
+          }
+        },
+        "files": {
+          "app/controllers/application_controller.rb": {
+            "line": 0.0
+          },
+          "app/helpers/application_helper.rb": {
+            "line": 0.0
+          },
+          "app/jobs/application_job.rb": {
+            "line": 0.0
+          },
+          "app/models/application_record.rb": {
+            "line": 0.0
+          },
+          "app/models/user.rb": {
+            "line": 0.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-12-13T00:37:57Z",
+        "branch": "main",
+        "commit": "254ef8dfa51512286e9297c5e7de17685f362aec",
+        "totals": {
+          "line": 0.0
+        },
+        "groups": {
+          "Controllers": {
+            "line": 0.0
+          },
+          "Helpers": {
+            "line": 0.0
+          },
+          "Jobs": {
+            "line": 0.0
+          },
+          "Models": {
+            "line": 0.0
+          }
+        },
+        "files": {
+          "app/controllers/application_controller.rb": {
+            "line": 0.0
+          },
+          "app/helpers/application_helper.rb": {
+            "line": 0.0
+          },
+          "app/jobs/application_job.rb": {
+            "line": 0.0
+          },
+          "app/models/application_record.rb": {
+            "line": 0.0
+          },
+          "app/models/user.rb": {
+            "line": 0.0
+          }
+        }
+      }
+    ]
+  }
+}
