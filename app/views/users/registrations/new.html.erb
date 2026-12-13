@@ -1,27 +1,39 @@
-<h1 class="my-4 text-2xl font-bold"><%= t('.title') %></h1>
+<h1 class="text-base-content text-2xl font-semibold"><%= t('.title') %></h1>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: 'my-4' }) do |form| %>
+<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: 'space-y-4' }) do |form| %>
   <%= render 'users/shared/error_messages', resource: resource %>
 
-  <div class="my-4">
+  <div>
     <%= form.label :email, class: 'label-text' %>
     <%= form.email_field :email, autofocus: true, autocomplete: 'email', required: true, class: 'input' %>
   </div>
 
-  <div class="my-4">
+  <div>
     <%= form.label :password, class: 'label-text' %>
     <% if @minimum_password_length %>
       <p class="text-sm"><%= t('.minimum_password_length', count: @minimum_password_length) %></p>
     <% end %>
-    <%= form.password_field :password, autocomplete: 'new-password', required: true, class: 'input' %>
+    <div class="input">
+      <%= form.password_field :password, autocomplete: 'new-password', required: true %>
+      <button type="button" data-toggle-password='{ "target": "#<%= form.field_id(:password) %>" }' class="block cursor-pointer" aria-label="<%= t('activerecord.attributes.user.password') %>">
+        <span class="icon-[tabler--eye] password-active:block hidden size-5 shrink-0"></span>
+        <span class="icon-[tabler--eye-off] password-active:hidden block size-5 shrink-0"></span>
+      </button>
+    </div>
   </div>
 
-  <div class="my-4">
+  <div>
     <%= form.label :password_confirmation, class: 'label-text' %>
-    <%= form.password_field :password_confirmation, autocomplete: 'new-password', required: true, class: 'input' %>
+    <div class="input">
+      <%= form.password_field :password_confirmation, autocomplete: 'new-password', required: true %>
+      <button type="button" data-toggle-password='{ "target": "#<%= form.field_id(:password_confirmation) %>" }' class="block cursor-pointer" aria-label="<%= t('activerecord.attributes.user.password_confirmation') %>">
+        <span class="icon-[tabler--eye] password-active:block hidden size-5 shrink-0"></span>
+        <span class="icon-[tabler--eye-off] password-active:hidden block size-5 shrink-0"></span>
+      </button>
+    </div>
   </div>
 
-  <%= form.submit t('.submit'), class: 'btn btn-primary' %>
+  <%= form.submit t('.submit'), class: 'btn btn-lg btn-primary btn-gradient btn-block' %>
 <% end %>
 
 <%= render 'users/shared/links' %>

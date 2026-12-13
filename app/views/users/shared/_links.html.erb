@@ -1,11 +1,11 @@
 <%- if controller_name != 'sessions' %>
-  <p><%= link_to t('.sign_in'), new_session_path(resource_name) %></p>
+  <p><%= link_to t('.sign_in'), new_session_path(resource_name), class: 'link link-animated link-primary font-normal' %></p>
 <% end %>
 
-<%- if devise_mapping.recoverable? && controller_name != 'passwords' && controller_name != 'registrations' %>
-  <p><%= link_to t('.forgot_password'), new_password_path(resource_name) %></p>
+<%- if devise_mapping.recoverable? && controller_name != 'passwords' && controller_name != 'registrations' && controller_name != 'sessions' %>
+  <p><%= link_to t('.forgot_password'), new_password_path(resource_name), class: 'link link-animated link-primary font-normal' %></p>
 <% end %>
 
 <%- if devise_mapping.lockable? && resource_class.unlock_strategy_enabled?(:email) && controller_name != 'unlocks' %>
-  <p><%= link_to t('.unlock_instructions'), new_unlock_path(resource_name) %></p>
+  <p><%= link_to t('.unlock_instructions'), new_unlock_path(resource_name), class: 'link link-animated link-primary font-normal' %></p>
 <% end %>

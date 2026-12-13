@@ -1,5 +1,5 @@
 <% if resource.errors.any? %>
-  <ul role="alert" class="alert alert-error my-4">
+  <ul role="alert" class="alert alert-error">
     <% resource.errors.full_messages.each do |message| %>
       <li><%= message %></li>
     <% end %>

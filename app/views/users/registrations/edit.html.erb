@@ -1,48 +1,66 @@
-<h1 class="my-4 text-2xl font-bold"><%= t('.title') %></h1>
+<h1 class="text-base-content text-2xl font-semibold"><%= t('.title') %></h1>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: 'my-4' }) do |form| %>
+<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: 'space-y-4' }) do |form| %>
   <%= render 'users/shared/error_messages', resource: resource %>
 
-  <div class="my-4">
+  <div>
     <%= form.label :email, class: 'label-text' %>
     <%= form.email_field :email, autofocus: true, autocomplete: 'email', required: true, class: 'input' %>
   </div>
 
   <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-    <p class="my-4 text-sm"><%= t('.pending_reconfirmation', email: resource.unconfirmed_email) %></p>
+    <p class="text-sm"><%= t('.pending_reconfirmation', email: resource.unconfirmed_email) %></p>
   <% end %>
 
-  <div class="my-4">
+  <div>
     <%= form.label :password, class: 'label-text' %>
     <p class="text-sm"><%= t('.leave_blank') %></p>
-    <%= form.password_field :password, autocomplete: 'new-password', class: 'input' %>
     <% if @minimum_password_length %>
       <p class="text-sm"><%= t('.minimum_password_length', count: @minimum_password_length) %></p>
     <% end %>
+    <div class="input">
+      <%= form.password_field :password, autocomplete: 'new-password' %>
+      <button type="button" data-toggle-password='{ "target": "#<%= form.field_id(:password) %>" }' class="block cursor-pointer" aria-label="<%= t('activerecord.attributes.user.password') %>">
+        <span class="icon-[tabler--eye] password-active:block hidden size-5 shrink-0"></span>
+        <span class="icon-[tabler--eye-off] password-active:hidden block size-5 shrink-0"></span>
+      </button>
+    </div>
   </div>
 
-  <div class="my-4">
+  <div>
     <%= form.label :password_confirmation, class: 'label-text' %>
-    <%= form.password_field :password_confirmation, autocomplete: 'new-password', class: 'input' %>
+    <div class="input">
+      <%= form.password_field :password_confirmation, autocomplete: 'new-password' %>
+      <button type="button" data-toggle-password='{ "target": "#<%= form.field_id(:password_confirmation) %>" }' class="block cursor-pointer" aria-label="<%= t('activerecord.attributes.user.password_confirmation') %>">
+        <span class="icon-[tabler--eye] password-active:block hidden size-5 shrink-0"></span>
+        <span class="icon-[tabler--eye-off] password-active:hidden block size-5 shrink-0"></span>
+      </button>
+    </div>
   </div>
 
-  <div class="my-4">
+  <div>
     <%= form.label :current_password, class: 'label-text' %>
     <p class="text-sm"><%= t('.current_password_hint') %></p>
-    <%= form.password_field :current_password, autocomplete: 'current-password', required: true, class: 'input' %>
+    <div class="input">
+      <%= form.password_field :current_password, autocomplete: 'current-password', required: true %>
+      <button type="button" data-toggle-password='{ "target": "#<%= form.field_id(:current_password) %>" }' class="block cursor-pointer" aria-label="<%= t('activerecord.attributes.user.current_password') %>">
+        <span class="icon-[tabler--eye] password-active:block hidden size-5 shrink-0"></span>
+        <span class="icon-[tabler--eye-off] password-active:hidden block size-5 shrink-0"></span>
+      </button>
+    </div>
   </div>
 
-  <%= form.submit t('.submit'), class: 'btn btn-primary' %>
+  <%= form.submit t('.submit'), class: 'btn btn-lg btn-primary btn-gradient btn-block' %>
 <% end %>
 
-<h2 class="my-4 text-xl font-bold"><%= t('.cancel_title') %></h2>
+<h2 class="text-base-content text-xl font-semibold"><%= t('.cancel_title') %></h2>
 
-<p class="my-2"><%= t('.unhappy') %></p>
+<p><%= t('.unhappy') %></p>
 
 <%= button_to t('.cancel_account'),
               registration_path(resource_name),
               method: :delete,
-              class: 'btn btn-error',
+              class: 'btn btn-error btn-block',
               data: { turbo_confirm: t('.cancel_confirm') } %>
 
-<p class="my-4"><%= link_to t('.back'), :back, class: 'link' %></p>
+<%= link_to t('.back'), :back, class: 'link link-animated link-primary font-normal' %>
