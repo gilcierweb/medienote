@@ -7,6 +7,13 @@ RSpec.describe 'Authentication', type: :request do
     expect(response).to redirect_to(new_user_session_path)
   end
 
+  it 'renders the sign in page inside the auth layout' do
+    get new_user_session_path
+
+    expect(response.body).to include('id="auth-card"')
+    expect(response.body).not_to include(I18n.t('navigation.primary'))
+  end
+
   it 'does not expose a public registration route' do
     expect { Rails.application.routes.recognize_path('/users/sign_up', method: :get) }
       .to raise_error(ActionController::RoutingError)
