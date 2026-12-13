@@ -1,0 +1,51 @@
+<div class="my-6 flex flex-wrap items-center justify-between gap-3">
+  <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
+</div>
+
+<div class="rounded-box shadow-base-300/10 bg-base-100 w-full shadow-md">
+  <% if @access_logs.any? %>
+    <div class="overflow-x-auto">
+      <table class="table">
+        <thead>
+          <tr>
+            <th><%= t('.created_at') %></th>
+            <th><%= t('.user') %></th>
+            <th><%= t('.resource') %></th>
+            <th><%= t('.action') %></th>
+            <th><%= t('.ip_address') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @access_logs.each do |access_log| %>
+            <tr>
+              <td class="whitespace-nowrap"><%= l(access_log.created_at, format: :default) %></td>
+              <td><%= access_log.user.email %></td>
+              <td>
+                <% if access_log.resource %>
+                  <%= access_log.resource.model_name.human %> #<%= access_log.resource_id %>
+                <% else %>
+                  <%= access_log.resource_type %> #<%= access_log.resource_id %>
+                <% end %>
+              </td>
+              <td>
+                <span class="badge badge-soft rounded-field <%= access_log.action == 'download' ? 'badge-warning' : 'badge-info' %>">
+                  <%= t(".actions.#{access_log.action}") %>
+                </span>
+              </td>
+              <td><%= access_log.ip_address %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 px-4 pb-4 pt-2">
+      <%== @pagy.series_nav %>
+    </div>
+  <% else %>
+    <div class="flex min-h-60 flex-col items-center justify-center gap-2 text-center">
+      <span class="icon-[tabler--eye] size-8"></span>
+      <span><%= t('.empty') %></span>
+    </div>
+  <% end %>
+</div>

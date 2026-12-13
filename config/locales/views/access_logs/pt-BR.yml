@@ -1,0 +1,14 @@
+---
+pt-BR:
+  access_logs:
+    index:
+      title: Auditoria de acesso
+      created_at: Data
+      user: Usuário
+      resource: Recurso
+      action: Ação
+      ip_address: IP
+      empty: Nenhum acesso registrado.
+      actions:
+        view: Visualização
+        download: Download

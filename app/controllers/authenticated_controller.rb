@@ -2,6 +2,8 @@
 # in each controller (CanCan); this base only centralizes the session check and
 # the authenticated shell.
 class AuthenticatedController < ApplicationController
+  include AccessLogging
+
   before_action :authenticate_user!
   before_action :preload_current_user
 

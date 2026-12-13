@@ -16,6 +16,7 @@ module NavigationHelper
 
     administration = []
     administration << navigation_item(:audits, audits_path, "icon-[tabler--history]") if can?(:read, Audited::Audit)
+    administration << navigation_item(:access_logs, access_logs_path, "icon-[tabler--eye]") if can?(:read, AccessLog)
     administration << navigation_item(:accounts, admin_users_path, "icon-[tabler--users-group]") if can?(:manage, User)
     sections << { title: t("navigation.administration"), items: administration } if administration.any?
 

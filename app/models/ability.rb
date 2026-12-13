@@ -14,6 +14,7 @@ class Ability
       can :manage, Resident
       can :manage, DailyRecord
       can :read, Audited::Audit
+      can :read, AccessLog
       can %i[read create], ReportExport
       can %i[read destroy], Device
     elsif user.has_role?(:nurse) || user.has_role?(:caregiver)

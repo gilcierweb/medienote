@@ -27,6 +27,7 @@ class ReportExportsController < AuthenticatedController
         end
 
         response.headers["Cache-Control"] = "private, no-store"
+        log_access(@report_export, "download")
         send_data @report_export.pdf.download,
                   filename: "relatorio-#{@report_export.month.strftime('%Y-%m')}.pdf",
                   type: "application/pdf",

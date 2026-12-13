@@ -10,6 +10,7 @@ class ResidentsController < AuthenticatedController
 
   def show
     authorize! :read, @resident
+    log_access(@resident, "view")
   end
 
   def new

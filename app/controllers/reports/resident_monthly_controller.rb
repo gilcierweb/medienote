@@ -3,6 +3,7 @@ module Reports
     def show
       @resident = Resident.find_by!(public_uuid: params[:resident_id])
       authorize! :read, @resident
+      log_access(@resident, "view")
       @can_export = can?(:create, ReportExport)
       @month = ReportExport.month_from_param(params[:month])
       records = @resident.daily_records
