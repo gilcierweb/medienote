@@ -11,7 +11,8 @@ export async function enqueue({ userId, deviceId, mutation }) {
   let state = "queued";
 
   if (existing && existing.state === "unsynced") {
-    await database.put(db, "outbox", { ...existing, mutation: { ...existing.mutation, values: mutation.values } });
+    const merged = mutation.values ? { ...existing.mutation, values: mutation.values } : mutation;
+    await database.put(db, "outbox", { ...existing, mutation: merged });
     state = "consolidated";
   } else if (!existing) {
     await database.put(db, "outbox", {
@@ -132,6 +133,8 @@ async function applyResult(db, result) {
 }
 
 async function updateLocalRecord(db, mutation, lockVersion) {
+  if (mutation.action !== "create_daily_record" && mutation.action !== "update_daily_record") return;
+
   const resident = await database.get(db, "round_package", mutation.resident_uuid);
   if (!resident) return;
 

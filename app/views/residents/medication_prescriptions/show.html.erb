@@ -183,7 +183,17 @@
 
         <%= form_with model: @administration,
                       url: resident_medication_prescription_administrations_path(@resident, @prescription),
+                      data: { controller: 'offline-queue',
+                              action: 'submit->offline-queue#submit',
+                              'offline-queue-user-id-value': current_user.id,
+                              'offline-queue-texts-value': t('offline.texts').to_json },
                       class: 'grid gap-3 sm:grid-cols-2' do |form| %>
+          <%= hidden_field_tag :offline_action, 'create_medication_administration' %>
+          <%= hidden_field_tag :offline_resident_uuid, @resident.public_uuid %>
+          <%= hidden_field_tag :offline_medication_prescription_uuid, @prescription.client_uuid %>
+          <%= hidden_field_tag :offline_client_uuid, nil %>
+          <%= hidden_field_tag :offline_client_mutation_id, nil %>
+
           <div>
             <%= form.label :scheduled_at, class: 'label-text' %>
             <%= form.datetime_local_field :scheduled_at, required: true, class: 'input w-full' %>
@@ -207,6 +217,7 @@
           </div>
 
           <%= form.submit t('.register'), class: 'btn btn-primary self-start' %>
+          <p data-offline-queue-target="status" role="status" aria-live="polite" class="text-sm sm:col-span-2"></p>
         <% end %>
       </fieldset>
     <% end %>

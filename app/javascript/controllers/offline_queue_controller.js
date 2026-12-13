@@ -52,7 +52,7 @@ export default class extends Controller {
 
     const form = this.element;
     const action = form.querySelector("[name=offline_action]")?.value;
-    if (action !== "create_daily_record") return;
+    if (!["create_daily_record", "create_medication_administration"].includes(action)) return;
 
     event.preventDefault();
 
@@ -64,7 +64,7 @@ export default class extends Controller {
       }
 
       const data = new FormData(form);
-      const mutation = mutationFrom(data);
+      const mutation = action === "create_daily_record" ? mutationFrom(data) : administrationMutationFrom(data);
       const state = await syncClient.enqueue({ userId: this.userIdValue, deviceId: metadata.device_id, mutation });
 
       form.querySelector("[name=offline_client_uuid]").value = mutation.client_uuid;
@@ -217,6 +217,20 @@ function mutationFrom(data) {
     client_created_at: new Date().toISOString(),
     client_completed_at: completed ? new Date().toISOString() : null,
     values
+  };
+}
+
+function administrationMutationFrom(data) {
+  return {
+    client_mutation_id: data.get("offline_client_mutation_id") || crypto.randomUUID(),
+    action: "create_medication_administration",
+    resident_uuid: data.get("offline_resident_uuid"),
+    client_uuid: data.get("offline_client_uuid") || crypto.randomUUID(),
+    medication_prescription_uuid: data.get("offline_medication_prescription_uuid"),
+    scheduled_at: new Date(data.get("medication_administration[scheduled_at]")).toISOString(),
+    administered_at: new Date(data.get("medication_administration[administered_at]")).toISOString(),
+    status: data.get("medication_administration[status]"),
+    reason: data.get("medication_administration[reason]") || null
   };
 }
 

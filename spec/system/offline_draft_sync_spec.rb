@@ -151,6 +151,28 @@ RSpec.describe 'Offline draft sync', type: :feature, js: true do
     expect(record.reload.mood_status).to eq('sad')
   end
 
+  it 'queues a medication administration offline and syncs it' do
+    prescription = create(:medication_prescription, resident: resident)
+
+    visit resident_medication_prescription_path(resident, prescription)
+    go_offline
+
+    click_button 'Registrar'
+
+    expect(page).to have_content('Rascunho salvo neste dispositivo')
+    expect(outbox_size).to eq(1)
+    expect(MedicationAdministration.count).to eq(0)
+
+    go_online
+    visit devices_path
+    click_button 'Sincronizar'
+
+    expect(page).to have_content('Sincronização concluída')
+    expect(outbox_size).to eq(0)
+    expect(MedicationAdministration.count).to eq(1)
+    expect(MedicationAdministration.last.administered_by).to eq(user)
+  end
+
   def values_for(overrides = {})
     { status: 'draft', appetite_status: 'good', hydration_status: 'adequate', hygiene_status: 'performed',
       sleep_status: 'restful', mood_status: 'calm', elimination_status: 'normal', incidents: [] }.merge(overrides)
