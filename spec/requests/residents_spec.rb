@@ -5,7 +5,7 @@ RSpec.describe 'Residents', type: :request do
   let(:nurse) { create(:user, :nurse) }
 
   def listed_resident_names
-    Nokogiri::HTML(response.body).css('ul#residents li a').map(&:text)
+    Nokogiri::HTML(response.body).css('#residents a.resident-name').map(&:text)
   end
 
   let(:valid_params) do

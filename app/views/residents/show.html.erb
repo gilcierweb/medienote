@@ -1,27 +1,90 @@
-<h1 class="text-2xl font-bold my-4"><%= @resident.full_name %></h1>
+<div class="my-6 grid gap-6 xl:grid-cols-3">
+  <div class="card shadow-base-300/10 shadow-md">
+    <div class="card-body items-center gap-4 text-center">
+      <div class="avatar <%= 'avatar-placeholder' unless @resident.photo.attached? %>">
+        <div class="bg-base-200 rounded-field size-25">
+          <% if @resident.photo.attached? %>
+            <img src="<%= resident_photo_path(@resident) %>" alt="<%= t('.photo_alt', name: @resident.full_name) %>">
+          <% else %>
+            <span class="icon-[tabler--user] size-10"></span>
+          <% end %>
+        </div>
+      </div>
 
-<dl>
-  <dt><%= t('.status') %></dt>
-  <dd><%= t("residents.statuses.#{@resident.status}") %></dd>
+      <div>
+        <h1 class="text-xl font-semibold"><%= @resident.full_name %></h1>
+        <p class="text-base-content/60">
+          <%= @resident.room_number.present? ? "#{t('.room_number')} #{@resident.room_number}" : t('.no_room') %>
+        </p>
+      </div>
 
-  <dt><%= t('.birth_date') %></dt>
-  <dd><%= l(@resident.birth_date, format: :default) if @resident.birth_date %></dd>
+      <span class="badge badge-soft rounded-field <%= resident_status_badge_class(@resident) %>">
+        <%= t("residents.statuses.#{@resident.status}") %>
+      </span>
 
-  <dt><%= t('.admission_on') %></dt>
-  <dd><%= l(@resident.admission_on, format: :default) if @resident.admission_on %></dd>
+      <div class="flex flex-wrap justify-center gap-3">
+        <%= link_to t('.edit'), edit_resident_path(@resident), class: 'btn btn-primary' %>
+        <%= link_to t('.monthly_history'),
+                    resident_monthly_report_path(resident_id: @resident.public_uuid, month: Date.current.strftime('%Y-%m')),
+                    class: 'btn btn-soft btn-secondary' %>
+        <%= link_to t('.back'), residents_path, class: 'btn btn-text' %>
+      </div>
+    </div>
+  </div>
 
-  <dt><%= t('.room_number') %></dt>
-  <dd><%= @resident.room_number %></dd>
-</dl>
+  <div class="card shadow-base-300/10 shadow-md xl:col-span-2">
+    <div class="card-body gap-6">
+      <h2 class="card-title text-xl"><%= t('.details') %></h2>
 
-<% if @resident.photo.attached? %>
-  <%= image_tag resident_photo_path(@resident),
-                alt: t('.photo_alt', name: @resident.full_name),
-                class: 'my-4 max-w-xs' %>
-<% end %>
+      <dl class="grid gap-4 sm:grid-cols-2">
+        <div class="border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3">
+          <div class="avatar avatar-placeholder">
+            <div class="text-success bg-success/20 rounded-field size-11.5">
+              <span class="icon-[tabler--heartbeat] size-6.5"></span>
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <dt class="text-base-content/50 text-sm font-medium"><%= t('.status') %></dt>
+            <dd class="text-base-content text-lg font-semibold"><%= t("residents.statuses.#{@resident.status}") %></dd>
+          </div>
+        </div>
 
-<%= link_to t('.edit'), edit_resident_path(@resident), class: 'btn btn-primary' %>
-<%= link_to t('.monthly_history'),
-            resident_monthly_report_path(resident_id: @resident.public_uuid, month: Date.current.strftime('%Y-%m')),
-            class: 'btn btn-secondary' %>
-<%= link_to t('.back'), residents_path, class: 'btn btn-secondary' %>
+        <div class="border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3">
+          <div class="avatar avatar-placeholder">
+            <div class="text-primary bg-primary/20 rounded-field size-11.5">
+              <span class="icon-[tabler--calendar-event] size-6.5"></span>
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <dt class="text-base-content/50 text-sm font-medium"><%= t('.birth_date') %></dt>
+            <dd class="text-base-content text-lg font-semibold"><%= l(@resident.birth_date, format: :default) if @resident.birth_date %></dd>
+          </div>
+        </div>
+
+        <div class="border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3">
+          <div class="avatar avatar-placeholder">
+            <div class="text-warning bg-warning/20 rounded-field size-11.5">
+              <span class="icon-[tabler--calendar-plus] size-6.5"></span>
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <dt class="text-base-content/50 text-sm font-medium"><%= t('.admission_on') %></dt>
+            <dd class="text-base-content text-lg font-semibold"><%= l(@resident.admission_on, format: :default) if @resident.admission_on %></dd>
+          </div>
+        </div>
+
+        <div class="border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3">
+          <div class="avatar avatar-placeholder">
+            <div class="text-accent bg-accent/20 rounded-field size-11.5">
+              <span class="icon-[tabler--door] size-6.5"></span>
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <dt class="text-base-content/50 text-sm font-medium"><%= t('.room_number') %></dt>
+            <dd class="text-base-content text-lg font-semibold"><%= @resident.room_number.presence || t('.no_room') %></dd>
+          </div>
+        </div>
+      </dl>
+    </div>
+  </div>
+</div>

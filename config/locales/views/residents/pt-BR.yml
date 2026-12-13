@@ -12,11 +12,21 @@ pt-BR:
       status: Situação
       all_statuses: Todas as situações
       filter: Filtrar
+      resident: Residente
+      actions: Ações
+      view: Ver
+      edit: Editar
+      photo_alt: Foto de %{name}
+      no_room: Sem quarto
+      empty: Nenhum residente encontrado.
+      showing: 'Exibindo %{from}-%{to} de %{count} residentes'
     show:
       status: Situação
       birth_date: Data de nascimento
       admission_on: Data de admissão
       room_number: Quarto
+      no_room: Sem quarto
+      details: Dados do residente
       photo_alt: Foto de %{name}
       edit: Editar
       monthly_history: Histórico mensal

@@ -49,7 +49,7 @@ class ResidentsController < AuthenticatedController
   end
 
   def filtered_residents
-    residents = Resident.order(:status, :full_name, :id)
+    residents = Resident.with_attached_photo.order(:status, :full_name, :id)
     residents = residents.where(status: params[:status]) if params[:status].present?
     residents = residents.where("full_name ILIKE ?", "%#{params[:q]}%") if params[:q].present?
     residents

@@ -17,4 +17,21 @@
   .select {
     min-height: 2.75rem;
   }
+
+  /* Pagy pagination rendered as FlyonUI join buttons. */
+  .pagy.series-nav {
+    @apply join inline-flex;
+  }
+
+  .pagy.series-nav a {
+    @apply btn btn-soft btn-square join-item;
+  }
+
+  .pagy.series-nav a[aria-current='page'] {
+    @apply btn-primary;
+  }
+
+  .pagy.series-nav a[aria-disabled='true']:not([aria-current='page']) {
+    @apply pointer-events-none opacity-40;
+  }
 }
