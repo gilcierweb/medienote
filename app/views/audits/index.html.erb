@@ -1,0 +1,58 @@
+<h1 class="text-2xl font-bold my-4"><%= t('.title') %></h1>
+
+<%= form_with url: audits_path, method: :get, class: 'my-4 flex flex-wrap gap-2 items-end' do |form| %>
+  <div>
+    <%= form.label :resource, t('.resource'), class: 'label-text' %><br>
+    <%= form.select :resource,
+                    Audited.audit_class.audited_class_names.sort,
+                    { include_blank: t('.all_resources'), selected: params[:resource] },
+                    class: 'select' %>
+  </div>
+
+  <div>
+    <%= form.label :user_id, t('.user'), class: 'label-text' %><br>
+    <%= form.select :user_id,
+                    @users.map { |user| [user.email, user.id] },
+                    { include_blank: t('.all_users'), selected: params[:user_id] },
+                    class: 'select' %>
+  </div>
+
+  <div>
+    <%= form.label :from, t('.from'), class: 'label-text' %><br>
+    <%= form.date_field :from, value: params[:from], class: 'input' %>
+  </div>
+
+  <div>
+    <%= form.label :to, t('.to'), class: 'label-text' %><br>
+    <%= form.date_field :to, value: params[:to], class: 'input' %>
+  </div>
+
+  <%= form.submit t('.filter'), class: 'btn btn-secondary' %>
+<% end %>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th><%= t('.created_at') %></th>
+      <th><%= t('.user') %></th>
+      <th><%= t('.resource') %></th>
+      <th><%= t('.action') %></th>
+      <th><%= t('.comment') %></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @audits.each do |audit| %>
+      <tr>
+        <td><%= l(audit.created_at, format: :default) %></td>
+        <td><%= audit.user&.email %></td>
+        <td><%= audit.auditable_type %></td>
+        <td><%= audit.action %></td>
+        <td><%= audit.comment %></td>
+        <td><%= link_to t('.show'), audit_path(audit) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= @pagy.series_nav %>

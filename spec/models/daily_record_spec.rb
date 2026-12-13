@@ -168,4 +168,28 @@ RSpec.describe DailyRecord, type: :model do
         .to raise_error(ActiveRecord::StatementInvalid)
     end
   end
+
+  describe 'audit comment' do
+    it 'does not require a comment to complete a draft' do
+      record = create(:daily_record)
+
+      expect { record.complete! }.not_to raise_error
+    end
+
+    it 'requires a comment when a completed record changes' do
+      record = create(:daily_record, :completed)
+      record.general_notes = 'Changed after completion'
+
+      expect(record).not_to be_valid
+      expect(record.errors[:audit_comment]).to be_present
+    end
+
+    it 'accepts a change to a completed record with a comment' do
+      record = create(:daily_record, :completed)
+      record.audit_comment = 'Correção solicitada'
+
+      expect(record.update(general_notes: 'Corrected')).to be(true)
+      expect(record.audits.last.comment).to eq('Correção solicitada')
+    end
+  end
 end

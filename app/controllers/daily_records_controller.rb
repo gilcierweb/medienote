@@ -77,7 +77,7 @@ class DailyRecordsController < ApplicationController
   def daily_record_params
     params.require(:daily_record).permit(
       :appetite_status, :hydration_status, :hygiene_status, :sleep_status,
-      :mood_status, :elimination_status, :general_notes, :diaper_count,
+      :mood_status, :elimination_status, :general_notes, :diaper_count, :audit_comment,
       daily_record_incidents_attributes: %i[id occurred_at severity description _destroy]
     )
   end

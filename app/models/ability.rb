@@ -11,6 +11,7 @@ class Ability
     if user.has_role?(:admin) || user.has_role?(:manager)
       can :manage, Resident
       can :manage, DailyRecord
+      can :read, Audited::Audit
     elsif user.has_role?(:nurse) || user.has_role?(:caregiver)
       can :read, Resident
       can :read, DailyRecord

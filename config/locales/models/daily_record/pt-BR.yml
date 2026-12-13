@@ -15,6 +15,7 @@ pt-BR:
         diaper_count: Fraldas
         general_notes: Anotações gerais
         completed_at: Concluído em
+        audit_comment: Justificativa
     enums:
       daily_record:
         status:

@@ -16,7 +16,7 @@ module Admin
     end
 
     def create
-      @user = User.new(user_params.except(:role))
+      @user = User.new(account_params)
       @user.build_profile if @user.profile.nil?
 
       if account_valid? && persist_account(@user)
@@ -29,7 +29,7 @@ module Admin
     def edit; end
 
     def update
-      @user.assign_attributes(user_params.except(:role))
+      @user.assign_attributes(account_params)
 
       if account_valid? && persist_account(@user)
         redirect_to admin_user_path(@user), notice: t(".success")
@@ -49,15 +49,20 @@ module Admin
       @user.build_profile if @user.profile.nil?
     end
 
-    def user_params
-      params.require(:user).permit(
-        :email, :password, :password_confirmation, :role,
-        profile_attributes: %i[full_name phone]
-      )
+    def account_params
+      credentials_params.merge(profile_params)
+    end
+
+    def credentials_params
+      params.require(:user).permit(:email, :password, :password_confirmation)
+    end
+
+    def profile_params
+      params.require(:user).permit(profile_attributes: %i[full_name phone])
     end
 
     def role_param
-      user_params[:role]
+      params[:user][:role]
     end
 
     def account_valid?

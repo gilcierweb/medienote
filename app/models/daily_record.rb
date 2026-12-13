@@ -42,6 +42,8 @@ class DailyRecord < ApplicationRecord
   belongs_to :resident
   belongs_to :author, class_name: "User"
 
+  audited
+
   has_many :daily_record_incidents, dependent: :restrict_with_error
   accepts_nested_attributes_for :daily_record_incidents, allow_destroy: true, reject_if: :all_blank
 
@@ -60,6 +62,7 @@ class DailyRecord < ApplicationRecord
             numericality: { only_integer: true, greater_than_or_equal_to: 0 },
             allow_nil: true
   validate :completed_at_matches_status
+  validate :audit_comment_required_for_completed_changes
 
   def complete!
     update!(status: :completed, completed_at: Time.current)
@@ -73,5 +76,14 @@ class DailyRecord < ApplicationRecord
     elsif completed_at.present?
       errors.add(:completed_at, :present)
     end
+  end
+
+  def audit_comment_required_for_completed_changes
+    return unless persisted? && completed? && changed?
+    # Only require a comment when the record was already completed before this change.
+    return unless status_in_database == status
+    return if audit_comment.present?
+
+    errors.add(:audit_comment, :blank)
   end
 end

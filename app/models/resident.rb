@@ -25,6 +25,8 @@ class Resident < ApplicationRecord
 
   has_many :daily_records, dependent: :restrict_with_error
   has_one_attached :photo
+
+  audited
   attr_readonly :public_uuid
 
   before_validation :assign_public_uuid, on: :create

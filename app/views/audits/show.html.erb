@@ -1,0 +1,40 @@
+<h1 class="text-2xl font-bold my-4"><%= t('.title') %></h1>
+
+<dl>
+  <dt><%= t('.resource') %></dt>
+  <dd><%= @audit.auditable_type %> #<%= @audit.auditable_id %></dd>
+
+  <dt><%= t('.user') %></dt>
+  <dd><%= @audit.user&.email %></dd>
+
+  <dt><%= t('.action') %></dt>
+  <dd><%= @audit.action %></dd>
+
+  <dt><%= t('.comment') %></dt>
+  <dd><%= @audit.comment %></dd>
+
+  <dt><%= t('.created_at') %></dt>
+  <dd><%= l(@audit.created_at, format: :default) %></dd>
+</dl>
+
+<table class="table my-4">
+  <thead>
+    <tr>
+      <th><%= t('.attribute') %></th>
+      <th><%= t('.previous') %></th>
+      <th><%= t('.current') %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @audit.audited_changes.each do |attribute, change| %>
+      <% previous_value, current_value = change.is_a?(Array) ? change : [nil, change] %>
+      <tr>
+        <td><%= attribute %></td>
+        <td><%= previous_value %></td>
+        <td><%= current_value %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to t('.back'), audits_path, class: 'btn btn-secondary' %>

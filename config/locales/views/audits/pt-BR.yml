@@ -1,0 +1,26 @@
+pt-BR:
+  audits:
+    index:
+      title: Auditoria
+      resource: Recurso
+      all_resources: Todos os recursos
+      user: Usuário
+      all_users: Todos os usuários
+      from: De
+      to: Até
+      filter: Filtrar
+      created_at: Data
+      action: Ação
+      comment: Comentário
+      show: Ver
+    show:
+      title: Detalhe da auditoria
+      resource: Recurso
+      user: Usuário
+      action: Ação
+      comment: Comentário
+      created_at: Data
+      attribute: Campo
+      previous: Anterior
+      current: Novo
+      back: Voltar
