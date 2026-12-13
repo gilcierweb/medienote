@@ -38,14 +38,17 @@
                           class: 'select w-full' %>
         </div>
 
-        <div class="sm:col-span-2" data-controller="photo-preview">
-          <%= form.label :photo, class: "label-text" %>
-          <%= form.file_field :photo,
-                              accept: 'image/jpeg,image/png',
-                              class: 'input w-full',
-                              data: { photo_preview_target: 'input', action: 'change->photo-preview#preview' } %>
-          <img data-photo-preview-target="preview" class="mt-2 hidden max-w-xs rounded-box" alt="">
-        </div>
+        <% if resident.persisted? %>
+          <div class="sm:col-span-2" data-controller="photo-preview">
+            <%= form.label :photo, class: "label-text" %>
+            <%= form.file_field :photo,
+                                accept: 'image/jpeg,image/png',
+                                class: 'input w-full',
+                                data: { photo_preview_target: 'input', action: 'change->photo-preview#preview' } %>
+            <p class="text-base-content/60 mt-1 text-sm"><%= t('.photo_consent_hint') %></p>
+            <img data-photo-preview-target="preview" class="mt-2 hidden max-w-xs rounded-box" alt="">
+          </div>
+        <% end %>
       </div>
     </div>
   </div>

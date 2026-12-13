@@ -9,3 +9,9 @@ pt-BR:
         room_number: Quarto
         status: Situação
         photo: Foto
+    errors:
+      models:
+        resident:
+          attributes:
+            photo:
+              consent_required: exige consentimento de foto registrado na privacidade do residente

@@ -82,19 +82,55 @@ RSpec.describe Resident, type: :model do
       )
     end
 
-    it 'accepts a PNG' do
+    def grant_photo_consent(purpose: :photo, revoked_at: nil)
+      resident.consents.build(
+        purpose: purpose,
+        legal_basis: :consent,
+        granted_by: User.new,
+        granted_at: Time.current,
+        revoked_at: revoked_at
+      )
+    end
+
+    it 'accepts a PNG with recorded photo consent' do
+      grant_photo_consent
       attach('photo.png', 'image/png')
 
       expect(resident).to be_valid
     end
 
-    it 'accepts a JPEG' do
+    it 'accepts a JPEG with recorded photo consent' do
+      grant_photo_consent
       attach('photo.jpg', 'image/jpeg')
 
       expect(resident).to be_valid
     end
 
+    it 'requires recorded photo consent' do
+      attach('photo.png', 'image/png')
+
+      expect(resident).not_to be_valid
+      expect(resident.errors.of_kind?(:photo, :consent_required)).to be(true)
+    end
+
+    it 'rejects a photo whose consent was revoked' do
+      grant_photo_consent(revoked_at: Time.current)
+      attach('photo.png', 'image/png')
+
+      expect(resident).not_to be_valid
+      expect(resident.errors.of_kind?(:photo, :consent_required)).to be(true)
+    end
+
+    it 'ignores consent recorded for another purpose' do
+      grant_photo_consent(purpose: :research)
+      attach('photo.png', 'image/png')
+
+      expect(resident).not_to be_valid
+      expect(resident.errors.of_kind?(:photo, :consent_required)).to be(true)
+    end
+
     it 'rejects a file whose content is not JPEG or PNG, even with an allowed extension' do
+      grant_photo_consent
       attach('document.svg', 'image/png')
 
       expect(resident).not_to be_valid
@@ -102,6 +138,7 @@ RSpec.describe Resident, type: :model do
     end
 
     it 'rejects a file larger than 5 MB' do
+      grant_photo_consent
       resident.photo.attach(
         io: StringIO.new("\x89PNG\r\n\x1a\n".b + ("\0" * 6.megabytes)),
         filename: 'big.png',

@@ -42,6 +42,7 @@ pt-BR:
     form:
       submit: Salvar
       cancel: Cancelar
+      photo_consent_hint: A foto exige consentimento registrado na página de privacidade do residente.
     create:
       success: Residente criado.
     update:

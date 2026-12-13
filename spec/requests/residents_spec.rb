@@ -159,10 +159,10 @@ RSpec.describe 'Residents', type: :request do
       expect(response).to have_http_status(:unprocessable_content)
     end
 
-    it 'rejects a photo with disallowed content' do
+    it 'rejects a photo on create because consent needs a resident first' do
       sign_in manager
       params = { resident: valid_params[:resident].merge(
-        photo: Rack::Test::UploadedFile.new(Rails.root.join('spec/fixtures/files/document.svg'), 'image/png')
+        photo: Rack::Test::UploadedFile.new(Rails.root.join('spec/fixtures/files/photo.png'), 'image/png')
       ) }
 
       expect { post residents_path, params: params }.not_to change(Resident, :count)
@@ -179,6 +179,44 @@ RSpec.describe 'Residents', type: :request do
 
       expect(response).to redirect_to(resident_path(resident))
       expect(resident.reload.room_number).to eq('305')
+    end
+
+    it 'accepts a photo with recorded consent' do
+      sign_in manager
+      resident = create(:resident)
+      create(:consent, subject: resident)
+
+      patch resident_path(resident), params: { resident: {
+        photo: Rack::Test::UploadedFile.new(Rails.root.join('spec/fixtures/files/photo.png'), 'image/png')
+      } }
+
+      expect(response).to redirect_to(resident_path(resident))
+      expect(resident.reload.photo).to be_attached
+    end
+
+    it 'rejects a photo without recorded consent' do
+      sign_in manager
+      resident = create(:resident)
+
+      patch resident_path(resident), params: { resident: {
+        photo: Rack::Test::UploadedFile.new(Rails.root.join('spec/fixtures/files/photo.png'), 'image/png')
+      } }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(resident.reload.photo).not_to be_attached
+    end
+
+    it 'rejects a photo with disallowed content even with consent' do
+      sign_in manager
+      resident = create(:resident)
+      create(:consent, subject: resident)
+
+      patch resident_path(resident), params: { resident: {
+        photo: Rack::Test::UploadedFile.new(Rails.root.join('spec/fixtures/files/document.svg'), 'image/png')
+      } }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(resident.reload.photo).not_to be_attached
     end
 
     it 'archives without destroying the record' do

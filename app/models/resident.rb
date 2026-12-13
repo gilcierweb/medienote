@@ -39,6 +39,7 @@ class Resident < ApplicationRecord
   validates :full_name, presence: true
   validate :birth_date_not_in_future
   validate :photo_format
+  validate :photo_consent, if: -> { attachment_changes["photo"].present? }
 
   def to_param
     public_uuid
@@ -64,5 +65,12 @@ class Resident < ApplicationRecord
     blob = photo.blob
     errors.add(:photo, :too_large) if blob.byte_size > MAX_PHOTO_SIZE
     errors.add(:photo, :invalid_content_type) unless ALLOWED_PHOTO_CONTENT_TYPES.include?(blob.content_type)
+  end
+
+  # A resident photo is an accessory purpose: it needs a recorded consent.
+  def photo_consent
+    return if consents.any? { |consent| consent.purpose == "photo" && !consent.revoked? }
+
+    errors.add(:photo, :consent_required)
   end
 end

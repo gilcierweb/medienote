@@ -27,6 +27,10 @@ FactoryBot.define do
 
     trait :with_photo do
       after(:create) do |resident|
+        resident.consents.create!(
+          purpose: :photo, legal_basis: :consent,
+          granted_by: FactoryBot.create(:user, :manager), granted_at: Time.current
+        )
         resident.photo.attach(
           io: File.open(Rails.root.join('spec/fixtures/files/photo.png')),
           filename: 'photo.png',
