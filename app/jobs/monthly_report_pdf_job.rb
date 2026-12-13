@@ -1,3 +1,5 @@
+require "ferrum"
+
 class MonthlyReportPdfJob < ApplicationJob
   queue_as :default
 
@@ -12,7 +14,10 @@ class MonthlyReportPdfJob < ApplicationJob
     return if report_export.completed?
 
     report_export.processing!
-    pdf = FerrumPdf.render_pdf(html: report_html(report_export))
+    pdf = FerrumPdf.render_pdf(
+      html: report_html(report_export),
+      pdf_options: { format: :A4, print_background: true }
+    )
     report_export.pdf.attach(io: StringIO.new(pdf), filename: pdf_filename(report_export), content_type: "application/pdf")
     report_export.update!(status: :completed, error_code: nil)
   rescue Ferrum::Error
@@ -27,7 +32,7 @@ class MonthlyReportPdfJob < ApplicationJob
   def report_html(report_export)
     daily_records = report_export.resident.daily_records
                                  .where(recorded_on: report_export.month.all_month)
-                                 .includes(:author, :daily_record_incidents)
+                                 .includes(:daily_record_incidents, author: :profile)
                                  .order(:recorded_on)
 
     ApplicationController.render(

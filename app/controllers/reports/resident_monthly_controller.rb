@@ -7,7 +7,7 @@ module Reports
       @month = ReportExport.month_from_param(params[:month])
       @daily_records = @resident.daily_records
                                .where(recorded_on: @month.all_month)
-                               .includes(:author, :daily_record_incidents)
+                               .includes(:daily_record_incidents, author: :profile)
                                .order(:recorded_on)
     end
   end

@@ -19,7 +19,7 @@ RSpec.describe MonthlyReportPdfJob do
                           general_notes: 'Mes anterior')
     create(:daily_record, recorded_on: month + 6.days)
 
-    allow(FerrumPdf).to receive(:render_pdf) do |html:|
+    allow(FerrumPdf).to receive(:render_pdf) do |html:, **|
       rendered_html << html
       pdf
     end
@@ -32,6 +32,8 @@ RSpec.describe MonthlyReportPdfJob do
     expect(export).to be_completed
     expect(export.pdf).to be_attached
     expect(export.pdf.download).to eq(pdf)
+    expect(FerrumPdf).to have_received(:render_pdf)
+      .with(hash_including(pdf_options: { format: :A4, print_background: true }))
   end
 
   it 'includes only the resident records of the requested month with all care data' do
