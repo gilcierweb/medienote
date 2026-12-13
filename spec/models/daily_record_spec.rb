@@ -160,6 +160,15 @@ RSpec.describe DailyRecord, type: :model do
     expect(daily_record.errors[:general_notes]).to be_present
   end
 
+  it 'stores blank notes as nil' do
+    daily_record.general_notes = '  '
+    daily_record.incident_notes = ''
+    daily_record.save!
+
+    expect(daily_record.reload.general_notes).to be_nil
+    expect(daily_record.incident_notes).to be_nil
+  end
+
   describe 'completion' do
     it 'requires completed_at when completed' do
       daily_record.status = :completed

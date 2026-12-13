@@ -70,6 +70,7 @@ class DailyRecord < ApplicationRecord
 
   validates :recorded_on, presence: true
   validates :resident_id, uniqueness: { scope: %i[recorded_on shift_id] }
+  normalizes :general_notes, :incident_notes, with: ->(value) { value.strip.presence }
   validates :general_notes, length: { maximum: 10_000 }, allow_blank: true
   validates :incident_notes, length: { maximum: 10_000 }, allow_blank: true
   validates :diaper_count,
