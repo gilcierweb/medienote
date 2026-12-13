@@ -136,6 +136,20 @@ residents.select(&:active?).each_with_index do |resident, index|
   prescription.save!
 end
 
+# One administered dose per prescription, at its first schedule time.
+MedicationPrescription.includes(:schedules).find_each do |prescription|
+  next if prescription.schedules.empty? || prescription.administrations.exists?
+
+  time = prescription.schedules.minimum(:time_of_day)
+  scheduled_at = Time.zone.yesterday.change(hour: time.hour, min: time.min)
+  prescription.administrations.create!(
+    administered_by: team[:nurse].sample,
+    scheduled_at: scheduled_at,
+    administered_at: scheduled_at + 10.minutes,
+    status: :administered
+  )
+end
+
 # One registered device per clinical user, a few of them revoked.
 (team[:nurse] + team[:caregiver]).each_with_index do |user, index|
   next if user.devices.exists?
@@ -164,5 +178,5 @@ puts 'Seeds concluídos:'
 puts "  Usuários:    #{User.count} (#{User.with_role(:manager).count} gestores, #{User.with_role(:nurse).count} enfermeiros, #{User.with_role(:caregiver).count} cuidadores)"
 puts "  Residentes:  #{Resident.count} (#{Resident.active.count} ativos)"
 puts "  Registros:   #{DailyRecord.count} diários, #{DailyRecordIncident.count} incidentes, #{Device.count} dispositivos"
-puts "  Medicação:   #{MedicationPrescription.count} prescrições, #{MedicationSchedule.count} horários, #{ResidentAllergy.count} alergias"
+puts "  Medicação:   #{MedicationPrescription.count} prescrições, #{MedicationSchedule.count} horários, #{MedicationAdministration.count} administrações, #{ResidentAllergy.count} alergias"
 puts "  Exportações: #{ReportExport.count} relatórios"

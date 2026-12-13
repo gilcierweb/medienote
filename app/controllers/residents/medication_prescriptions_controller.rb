@@ -6,7 +6,7 @@ module Residents
       authorize! :read, MedicationPrescription
 
       @prescriptions = @resident.medication_prescriptions
-                                .includes(:prescribed_by, :schedules)
+                                .includes(:schedules)
                                 .order(discontinued_at: :desc, starts_on: :desc, id: :desc)
       @allergies = @resident.allergies.order(:substance)
       @allergy = ResidentAllergy.new
@@ -35,9 +35,16 @@ module Residents
 
     def show
       @prescription = @resident.medication_prescriptions
-                               .includes(:prescribed_by, :discontinued_by, :schedules)
+                               .includes(:prescribed_by, :schedules)
                                .find(params[:id])
       authorize! :read, @prescription
+
+      @allergies = @resident.allergies.order(:substance)
+      @administrations = @prescription.administrations.includes(:administered_by).order(scheduled_at: :desc)
+      @administration = MedicationAdministration.new(
+        medication_prescription: @prescription, scheduled_at: Time.current,
+        administered_at: Time.current, status: :administered
+      )
     end
 
     def discontinue

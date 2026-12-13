@@ -54,10 +54,23 @@ pt-BR:
         discontinue: Suspender prescrição
         discontinued_reason: Motivo da suspensão
         discontinue_action: Suspender
+        administrations: Administrações registradas
+        scheduled_at: Horário previsto
+        administered_at: Horário real
+        status: Situação
+        reason: Motivo
+        administered_by: Registrada por
+        no_administrations: Nenhuma administração registrada.
+        new_administration: Registrar administração
+        allergy_alert: 'Atenção: alergias registradas'
+        register: Registrar
       discontinue:
         success: Prescrição suspensa.
         already: Esta prescrição já está suspensa.
         reason_required: Informe o motivo da suspensão.
+    medication_administrations:
+      create:
+        success: Administração registrada.
     allergies:
       create:
         success: Alergia registrada.

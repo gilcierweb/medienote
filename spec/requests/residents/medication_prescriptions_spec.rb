@@ -119,6 +119,18 @@ RSpec.describe 'Residents::MedicationPrescriptions', type: :request do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include('Losartana', '50 mg', '08:00')
     end
+
+    it 'shows the administrations and the allergy alert' do
+      sign_in nurse
+      create(:resident_allergy, resident: resident, substance: 'Penicilina')
+      prescription = create(:medication_prescription, resident: resident)
+      create(:medication_administration, medication_prescription: prescription,
+                                         status: :refused, reason: 'Recusou a medicação')
+
+      get resident_medication_prescription_path(resident, prescription)
+
+      expect(response.body).to include('Penicilina', 'Recusou a medicação')
+    end
   end
 
   describe 'PATCH /residents/:resident_id/medication_prescriptions/:id/discontinue' do

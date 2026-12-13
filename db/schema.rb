@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_172000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_173000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -152,6 +152,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_172000) do
     t.datetime "updated_at", null: false
     t.index ["device_id"], name: "index_devices_on_device_id", unique: true
     t.index ["user_id", "revoked_at"], name: "index_devices_on_user_id_and_revoked_at"
+  end
+
+  create_table "medication_administrations", force: :cascade do |t|
+    t.bigint "medication_prescription_id", null: false
+    t.bigint "administered_by_id", null: false
+    t.datetime "scheduled_at", null: false
+    t.datetime "administered_at", null: false
+    t.integer "status", limit: 2, null: false
+    t.text "reason"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["administered_by_id"], name: "index_medication_administrations_on_administered_by_id"
+    t.index ["medication_prescription_id", "scheduled_at"], name: "index_medication_administrations_on_prescription_and_time", unique: true
   end
 
   create_table "medication_prescriptions", force: :cascade do |t|
@@ -307,6 +320,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_172000) do
   add_foreign_key "daily_records", "users", column: "author_id", on_delete: :restrict
   add_foreign_key "daily_records", "users", column: "reopened_by_id", on_delete: :restrict
   add_foreign_key "devices", "users", on_delete: :restrict
+  add_foreign_key "medication_administrations", "medication_prescriptions", on_delete: :restrict
+  add_foreign_key "medication_administrations", "users", column: "administered_by_id", on_delete: :restrict
   add_foreign_key "medication_prescriptions", "residents", on_delete: :restrict
   add_foreign_key "medication_prescriptions", "users", column: "discontinued_by_id", on_delete: :restrict
   add_foreign_key "medication_prescriptions", "users", column: "prescribed_by_id", on_delete: :restrict

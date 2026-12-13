@@ -37,6 +37,8 @@ class MedicationPrescription < ApplicationRecord
 
   has_many :schedules, class_name: "MedicationSchedule", dependent: :restrict_with_error,
                       inverse_of: :medication_prescription
+  has_many :administrations, class_name: "MedicationAdministration", dependent: :restrict_with_error,
+                            inverse_of: :medication_prescription
   accepts_nested_attributes_for :schedules, reject_if: :all_blank
 
   enum :route, { oral: 0, topical: 1, ocular: 2, nasal: 3, inhaled: 4,

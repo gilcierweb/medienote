@@ -97,3 +97,90 @@
     </div>
   <% end %>
 </div>
+
+<div class="card shadow-base-300/10 shadow-md">
+  <div class="card-body gap-4">
+    <h2 class="card-title text-xl"><%= t('.administrations') %></h2>
+
+    <% if @administrations.any? %>
+      <div class="overflow-x-auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th><%= t('.scheduled_at') %></th>
+              <th><%= t('.administered_at') %></th>
+              <th><%= t('.status') %></th>
+              <th><%= t('.reason') %></th>
+              <th><%= t('.administered_by') %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @administrations.each do |administration| %>
+              <tr>
+                <td class="whitespace-nowrap"><%= l(administration.scheduled_at, format: :default) %></td>
+                <td class="whitespace-nowrap"><%= l(administration.administered_at, format: :default) %></td>
+                <td>
+                  <span class="badge badge-soft rounded-field <%= administration.administered? ? 'badge-success' : 'badge-warning' %>">
+                    <%= enum_label(administration, :status) %>
+                  </span>
+                </td>
+                <td><%= administration.reason %></td>
+                <td><%= administration.administered_by.email %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="text-base-content/60"><%= t('.no_administrations') %></p>
+    <% end %>
+
+    <% if @prescription.active? && can?(:create, MedicationAdministration) %>
+      <fieldset class="border-base-content/10 flex flex-col gap-3 border-t pt-4">
+        <legend class="label-text"><%= t('.new_administration') %></legend>
+
+        <% if @allergies.any? %>
+          <div role="alert" class="alert alert-warning">
+            <span class="icon-[tabler--alert-triangle] size-5"></span>
+            <div>
+              <p class="font-semibold"><%= t('.allergy_alert') %></p>
+              <ul class="list-inside list-disc text-sm">
+                <% @allergies.each do |allergy| %>
+                  <li><%= allergy.substance %> (<%= enum_label(allergy, :severity) %>)</li>
+                <% end %>
+              </ul>
+            </div>
+          </div>
+        <% end %>
+
+        <%= form_with model: @administration,
+                      url: resident_medication_prescription_administration_path(@resident, @prescription),
+                      class: 'grid gap-3 sm:grid-cols-2' do |form| %>
+          <div>
+            <%= form.label :scheduled_at, class: 'label-text' %>
+            <%= form.datetime_local_field :scheduled_at, required: true, class: 'input w-full' %>
+          </div>
+
+          <div>
+            <%= form.label :administered_at, class: 'label-text' %>
+            <%= form.datetime_local_field :administered_at, required: true, class: 'input w-full' %>
+          </div>
+
+          <div>
+            <%= form.label :status, class: 'label-text' %>
+            <%= form.select :status,
+                            MedicationAdministration.statuses.keys.map { |status| [t("activerecord.enums.medication_administration.status.#{status}"), status] },
+                            {}, class: 'select w-full' %>
+          </div>
+
+          <div class="sm:col-span-2">
+            <%= form.label :reason, class: 'label-text' %>
+            <%= form.text_area :reason, rows: 2, class: 'textarea w-full' %>
+          </div>
+
+          <%= form.submit t('.register'), class: 'btn btn-primary self-start' %>
+        <% end %>
+      </fieldset>
+    <% end %>
+  </div>
+</div>

@@ -109,6 +109,7 @@ pt-BR:
     unauthorized: Acesso não autorizado.
     messages:
       accepted: deve ser aceito
+      allergy_conflict: "conflita com a alergia registrada (%{substance}); documente a justificativa"
       before_start: deve ser igual ou posterior à data de início
       blank: não pode ficar em branco
       present: deve ficar em branco

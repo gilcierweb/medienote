@@ -14,6 +14,7 @@ class Ability
       can :manage, Resident
       can :manage, DailyRecord
       can :manage, MedicationPrescription
+      can :manage, MedicationAdministration
       can :manage, ResidentAllergy
       can :read, Audited::Audit
       can :read, AccessLog
@@ -30,6 +31,7 @@ class Ability
       if user.has_role?(:nurse)
         can :create_addendum, DailyRecord
         can :manage, MedicationPrescription
+        can :manage, MedicationAdministration
         can :manage, ResidentAllergy
       else
         can :create_addendum, DailyRecord, author_id: user.id

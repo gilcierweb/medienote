@@ -1,0 +1,53 @@
+# == Schema Information
+#
+# Table name: medication_administrations
+#
+#  id                         :bigint           not null, primary key
+#  administered_at            :datetime         not null
+#  reason                     :text
+#  scheduled_at               :datetime         not null
+#  status                     :integer          not null
+#  created_at                 :datetime         not null
+#  updated_at                 :datetime         not null
+#  administered_by_id         :bigint           not null
+#  medication_prescription_id :bigint           not null
+#
+# Indexes
+#
+#  index_medication_administrations_on_administered_by_id     (administered_by_id)
+#  index_medication_administrations_on_prescription_and_time  (medication_prescription_id,scheduled_at) UNIQUE
+#
+# Foreign Keys
+#
+#  fk_rails_...  (administered_by_id => users.id) ON DELETE => restrict
+#  fk_rails_...  (medication_prescription_id => medication_prescriptions.id) ON DELETE => restrict
+#
+class MedicationAdministration < ApplicationRecord
+  belongs_to :medication_prescription
+  belongs_to :administered_by, class_name: "User"
+
+  enum :status, { administered: 0, refused: 1, omitted: 2, held: 3 }, validate: true
+
+  audited
+
+  validates :scheduled_at, :administered_at, presence: true
+  validates :scheduled_at, uniqueness: { scope: :medication_prescription_id }
+  validates :reason, presence: true, unless: :administered?
+  validate :allergy_conflict_documented
+
+  private
+
+  # Simple name match against the registered allergies: it cannot know cross
+  # reactivity, so any match demands a documented justification.
+  def allergy_conflict_documented
+    return unless administered?
+    return if reason.present?
+
+    prescription = medication_prescription
+    conflict = prescription&.resident&.allergies&.detect do |allergy|
+      prescription.name.to_s.downcase.include?(allergy.substance.to_s.downcase)
+    end
+
+    errors.add(:reason, :allergy_conflict, substance: conflict.substance) if conflict
+  end
+end

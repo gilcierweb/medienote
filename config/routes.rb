@@ -33,6 +33,7 @@ Rails.application.routes.draw do
     resource :photo, only: :show, module: :residents
     resources :medication_prescriptions, only: %i[index new create show], module: :residents do
       member { patch :discontinue }
+      resource :administration, only: :create, controller: "medication_administrations"
     end
     resources :allergies, only: %i[create destroy], module: :residents
   end

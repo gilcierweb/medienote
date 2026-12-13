@@ -1,0 +1,20 @@
+---
+pt-BR:
+  activerecord:
+    models:
+      medication_administration: Administração de medicação
+    attributes:
+      medication_administration:
+        medication_prescription: Prescrição
+        administered_by: Administrada por
+        scheduled_at: Horário previsto
+        administered_at: Horário real
+        status: Situação
+        reason: Motivo
+    enums:
+      medication_administration:
+        status:
+          administered: Administrada
+          refused: Recusada
+          omitted: Omitida
+          held: Suspensa
