@@ -4,6 +4,12 @@ offline_data_cleanup:
   queue: maintenance
   description: "Remove dispositivos e recibos de sincronização além da retenção"
 
+data_retention_cleanup:
+  cron: "30 3 * * *"
+  class: "DataRetentionCleanupJob"
+  queue: maintenance
+  description: "Expurga logs de acesso e exportações além da retenção configurada"
+
 pending_rounds_notification:
   cron: "0 18 * * *"
   class: "PendingRoundsNotificationJob"
