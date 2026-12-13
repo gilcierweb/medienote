@@ -88,7 +88,7 @@
         <div class="text-base-content/80 text-sm">
           <%= t('.showing', from: @pagy.from, to: @pagy.to, count: @pagy.count) %>
         </div>
-        <%== @pagy.series_nav %>
+        <%== @pagy.series_nav(anchor_string: 'data-turbo-frame="residents_results"') %>
       </div>
     <% else %>
       <div class="flex min-h-60 flex-col items-center justify-center gap-2 px-4 pb-6 text-center">

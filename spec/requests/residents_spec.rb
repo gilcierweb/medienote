@@ -103,6 +103,7 @@ RSpec.describe 'Residents', type: :request do
       expect(response.body).to include('turbo-frame id="residents_results"')
       expect(response.body).to include('data-turbo-frame="residents_results"')
       expect(response.body).to include('data-turbo-action="advance"')
+      expect(Nokogiri::HTML(response.body).css('nav.pagy a[data-turbo-frame="residents_results"]')).not_to be_empty
     end
 
     it 'does not show residents of another status when filtering' do

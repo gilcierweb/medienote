@@ -12,11 +12,14 @@ RSpec.describe "Audits", type: :request do
 
     it "scopes filtering and pagination to the results frame" do
       sign_in admin
+      resident = create(:resident)
+      20.times { |index| resident.update!(room_number: index.to_s) }
       get audits_path
 
       expect(response.body).to include('turbo-frame id="audits_results"')
       expect(response.body).to include('data-turbo-frame="audits_results"')
       expect(response.body).to include('data-turbo-action="advance"')
+      expect(Nokogiri::HTML(response.body).css('nav.pagy a[data-turbo-frame="audits_results"]')).not_to be_empty
     end
   end
 
