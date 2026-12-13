@@ -28,7 +28,7 @@
           <%= t('.download') %>
         <% end %>
       <% elsif @report_export.failed? %>
-        <p class="alert alert-error"><%= t('.failed') %></p>
+        <%= render_alert(variant: 'error', body: t('.failed')) %>
         <%= button_to report_exports_path,
                       params: { report_export: { resident_id: @report_export.resident.public_uuid, month: @report_export.month.strftime('%Y-%m') } },
                       class: 'btn btn-secondary', form: { data: { turbo_frame: '_top' } } do %>

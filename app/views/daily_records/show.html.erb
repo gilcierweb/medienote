@@ -79,13 +79,8 @@
       </dl>
 
       <% if @daily_record.reopened_at %>
-        <div class="alert alert-warning">
-          <span class="icon-[tabler--refresh] size-5"></span>
-          <span>
-            <%= t('.reopened_at', date: l(@daily_record.reopened_at, format: :default)) %>
-            <% if @daily_record.reopen_reason.present? %>· <%= @daily_record.reopen_reason %><% end %>
-          </span>
-        </div>
+        <%= render_alert(variant: 'warning', icon: 'icon-[tabler--refresh]',
+                         body: "#{t('.reopened_at', date: l(@daily_record.reopened_at, format: :default))}#{@daily_record.reopen_reason.present? ? " · #{@daily_record.reopen_reason}" : ''}") %>
       <% end %>
 
       <% if @daily_record.completed? && can?(:reopen, @daily_record) %>

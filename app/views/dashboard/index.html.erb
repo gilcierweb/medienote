@@ -5,22 +5,15 @@
 </div>
 
 <% if @overdue_data_subject_requests.any? %>
-  <div class="alert alert-warning mb-6 items-start" role="alert">
-    <span class="icon-[tabler--shield-alert] size-5"></span>
-    <div class="flex flex-col gap-1">
-      <span class="font-semibold"><%= t('.privacy.overdue_title', count: @overdue_data_subject_requests.size) %></span>
-      <span class="text-sm"><%= t('.privacy.overdue_hint') %></span>
-      <ul class="flex flex-col gap-1 text-sm">
-        <% @overdue_data_subject_requests.each do |data_subject_request| %>
-          <li>
-            <%= link_to resident_data_subject_request_path(data_subject_request.resident, data_subject_request), class: 'link link-hover' do %>
-              <%= data_subject_request.resident.full_name %> · <%= enum_label(data_subject_request, :kind) %> · <%= l(data_subject_request.received_at, format: :default) %>
-            <% end %>
-          </li>
-        <% end %>
-      </ul>
-    </div>
-  </div>
+  <%= render_alert(variant: 'warning', icon: 'icon-[tabler--shield-alert]',
+                   title: t('.privacy.overdue_title', count: @overdue_data_subject_requests.size),
+                   body: t('.privacy.overdue_hint'),
+                   list: @overdue_data_subject_requests.map do |data_subject_request|
+                     link_to resident_data_subject_request_path(data_subject_request.resident, data_subject_request), class: 'link link-hover' do
+                       "#{data_subject_request.resident.full_name} · #{enum_label(data_subject_request, :kind)} · #{l(data_subject_request.received_at, format: :default)}"
+                     end
+                   end,
+                   extra_class: 'mb-6') %>
 <% end %>
 
 <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">

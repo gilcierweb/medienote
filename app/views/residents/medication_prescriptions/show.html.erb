@@ -81,13 +81,8 @@
       <% end %>
 
       <% if @prescription.discontinued_at %>
-        <div class="alert alert-warning">
-          <span class="icon-[tabler--ban] size-5"></span>
-          <span>
-            <%= t('.discontinued_at', date: l(@prescription.discontinued_at, format: :default)) %>
-            <% if @prescription.discontinued_reason.present? %>· <%= @prescription.discontinued_reason %><% end %>
-          </span>
-        </div>
+        <%= render_alert(variant: 'warning', icon: 'icon-[tabler--ban]',
+                         body: "#{t('.discontinued_at', date: l(@prescription.discontinued_at, format: :default))}#{@prescription.discontinued_reason.present? ? " · #{@prescription.discontinued_reason}" : ''}") %>
       <% end %>
     </div>
   </div>
@@ -173,17 +168,8 @@
         <legend class="label-text"><%= t('.new_administration') %></legend>
 
         <% if @allergies.any? %>
-          <div role="alert" class="alert alert-warning">
-            <span class="icon-[tabler--alert-triangle] size-5"></span>
-            <div>
-              <p class="font-semibold"><%= t('.allergy_alert') %></p>
-              <ul class="list-inside list-disc text-sm">
-                <% @allergies.each do |allergy| %>
-                  <li><%= allergy.substance %> (<%= enum_label(allergy, :severity) %>)</li>
-                <% end %>
-              </ul>
-            </div>
-          </div>
+          <%= render_alert(variant: 'warning', title: t('.allergy_alert'),
+                          list: @allergies.map { |allergy| "#{allergy.substance} (#{enum_label(allergy, :severity)})" }) %>
         <% end %>
 
         <%= form_with model: @administration,

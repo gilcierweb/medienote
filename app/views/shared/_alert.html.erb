@@ -1,0 +1,20 @@
+<%# locals: (variant:, title: nil, body: nil, list: nil, icon: nil, extra_class: nil) %>
+<% config = alert_variant(variant) %>
+<div role="alert" class="<%= [config[:classes], 'flex items-start gap-4', extra_class].compact.join(' ') %>">
+  <span class="<%= icon.presence || config[:icon] %> shrink-0 size-5"></span>
+  <div class="flex flex-col gap-1">
+    <% if title.present? %>
+      <p class="text-lg font-semibold"><%= title %></p>
+    <% end %>
+    <% if body.present? %>
+      <p class="text-sm"><%= body %></p>
+    <% end %>
+    <% if list.present? %>
+      <ul class="mt-1.5 list-inside list-disc text-sm">
+        <% list.each do |item| %>
+          <li><%= item %></li>
+        <% end %>
+      </ul>
+    <% end %>
+  </div>
+</div>
