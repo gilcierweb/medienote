@@ -3,3 +3,9 @@ offline_data_cleanup:
   class: "OfflineDataCleanupJob"
   queue: maintenance
   description: "Remove dispositivos e recibos de sincronização além da retenção"
+
+pending_rounds_notification:
+  cron: "0 18 * * *"
+  class: "PendingRoundsNotificationJob"
+  queue: default
+  description: "Avisa gestores e enfermeiros sobre residentes sem registro no turno"

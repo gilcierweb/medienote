@@ -1,0 +1,11 @@
+---
+pt-BR:
+  round_reminder_mailer:
+    pending_rounds:
+      subject: "Rondas pendentes - %{shift} - %{date}"
+      greeting: "Olá, %{name}."
+      intro:
+        one: "Há %{count} residente sem registro no turno %{shift} hoje:"
+        other: "Há %{count} residentes sem registro no turno %{shift} hoje:"
+      room: "Quarto %{number}"
+      open_round: "Abrir a ronda"

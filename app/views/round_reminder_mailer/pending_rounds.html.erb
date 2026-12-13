@@ -1,0 +1,16 @@
+<p><%= t('.greeting', name: @recipient.profile&.full_name || @recipient.email) %></p>
+
+<p><%= t('.intro', count: @residents.size, shift: @shift.name) %></p>
+
+<ul>
+  <% @residents.each do |resident| %>
+    <li>
+      <%= resident.full_name %>
+      <% if resident.room_number.present? %>
+        - <%= t('.room', number: resident.room_number) %>
+      <% end %>
+    </li>
+  <% end %>
+</ul>
+
+<p><%= link_to t('.open_round'), daily_records_url %></p>
