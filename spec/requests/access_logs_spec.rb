@@ -6,6 +6,7 @@ RSpec.describe 'AccessLogs', type: :request do
   it 'lists the read accesses for a manager' do
     sign_in manager
     create(:access_log, user: manager, resource: create(:resident))
+    create(:access_log, user: manager, resource: create(:daily_record))
 
     get access_logs_path
 

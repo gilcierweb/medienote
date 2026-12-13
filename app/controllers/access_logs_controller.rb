@@ -3,6 +3,6 @@ class AccessLogsController < AuthenticatedController
 
   def index
     authorize! :read, AccessLog
-    @pagy, @access_logs = pagy(:offset, AccessLog.includes(:user).recent_first, limit: 20)
+    @pagy, @access_logs = pagy(:offset, AccessLog.includes(:user, :resource).recent_first, limit: 20)
   end
 end
