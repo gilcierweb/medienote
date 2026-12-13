@@ -85,6 +85,15 @@ RSpec.describe 'Residents', type: :request do
       expect(response.body).not_to include('&lt;nav')
     end
 
+    it 'uses the singular pagination label on a single page' do
+      sign_in manager
+      create(:resident)
+
+      get residents_path
+
+      expect(response.body).to include('aria-label="Página"')
+    end
+
     it 'does not show residents of another status when filtering' do
       sign_in manager
       create(:resident, full_name: 'Ativo Um', status: :active)

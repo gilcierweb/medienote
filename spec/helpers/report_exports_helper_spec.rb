@@ -1,15 +1,12 @@
 require 'rails_helper'
 
-# Specs in this file have access to a helper object that includes
-# the ReportExportsHelper. For example:
-#
-# describe ReportExportsHelper do
-#   describe "string concat" do
-#     it "concats two strings with spaces" do
-#       expect(helper.concat_strings("this","that")).to eq("this that")
-#     end
-#   end
-# end
 RSpec.describe ReportExportsHelper, type: :helper do
-  pending "add some examples to (or delete) #{__FILE__}"
+  describe '#report_export_status_badge_class' do
+    it 'maps the export status to a badge class' do
+      expect(helper.report_export_status_badge_class(instance_double(ReportExport, status: 'pending'))).to eq('badge-warning')
+      expect(helper.report_export_status_badge_class(instance_double(ReportExport, status: 'processing'))).to eq('badge-info')
+      expect(helper.report_export_status_badge_class(instance_double(ReportExport, status: 'completed'))).to eq('badge-success')
+      expect(helper.report_export_status_badge_class(instance_double(ReportExport, status: 'failed'))).to eq('badge-error')
+    end
+  end
 end

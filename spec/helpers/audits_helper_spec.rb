@@ -1,15 +1,17 @@
 require 'rails_helper'
 
-# Specs in this file have access to a helper object that includes
-# the AuditsHelper. For example:
-#
-# describe AuditsHelper do
-#   describe "string concat" do
-#     it "concats two strings with spaces" do
-#       expect(helper.concat_strings("this","that")).to eq("this that")
-#     end
-#   end
-# end
 RSpec.describe AuditsHelper, type: :helper do
-  pending "add some examples to (or delete) #{__FILE__}"
+  describe '#audit_action_badge_class' do
+    it 'maps the audit action to a badge class' do
+      expect(helper.audit_action_badge_class(instance_double(Audited::Audit, action: 'create'))).to eq('badge-success')
+      expect(helper.audit_action_badge_class(instance_double(Audited::Audit, action: 'update'))).to eq('badge-info')
+      expect(helper.audit_action_badge_class(instance_double(Audited::Audit, action: 'destroy'))).to eq('badge-error')
+    end
+  end
+
+  describe '#audit_action_label' do
+    it 'translates the audit action' do
+      expect(helper.audit_action_label(instance_double(Audited::Audit, action: 'update'))).to eq('Alteração')
+    end
+  end
 end
