@@ -1,0 +1,16 @@
+---
+pt-BR:
+  activerecord:
+    models:
+      daily_record_addendum: Aditivo
+    attributes:
+      daily_record_addendum:
+        content: Conteúdo
+        author: Autor
+        daily_record: Registro diário
+    errors:
+      models:
+        daily_record_addendum:
+          attributes:
+            daily_record:
+              must_be_completed: precisa estar concluído

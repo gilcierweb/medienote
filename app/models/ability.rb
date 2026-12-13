@@ -23,6 +23,12 @@ class Ability
       can :update, DailyRecord do |record|
         record.author_id == user.id && record.draft?
       end
+
+      if user.has_role?(:nurse)
+        can :create_addendum, DailyRecord
+      else
+        can :create_addendum, DailyRecord, author_id: user.id
+      end
     end
 
     return unless user.has_role?(:admin)

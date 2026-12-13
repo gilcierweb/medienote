@@ -10,6 +10,7 @@ class DailyRecordsController < AuthenticatedController
 
   def show
     authorize! :read, @daily_record
+    @addenda = @daily_record.addenda.includes(author: :profile)
   end
 
   def new

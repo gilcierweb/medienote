@@ -19,7 +19,9 @@ Rails.application.routes.draw do
   end
   resources :audits, only: %i[index show]
   get "reports/resident_monthly/:resident_id", to: "reports/resident_monthly#show", as: :resident_monthly_report
-  resources :daily_records, only: %i[index show new create edit update]
+  resources :daily_records, only: %i[index show new create edit update] do
+    resource :addendum, only: :create, controller: "daily_record_addenda"
+  end
   resources :devices, only: %i[index create destroy]
   get "dashboard", to: "dashboard#index", as: :dashboard
   namespace :admin do

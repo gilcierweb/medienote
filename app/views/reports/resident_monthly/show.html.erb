@@ -120,6 +120,23 @@
                 </ul>
               </div>
             <% end %>
+
+            <% if record.addenda.any? %>
+              <div>
+                <p class="text-sm font-medium"><%= t('.addenda') %>:</p>
+                <ul class="mt-2 flex flex-col gap-2">
+                  <% record.addenda.each do |addendum| %>
+                    <li class="border-base-content/20 rounded-box border px-3 py-2 text-sm">
+                      <span class="text-base-content/70">
+                        <%= l(addendum.created_at, format: :default) %>
+                        · <%= addendum.author.profile&.full_name || addendum.author.email %>
+                      </span>
+                      <div><%= simple_format(addendum.content) %></div>
+                    </li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
           </div>
         </article>
       <% end %>

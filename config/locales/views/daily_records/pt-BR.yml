@@ -28,6 +28,10 @@ pt-BR:
       observations: Observações
       no_notes: Sem anotações.
       no_incidents: Nenhuma intercorrência registrada.
+      addenda: Aditivos
+      no_addenda: Nenhum aditivo registrado.
+      new_addendum: Novo aditivo
+      add_addendum: Adicionar aditivo
     new:
       title: Novo registro diário
       back: Voltar à ronda
@@ -50,3 +54,6 @@ pt-BR:
       already_exists: Já existe um registro para este residente neste turno.
     update:
       saved: Registro salvo.
+  daily_record_addenda:
+    create:
+      created: Aditivo registrado.

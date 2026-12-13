@@ -142,3 +142,33 @@
     <p class="text-base-content/60 px-6 py-3"><%= t('.no_incidents') %></p>
   <% end %>
 </div>
+
+<div class="card shadow-base-300/10 shadow-md">
+  <div class="card-body gap-4">
+    <h2 class="card-title text-xl"><%= t('.addenda') %></h2>
+
+    <% if @addenda.any? %>
+      <ul class="flex flex-col gap-3">
+        <% @addenda.each do |addendum| %>
+          <li class="border-base-content/20 rounded-box border px-4 py-3">
+            <p class="text-base-content/60 text-sm">
+              <%= addendum.author.profile&.full_name || addendum.author.email %>
+              · <%= l(addendum.created_at, format: :default) %>
+            </p>
+            <div class="text-base-content/80"><%= simple_format(addendum.content) %></div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="text-base-content/60"><%= t('.no_addenda') %></p>
+    <% end %>
+
+    <% if @daily_record.completed? && can?(:create_addendum, @daily_record) %>
+      <%= form_with model: DailyRecordAddendum.new, url: daily_record_addendum_path(@daily_record), class: 'flex flex-col gap-2' do |form| %>
+        <%= form.label :content, t('.new_addendum'), class: 'label-text' %>
+        <%= form.text_area :content, maxlength: 10_000, class: 'textarea w-full', required: true %>
+        <%= form.submit t('.add_addendum'), class: 'btn btn-secondary self-start' %>
+      <% end %>
+    <% end %>
+  </div>
+</div>

@@ -7,7 +7,7 @@ module Reports
       @month = ReportExport.month_from_param(params[:month])
       records = @resident.daily_records
                          .where(recorded_on: @month.all_month)
-                         .includes(:daily_record_incidents, :shift, author: :profile)
+                         .includes(:daily_record_incidents, :shift, author: :profile, addenda: { author: :profile })
                          .order(:recorded_on)
       @authors = monthly_authors(records)
       @shifts = Shift.active.ordered

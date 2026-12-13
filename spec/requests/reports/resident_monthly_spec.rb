@@ -123,4 +123,14 @@ RSpec.describe 'Reports::ResidentMonthly', type: :request do
     expect(response.body).to include('Registro da tarde')
     expect(response.body).not_to include('Registro da manhã')
   end
+
+  it 'shows the addenda of the records' do
+    sign_in nurse
+    record = create(:daily_record, :completed, resident: resident, recorded_on: Date.new(2026, 11, 5), author: nurse)
+    create(:daily_record_addendum, daily_record: record, content: 'Correção posterior')
+
+    get report_path
+
+    expect(response.body).to include('Correção posterior')
+  end
 end

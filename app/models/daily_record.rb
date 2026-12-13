@@ -50,6 +50,8 @@ class DailyRecord < ApplicationRecord
   audited
 
   has_many :daily_record_incidents, dependent: :restrict_with_error
+  has_many :addenda, -> { order(:created_at) }, class_name: "DailyRecordAddendum", dependent: :restrict_with_error,
+                                                inverse_of: :daily_record
   accepts_nested_attributes_for :daily_record_incidents, allow_destroy: true, reject_if: :all_blank
 
   enum :status, { draft: 0, completed: 1 }, validate: true
