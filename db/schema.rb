@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_181000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_192000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -165,7 +165,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_181000) do
     t.datetime "updated_at", null: false
     t.bigint "second_check_by_id"
     t.datetime "second_checked_at"
+    t.uuid "client_uuid", null: false
     t.index ["administered_by_id"], name: "index_medication_administrations_on_administered_by_id"
+    t.index ["client_uuid"], name: "index_medication_administrations_on_client_uuid", unique: true
     t.index ["medication_prescription_id", "scheduled_at"], name: "index_medication_administrations_on_prescription_and_time", unique: true
     t.index ["second_check_by_id"], name: "index_medication_administrations_on_second_check_by_id"
   end
@@ -186,6 +188,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_181000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "high_alert", default: false, null: false
+    t.uuid "client_uuid", null: false
+    t.index ["client_uuid"], name: "index_medication_prescriptions_on_client_uuid", unique: true
     t.index ["discontinued_by_id"], name: "index_medication_prescriptions_on_discontinued_by_id"
     t.index ["prescribed_by_id"], name: "index_medication_prescriptions_on_prescribed_by_id"
     t.index ["resident_id"], name: "index_medication_prescriptions_on_resident_id"
@@ -201,15 +205,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_181000) do
 
   create_table "offline_sync_receipts", force: :cascade do |t|
     t.bigint "user_id", null: false
-    t.bigint "daily_record_id", null: false
+    t.bigint "daily_record_id"
     t.uuid "client_mutation_id", null: false
     t.string "payload_digest", null: false
     t.integer "status", limit: 2, default: 0, null: false
     t.integer "lock_version", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "medication_administration_id"
     t.index ["daily_record_id"], name: "index_offline_sync_receipts_on_daily_record_id"
+    t.index ["medication_administration_id"], name: "index_offline_sync_receipts_on_medication_administration_id"
     t.index ["user_id", "client_mutation_id"], name: "index_offline_sync_receipts_on_user_id_and_client_mutation_id", unique: true
+    t.check_constraint "num_nonnulls(daily_record_id, medication_administration_id) = 1", name: "offline_sync_receipts_exactly_one_target"
   end
 
   create_table "profiles", force: :cascade do |t|
@@ -332,6 +339,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_181000) do
   add_foreign_key "medication_prescriptions", "users", column: "prescribed_by_id", on_delete: :restrict
   add_foreign_key "medication_schedules", "medication_prescriptions", on_delete: :restrict
   add_foreign_key "offline_sync_receipts", "daily_records", on_delete: :restrict
+  add_foreign_key "offline_sync_receipts", "medication_administrations", on_delete: :restrict
   add_foreign_key "offline_sync_receipts", "users", on_delete: :restrict
   add_foreign_key "profiles", "users", on_delete: :restrict
   add_foreign_key "report_exports", "residents"

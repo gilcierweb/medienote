@@ -2,11 +2,17 @@ class Api::V1::Offline::SynchronizationsController < Api::V1::Offline::BaseContr
   MAX_MUTATIONS = 100
   MAX_INCIDENTS = 50
   MAX_TEXT_LENGTH = 10_000
-  ACTIONS = %w[create_daily_record update_daily_record].freeze
-  MUTATION_KEYS = %w[client_mutation_id action resident_uuid client_uuid base_lock_version recorded_on
-                     client_created_at client_completed_at values].freeze
-  REQUIRED_MUTATION_KEYS = %w[client_mutation_id action resident_uuid client_uuid recorded_on
-                             client_created_at values].freeze
+  ACTIONS = %w[create_daily_record update_daily_record create_medication_administration].freeze
+  BASE_MUTATION_KEYS = %w[client_mutation_id action resident_uuid client_uuid].freeze
+  DAILY_RECORD_MUTATION_KEYS = %w[base_lock_version recorded_on client_created_at client_completed_at
+                                 values].freeze
+  MEDICATION_ADMINISTRATION_MUTATION_KEYS = %w[medication_prescription_uuid scheduled_at administered_at
+                                                status reason].freeze
+  MUTATION_KEYS = (BASE_MUTATION_KEYS + DAILY_RECORD_MUTATION_KEYS + MEDICATION_ADMINISTRATION_MUTATION_KEYS).freeze
+  REQUIRED_DAILY_RECORD_MUTATION_KEYS = %w[recorded_on client_created_at values].freeze
+  REQUIRED_MEDICATION_ADMINISTRATION_MUTATION_KEYS = %w[medication_prescription_uuid scheduled_at
+                                                        administered_at status].freeze
+  ADMINISTRATION_STATUSES = MedicationAdministration.statuses.keys.freeze
   VALUE_KEYS = %w[status appetite_status hydration_status hygiene_status sleep_status mood_status
                   elimination_status general_notes incident_notes diaper_count incidents].freeze
   REQUIRED_VALUE_KEYS = %w[status appetite_status hydration_status hygiene_status sleep_status mood_status
@@ -56,10 +62,10 @@ class Api::V1::Offline::SynchronizationsController < Api::V1::Offline::BaseContr
     resident = Resident.find_by(public_uuid: mutation["resident_uuid"])
     return rejected(mutation, "validation_failed") if resident.nil?
 
-    if mutation["action"] == "create_daily_record"
-      apply_create(mutation, resident, digest)
-    else
-      apply_update(mutation, resident, digest)
+    case mutation["action"]
+    when "create_daily_record" then apply_create(mutation, resident, digest)
+    when "update_daily_record" then apply_update(mutation, resident, digest)
+    when "create_medication_administration" then apply_medication_administration(mutation, resident, digest)
     end
   rescue ActiveRecord::RecordInvalid
     rejected(mutation, "validation_failed")
@@ -84,10 +90,10 @@ class Api::V1::Offline::SynchronizationsController < Api::V1::Offline::BaseContr
 
     DailyRecord.transaction do
       record.save!
-      create_receipt(mutation, record, digest)
+      create_receipt(mutation, digest, daily_record: record, lock_version: record.lock_version)
     end
 
-    applied(mutation, record)
+    applied(mutation, record.lock_version)
   end
 
   def apply_update(mutation, resident, digest)
@@ -104,10 +110,33 @@ class Api::V1::Offline::SynchronizationsController < Api::V1::Offline::BaseContr
       record.client_completed_at = parse_time(mutation["client_completed_at"])
       record.synced_at = Time.current
       record.save!
-      create_receipt(mutation, record, digest)
+      create_receipt(mutation, digest, daily_record: record, lock_version: record.lock_version)
     end
 
-    applied(mutation, record)
+    applied(mutation, record.lock_version)
+  end
+
+  def apply_medication_administration(mutation, resident, digest)
+    return rejected(mutation, "forbidden") unless can?(:create, MedicationAdministration)
+
+    prescription = resident.medication_prescriptions.find_by(client_uuid: mutation["medication_prescription_uuid"])
+    return rejected(mutation, "validation_failed") if prescription.nil?
+
+    administration = prescription.administrations.new(
+      administered_by: current_user,
+      client_uuid: mutation["client_uuid"],
+      scheduled_at: Time.zone.parse(mutation["scheduled_at"]),
+      administered_at: Time.zone.parse(mutation["administered_at"]),
+      status: mutation["status"],
+      reason: mutation["reason"]
+    )
+
+    MedicationAdministration.transaction do
+      administration.save!
+      create_receipt(mutation, digest, medication_administration: administration)
+    end
+
+    applied(mutation, 0)
   end
 
   def assign_values(record, values)
@@ -130,10 +159,11 @@ class Api::V1::Offline::SynchronizationsController < Api::V1::Offline::BaseContr
     end
   end
 
-  def create_receipt(mutation, record, digest)
-    OfflineSyncReceipt.create!(user: current_user, daily_record: record,
+  def create_receipt(mutation, digest, daily_record: nil, medication_administration: nil, lock_version: 0)
+    OfflineSyncReceipt.create!(user: current_user, daily_record: daily_record,
+                               medication_administration: medication_administration,
                                client_mutation_id: mutation["client_mutation_id"],
-                               payload_digest: digest, status: :applied, lock_version: record.lock_version)
+                               payload_digest: digest, status: :applied, lock_version: lock_version)
   end
 
   def find_receipt(mutation)
@@ -162,10 +192,23 @@ class Api::V1::Offline::SynchronizationsController < Api::V1::Offline::BaseContr
 
   def valid_mutation?(mutation)
     return false unless mutation.is_a?(Hash)
-    return false unless (REQUIRED_MUTATION_KEYS - mutation.keys).empty?
+    return false unless (BASE_MUTATION_KEYS - mutation.keys).empty?
     return false unless (mutation.keys - MUTATION_KEYS).empty?
     return false unless mutation["action"].is_a?(String)
     return false unless %w[client_mutation_id resident_uuid client_uuid].all? { |key| UUID_PATTERN.match?(mutation[key].to_s) }
+
+    case mutation["action"]
+    when "create_daily_record", "update_daily_record"
+      valid_daily_record_mutation?(mutation)
+    when "create_medication_administration"
+      valid_medication_administration_mutation?(mutation)
+    else
+      true
+    end
+  end
+
+  def valid_daily_record_mutation?(mutation)
+    return false unless (REQUIRED_DAILY_RECORD_MUTATION_KEYS - mutation.keys).empty?
     return false unless valid_date?(mutation["recorded_on"]) && valid_time?(mutation["client_created_at"])
     return false if mutation["client_completed_at"].present? && !valid_time?(mutation["client_completed_at"])
     return false if mutation["base_lock_version"].present? && !valid_lock_version?(mutation["base_lock_version"])
@@ -173,6 +216,16 @@ class Api::V1::Offline::SynchronizationsController < Api::V1::Offline::BaseContr
     return false unless valid_values?(mutation["values"])
 
     mutation["values"]["status"] != "completed" || mutation["client_completed_at"].present?
+  end
+
+  def valid_medication_administration_mutation?(mutation)
+    return false unless (REQUIRED_MEDICATION_ADMINISTRATION_MUTATION_KEYS - mutation.keys).empty?
+    return false unless UUID_PATTERN.match?(mutation["medication_prescription_uuid"].to_s)
+    return false unless valid_time?(mutation["scheduled_at"]) && valid_time?(mutation["administered_at"])
+    return false unless ADMINISTRATION_STATUSES.include?(mutation["status"])
+    return false unless mutation["reason"].nil? || text_within_limit?(mutation["reason"])
+
+    true
   end
 
   def valid_values?(values)
@@ -227,8 +280,8 @@ class Api::V1::Offline::SynchronizationsController < Api::V1::Offline::BaseContr
     Time.zone.parse(value.to_s) if value.present?
   end
 
-  def applied(mutation, record)
-    result(mutation, status: "applied", lock_version: record.lock_version)
+  def applied(mutation, lock_version)
+    result(mutation, status: "applied", lock_version: lock_version)
   end
 
   def duplicate(mutation, receipt)

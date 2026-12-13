@@ -4,6 +4,7 @@
 #
 #  id                         :bigint           not null, primary key
 #  administered_at            :datetime         not null
+#  client_uuid                :uuid             not null
 #  reason                     :text
 #  scheduled_at               :datetime         not null
 #  second_checked_at          :datetime
@@ -17,6 +18,7 @@
 # Indexes
 #
 #  index_medication_administrations_on_administered_by_id     (administered_by_id)
+#  index_medication_administrations_on_client_uuid            (client_uuid) UNIQUE
 #  index_medication_administrations_on_prescription_and_time  (medication_prescription_id,scheduled_at) UNIQUE
 #  index_medication_administrations_on_second_check_by_id     (second_check_by_id)
 #
@@ -27,6 +29,8 @@
 #  fk_rails_...  (second_check_by_id => users.id) ON DELETE => restrict
 #
 class MedicationAdministration < ApplicationRecord
+  include ClientIdentifiable
+
   LATE_WINDOW = 60.minutes
 
   belongs_to :medication_prescription

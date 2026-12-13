@@ -124,4 +124,56 @@ RSpec.describe 'Offline synchronizations', type: :request do
     expect(result['status']).to eq('applied')
     expect(DailyRecord.last.incident_notes).to eq('Observação de intercorrência')
   end
+
+  describe 'medication administration mutations' do
+    let(:prescription) { create(:medication_prescription, resident: resident) }
+    let(:administration_mutation) do
+      {
+        client_mutation_id: SecureRandom.uuid,
+        action: 'create_medication_administration',
+        resident_uuid: resident.public_uuid,
+        client_uuid: SecureRandom.uuid,
+        medication_prescription_uuid: prescription.client_uuid,
+        scheduled_at: Time.zone.local(2026, 12, 13, 8, 0).iso8601,
+        administered_at: Time.zone.local(2026, 12, 13, 8, 10).iso8601,
+        status: 'administered',
+        reason: nil
+      }
+    end
+
+    it 'applies an administration with the session author' do
+      expect { post_sync([ administration_mutation ]) }.to change(MedicationAdministration, :count).by(1)
+
+      expect(result['status']).to eq('applied')
+      administration = MedicationAdministration.last
+      expect(administration.administered_by).to eq(user)
+      expect(administration.client_uuid).to eq(administration_mutation[:client_uuid])
+    end
+
+    it 'returns duplicate for a repeated identical administration' do
+      post_sync([ administration_mutation ])
+
+      expect { post_sync([ administration_mutation ]) }.not_to change(MedicationAdministration, :count)
+      expect(result['status']).to eq('duplicate')
+    end
+
+    it 'rejects a refused administration without a reason' do
+      expect do
+        post_sync([ administration_mutation.merge(status: 'refused', reason: '') ])
+      end.not_to change(MedicationAdministration, :count)
+
+      expect(result['status']).to eq('rejected')
+      expect(result.dig('error', 'code')).to eq('validation_failed')
+    end
+
+    it 'rejects a prescription of another resident' do
+      other = create(:medication_prescription)
+
+      expect do
+        post_sync([ administration_mutation.merge(medication_prescription_uuid: other.client_uuid) ])
+      end.not_to change(MedicationAdministration, :count)
+
+      expect(result.dig('error', 'code')).to eq('validation_failed')
+    end
+  end
 end

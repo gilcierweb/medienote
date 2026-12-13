@@ -5,6 +5,7 @@ require 'rails_helper'
 # Table name: medication_prescriptions
 #
 #  id                  :bigint           not null, primary key
+#  client_uuid         :uuid             not null
 #  discontinued_at     :datetime
 #  discontinued_reason :text
 #  dose                :string           not null
@@ -23,6 +24,7 @@ require 'rails_helper'
 #
 # Indexes
 #
+#  index_medication_prescriptions_on_client_uuid         (client_uuid) UNIQUE
 #  index_medication_prescriptions_on_discontinued_by_id  (discontinued_by_id)
 #  index_medication_prescriptions_on_prescribed_by_id    (prescribed_by_id)
 #  index_medication_prescriptions_on_resident_id         (resident_id)
@@ -81,6 +83,12 @@ RSpec.describe MedicationPrescription, type: :model do
 
   it 'is not high alert by default' do
     expect(prescription).not_to be_high_alert
+  end
+
+  it 'assigns a client uuid on create' do
+    prescription.save!
+
+    expect(prescription.client_uuid).to be_present
   end
 
   it 'is active until discontinued' do

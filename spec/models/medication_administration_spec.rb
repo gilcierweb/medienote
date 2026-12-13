@@ -6,6 +6,7 @@ require 'rails_helper'
 #
 #  id                         :bigint           not null, primary key
 #  administered_at            :datetime         not null
+#  client_uuid                :uuid             not null
 #  reason                     :text
 #  scheduled_at               :datetime         not null
 #  second_checked_at          :datetime
@@ -19,6 +20,7 @@ require 'rails_helper'
 # Indexes
 #
 #  index_medication_administrations_on_administered_by_id     (administered_by_id)
+#  index_medication_administrations_on_client_uuid            (client_uuid) UNIQUE
 #  index_medication_administrations_on_prescription_and_time  (medication_prescription_id,scheduled_at) UNIQUE
 #  index_medication_administrations_on_second_check_by_id     (second_check_by_id)
 #
@@ -36,6 +38,12 @@ RSpec.describe MedicationAdministration, type: :model do
   it { is_expected.to belong_to(:administered_by).class_name('User') }
   it { is_expected.to validate_presence_of(:scheduled_at) }
   it { is_expected.to validate_presence_of(:administered_at) }
+
+  it 'assigns a client uuid on create' do
+    administration.save!
+
+    expect(administration.client_uuid).to be_present
+  end
 
   it 'maps statuses to smallint values' do
     expect(administration).to define_enum_for(:status)

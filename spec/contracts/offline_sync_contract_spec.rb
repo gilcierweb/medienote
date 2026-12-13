@@ -81,4 +81,29 @@ RSpec.describe 'Offline sync contract', type: :request do
     expect_within('ServerDailyRecord', result['server_record'])
     expect_within('DailyRecordInput', result.dig('server_record', 'values'))
   end
+
+  it 'keeps medication administration results within the contract' do
+    prescription = create(:medication_prescription, resident: resident)
+    mutation = {
+      client_mutation_id: SecureRandom.uuid,
+      action: 'create_medication_administration',
+      resident_uuid: resident.public_uuid,
+      client_uuid: SecureRandom.uuid,
+      medication_prescription_uuid: prescription.client_uuid,
+      scheduled_at: Time.zone.local(2026, 12, 13, 8, 0).iso8601,
+      administered_at: Time.zone.local(2026, 12, 13, 8, 10).iso8601,
+      status: 'administered',
+      reason: nil
+    }
+
+    post api_v1_offline_synchronizations_path,
+         params: { device_id: device.device_id, mutations: [ mutation ] },
+         headers: headers, as: :json
+
+    body = response.parsed_body
+    expect_within('SynchronizationResponse', body)
+    result = body['results'].first
+    expect_within('MutationResult', result)
+    expect(result['status']).to eq('applied')
+  end
 end

@@ -3,11 +3,13 @@
 # Table name: medication_prescriptions
 #
 #  id                  :bigint           not null, primary key
+#  client_uuid         :uuid             not null
 #  discontinued_at     :datetime
 #  discontinued_reason :text
 #  dose                :string           not null
 #  ends_on             :date
 #  frequency           :integer          not null
+#  high_alert          :boolean          default(FALSE), not null
 #  name                :string           not null
 #  notes               :text
 #  route               :integer          not null
@@ -20,6 +22,7 @@
 #
 # Indexes
 #
+#  index_medication_prescriptions_on_client_uuid         (client_uuid) UNIQUE
 #  index_medication_prescriptions_on_discontinued_by_id  (discontinued_by_id)
 #  index_medication_prescriptions_on_prescribed_by_id    (prescribed_by_id)
 #  index_medication_prescriptions_on_resident_id         (resident_id)
@@ -31,6 +34,8 @@
 #  fk_rails_...  (resident_id => residents.id) ON DELETE => restrict
 #
 class MedicationPrescription < ApplicationRecord
+  include ClientIdentifiable
+
   belongs_to :resident
   belongs_to :prescribed_by, class_name: "User"
   belongs_to :discontinued_by, class_name: "User", optional: true
