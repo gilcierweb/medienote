@@ -3,6 +3,11 @@ Faker::Config.locale = 'pt-BR'
 
 seed_password = ENV.fetch('SEED_PASSWORD', 'ChangeMe123!')
 
+# Shift names are a starting point: they are editable rows, not a fixed enum.
+[ 'Manhã', 'Tarde', 'Noite', 'Madrugada' ].each_with_index do |name, position|
+  Shift.find_or_create_by!(name: name) { |shift| shift.position = position }
+end
+
 def seed_user(email:, full_name:, role:, password:)
   user = User.find_or_initialize_by(email: email)
   user.password = password if user.new_record?
