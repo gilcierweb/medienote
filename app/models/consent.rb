@@ -37,6 +37,8 @@ class Consent < ApplicationRecord
   validates :granted_at, presence: true
   validate :revocation_after_grant
 
+  normalizes :evidence, :version, with: ->(value) { value.strip.presence }
+
   scope :active, -> { where(revoked_at: nil) }
 
   def revoked?

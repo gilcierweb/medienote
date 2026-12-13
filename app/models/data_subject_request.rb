@@ -33,6 +33,8 @@ class DataSubjectRequest < ApplicationRecord
 
   audited
 
+  normalizes :response_summary, with: ->(summary) { summary.strip.presence }
+
   validates :received_at, presence: true
   validates :responded_at, :response_summary, :handled_by, presence: true, if: :closed?
   validate :response_after_receipt

@@ -42,6 +42,18 @@ RSpec.describe DataSubjectRequest do
     expect(build(:data_subject_request, status: :in_review)).to be_valid
   end
 
+  it 'stores a blank response summary as nil' do
+    request = create(:data_subject_request, response_summary: '  ')
+
+    expect(request.reload.response_summary).to be_nil
+  end
+
+  it 'strips the response summary' do
+    request = build(:data_subject_request, :closed, response_summary: '  Dados enviados ao titular.  ')
+
+    expect(request.response_summary).to eq('Dados enviados ao titular.')
+  end
+
   it 'requires a response summary, responded_at and handled_by when fulfilled' do
     request = build(:data_subject_request, status: :fulfilled)
 

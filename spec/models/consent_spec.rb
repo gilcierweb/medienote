@@ -46,6 +46,14 @@ RSpec.describe Consent do
     expect(consent.errors[:granted_by]).to be_present
   end
 
+  it 'stores blank evidence and version as nil' do
+    consent = create(:consent, evidence: '  ', version: '')
+
+    consent.reload
+    expect(consent.evidence).to be_nil
+    expect(consent.version).to be_nil
+  end
+
   it 'rejects a revocation before the grant' do
     consent = build(:consent, granted_at: 1.day.ago, revoked_at: 2.days.ago)
 

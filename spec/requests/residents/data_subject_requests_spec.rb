@@ -101,6 +101,18 @@ RSpec.describe 'Residents::DataSubjectRequests', type: :request do
       expect(data_subject_request.reload.status).to eq('received')
     end
 
+    it 'ignores blank response fields on an open request' do
+      sign_in manager
+      data_subject_request
+
+      expect do
+        patch resident_data_subject_request_path(resident, data_subject_request),
+              params: { data_subject_request: { status: 'received', responded_at: '', response_summary: '' } }
+      end.not_to change(Audited::Audit, :count)
+
+      expect(data_subject_request.reload.response_summary).to be_nil
+    end
+
     it 'denies a nurse' do
       sign_in nurse
       data_subject_request
