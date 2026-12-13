@@ -8,3 +8,11 @@
 @source "../../../app/views/**/*";
 
 @plugin "flyonui";
+/* RNF-006: touch targets of at least 44 by 44 CSS pixels. */
+@layer components {
+  .btn,
+  .input,
+  .select {
+    min-height: 2.75rem;
+  }
+}

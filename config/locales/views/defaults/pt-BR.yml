@@ -1,0 +1,13 @@
+pt-BR:
+  navigation:
+    primary: Navegação principal
+    skip_to_content: Ir para o conteúdo
+  layouts:
+    partials:
+      navbar:
+        round: Ronda
+        residents: Residentes
+        audits: Auditoria
+        accounts: Contas
+        sign_in: Entrar
+        sign_out: Sair

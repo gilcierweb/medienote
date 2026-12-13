@@ -1,0 +1,6 @@
+pt-BR:
+  home:
+    index:
+      description: Registro digital diário de cuidados para casa de repouso.
+      open_dashboard: Abrir painel
+      sign_in: Entrar no sistema

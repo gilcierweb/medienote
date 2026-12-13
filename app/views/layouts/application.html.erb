@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
   <title><%= content_for(:title) || "App Medienote" %></title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -25,9 +25,13 @@
 
 <body class="min-h-screen flex flex-col bg-base-200/20">
 
+<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-base-100 focus:p-3">
+  <%= t('navigation.skip_to_content') %>
+</a>
+
 <%= render partial: 'layouts/partials/navbar' %>
 
-<main class="flex-1">
+<main id="main-content" class="flex-1">
   <div class="container mx-auto px-4">
     <%= render partial: 'layouts/partials/flash' %>
     <%= yield %>

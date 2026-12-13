@@ -9,6 +9,31 @@ pt-BR:
       default: "%d/%m/%Y %H:%M"
   errors:
     unauthorized: Acesso não autorizado.
+    format: "%{attribute} %{message}"
+    messages:
+      blank: não pode ficar em branco
+      present: deve ficar em branco
+      taken: já está em uso
+      too_long: "é muito longo (máximo: %{count} caracteres)"
+      too_short: "é muito curto (mínimo: %{count} caracteres)"
+      too_large: "é grande demais (máximo: 5 MB)"
+      not_a_number: não é um número
+      not_an_integer: deve ser um inteiro
+      greater_than_or_equal_to: "deve ser maior ou igual a %{count}"
+      less_than_or_equal_to: "deve ser menor ou igual a %{count}"
+      inclusion: não está incluído na lista
+      invalid: é inválido
+      invalid_content_type: deve ser uma imagem JPEG ou PNG
+      in_future: não pode estar no futuro
+      required: deve existir
+      restrict_dependent_destroy:
+        has_one: "não pode ser excluído porque existe um %{record} dependente"
+        has_many: "não pode ser excluído porque existem %{record} dependentes"
+  support:
+    array:
+      words_connector: ", "
+      two_words_connector: " e "
+      last_word_connector: " e "
   roles:
     admin: Administrador
     manager: Gestor

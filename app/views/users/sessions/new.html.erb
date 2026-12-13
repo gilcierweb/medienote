@@ -1,26 +1,24 @@
-<h2>Log in</h2>
+<h1 class="my-4 text-2xl font-bold"><%= t('.title') %></h1>
 
-<%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
+<%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: 'my-4' }) do |form| %>
+  <div class="my-4">
+    <%= form.label :email, class: 'label-text' %>
+    <%= form.email_field :email, autofocus: true, autocomplete: 'email', required: true, class: 'input' %>
   </div>
 
-  <div class="field">
-    <p><%= f.label :password %></p>
-    <p><%= f.password_field :password, autocomplete: "current-password" %></p>
+  <div class="my-4">
+    <%= form.label :password, class: 'label-text' %>
+    <%= form.password_field :password, autocomplete: 'current-password', required: true, class: 'input' %>
   </div>
 
   <% if devise_mapping.rememberable? %>
-    <div class="field">
-      <p><%= f.check_box :remember_me %></p>
-      <p><%= f.label :remember_me %></p>
+    <div class="my-4 flex items-center gap-2">
+      <%= form.check_box :remember_me, class: 'checkbox' %>
+      <%= form.label :remember_me, class: 'label-text text-base' %>
     </div>
   <% end %>
 
-  <div class="actions">
-    <%= f.submit "Log in" %>
-  </div>
+  <%= form.submit t('.submit'), class: 'btn btn-primary' %>
 <% end %>
 
-<%= render "users/shared/links" %>
+<%= render 'users/shared/links' %>

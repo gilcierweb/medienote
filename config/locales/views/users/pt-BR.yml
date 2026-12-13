@@ -1,0 +1,19 @@
+pt-BR:
+  users:
+    sessions:
+      new:
+        title: Entrar
+        submit: Entrar
+    passwords:
+      new:
+        title: Recuperar senha
+        submit: Enviar instruções
+      edit:
+        title: Alterar senha
+        new_password: Nova senha
+        submit: Alterar senha
+    shared:
+      links:
+        sign_in: Entrar
+        forgot_password: Esqueceu sua senha?
+        unlock_instructions: Não recebeu instruções de desbloqueio?

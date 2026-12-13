@@ -121,7 +121,7 @@ pt-BR:
     sessions:
       signed_in: Logado com sucesso.
       signed_out: Saiu com sucesso.
-      already_signed_out: Signed out successfully.
+      already_signed_out: Sessão encerrada com sucesso.
       form:
         email: E-mail
         password: Senha

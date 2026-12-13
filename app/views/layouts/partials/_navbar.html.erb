@@ -1,31 +1,29 @@
-<nav class="navbar rounded-box flex w-full items-center justify-between gap-2 shadow-base-300/20 shadow-sm">
-  <div class="navbar-start max-md:w-1/4">
-    <a class="link text-base-content link-neutral text-xl font-bold no-underline" href="#">
-      FlyonUI
-    </a>
-  </div>
-  <div class="navbar-center max-md:hidden">
-    <ul class="menu menu-horizontal p-0 font-medium">
-      <li><a href="#">Link 1</a></li>
-      <li><a href="#">Link 2</a></li>
-      <li><a href="#">Link 3</a></li>
-    </ul>
-  </div>
-  <div class="navbar-end items-center gap-4">
-    <div class="dropdown relative inline-flex md:hidden">
-      <button id="dropdown-default" type="button" class="dropdown-toggle btn btn-text btn-secondary btn-square" aria-haspopup="menu" aria-expanded="false" aria-label="Dropdown">
-        <span class="icon-[tabler--menu-2] dropdown-open:hidden size-5"></span>
-        <span class="icon-[tabler--x] dropdown-open:block hidden size-5"></span>
-      </button>
-      <ul class="dropdown-menu dropdown-open:opacity-100 hidden min-w-60" role="menu" aria-orientation="vertical" aria-labelledby="dropdown-default">
-        <li><a class="dropdown-item" href="#">Link 1</a></li>
-        <li><a class="dropdown-item" href="#">Link 2</a></li>
-        <li><a class="dropdown-item" href="#">Link 3</a></li>
-      </ul>
+<header class="border-b border-base-300 bg-base-100">
+  <nav class="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-2" aria-label="<%= t('navigation.primary') %>">
+    <div class="flex flex-1 items-center gap-2">
+      <%= link_to 'MedieNote', root_path, class: 'text-xl font-bold no-underline' %>
+
+      <% if user_signed_in? %>
+        <ul class="menu menu-horizontal flex-wrap gap-1">
+          <li><%= link_to t('.round'), daily_records_path %></li>
+          <li><%= link_to t('.residents'), residents_path %></li>
+          <% if can? :read, Audited::Audit %>
+            <li><%= link_to t('.audits'), audits_path %></li>
+          <% end %>
+          <% if can? :manage, User %>
+            <li><%= link_to t('.accounts'), admin_users_path %></li>
+          <% end %>
+        </ul>
+      <% end %>
     </div>
-    <a class="btn max-md:btn-square btn-primary" href="#">
-      <span class="max-md:hidden">Get started</span>
-      <span class="icon-[tabler--arrow-right] rtl:rotate-180"></span>
-    </a>
-  </div>
-</nav>
+
+    <div class="flex items-center gap-2">
+      <% if user_signed_in? %>
+        <span class="hidden text-sm md:inline"><%= current_user.email %></span>
+        <%= button_to t('.sign_out'), destroy_user_session_path, method: :delete, class: 'btn btn-secondary' %>
+      <% else %>
+        <%= link_to t('.sign_in'), new_user_session_path, class: 'btn btn-primary' %>
+      <% end %>
+    </div>
+  </nav>
+</header>
