@@ -1,6 +1,5 @@
 module Residents
-  class PhotosController < ApplicationController
-    before_action :authenticate_user!
+  class PhotosController < AuthenticatedController
     before_action :set_resident
 
     def show

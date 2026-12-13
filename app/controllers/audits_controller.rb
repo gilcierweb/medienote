@@ -1,7 +1,5 @@
-class AuditsController < ApplicationController
+class AuditsController < AuthenticatedController
   include Pagy::Method
-
-  before_action :authenticate_user!
 
   def index
     authorize! :read, Audited::Audit

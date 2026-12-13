@@ -1,7 +1,5 @@
 module Reports
-  class ResidentMonthlyController < ApplicationController
-    before_action :authenticate_user!
-
+  class ResidentMonthlyController < AuthenticatedController
     def show
       @resident = Resident.find_by!(public_uuid: params[:resident_id])
       authorize! :read, @resident

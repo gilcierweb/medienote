@@ -1,18 +1,12 @@
-<header class="border-b border-base-300 bg-base-100">
+<header class="border-base-300 bg-base-100 border-b">
   <nav class="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-2" aria-label="<%= t('navigation.primary') %>">
     <div class="flex flex-1 items-center gap-2">
       <%= link_to 'MedieNote', root_path, class: 'text-xl font-bold no-underline' %>
 
       <% if user_signed_in? %>
         <ul class="menu menu-horizontal flex-wrap gap-1">
-          <li><%= link_to t('.round'), daily_records_path %></li>
-          <li><%= link_to t('.residents'), residents_path %></li>
-          <li><%= link_to t('.devices'), devices_path %></li>
-          <% if can? :read, Audited::Audit %>
-            <li><%= link_to t('.audits'), audits_path %></li>
-          <% end %>
-          <% if can? :manage, User %>
-            <li><%= link_to t('.accounts'), admin_users_path %></li>
+          <% navigation_items.each do |item| %>
+            <li><%= link_to item[:label], item[:path] %></li>
           <% end %>
         </ul>
       <% end %>
@@ -20,22 +14,11 @@
 
     <div class="flex items-center gap-2">
       <% if user_signed_in? %>
-        <div data-controller="connectivity" class="flex items-center gap-1 text-sm" aria-live="polite">
-          <span data-connectivity-target="online" class="hidden items-center gap-1 text-success">
-            <span class="icon-[tabler--wifi] size-4"></span><%= t('.online') %>
-          </span>
-          <span data-connectivity-target="offline" class="hidden items-center gap-1 text-warning">
-            <span class="icon-[tabler--wifi-off] size-4"></span><%= t('.offline') %>
-          </span>
-        </div>
+        <%= render 'layouts/partials/connectivity' %>
         <span class="hidden text-sm md:inline"><%= current_user.email %></span>
-        <%= button_to t('.sign_out'), destroy_user_session_path, method: :delete, class: 'btn btn-secondary',
-                      data: { controller: 'offline-queue',
-                              action: 'offline-queue#logout',
-                              'offline-queue-user-id-value': current_user.id,
-                              'offline-queue-texts-value': t('offline.texts').to_json } %>
+        <%= render 'layouts/partials/sign_out' %>
       <% else %>
-        <%= link_to t('.sign_in'), new_user_session_path, class: 'btn btn-primary' %>
+        <%= link_to t('navigation.sign_in'), new_user_session_path, class: 'btn btn-primary' %>
       <% end %>
     </div>
   </nav>

@@ -1,7 +1,6 @@
-class ResidentsController < ApplicationController
+class ResidentsController < AuthenticatedController
   include Pagy::Method
 
-  before_action :authenticate_user!
   before_action :set_resident, only: %i[show edit update]
 
   def index

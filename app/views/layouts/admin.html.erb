@@ -1,44 +1,24 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-  <title><%= content_for(:title) || "App Medienote" %></title>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="application-name" content="App Medienote">
-  <meta name="mobile-web-app-capable" content="yes">
-  <%= csrf_meta_tags %>
-  <%= csp_meta_tag %>
+<%= render "layouts/partials/head" %>
+<body class="bg-base-200 flex min-h-screen flex-col">
+  <%= render "layouts/partials/skip_link" %>
 
-  <%= yield :head %>
-
-  <%# Enable PWA manifest for installable apps %>
-  <link rel="manifest" href="<%= pwa_manifest_path(format: :json) %>">
-
-  <link rel="icon" href="/icon.png" type="image/png">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/icon.png">
-
-  <%# Includes all stylesheet files in app/assets/stylesheets %>
-  <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-  <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
-</head>
-
-<body class="min-h-screen flex flex-col bg-base-200/20">
-
-<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-base-100 focus:p-3">
-  <%= t('navigation.skip_to_content') %>
-</a>
-
-<%= render partial: 'layouts/partials/navbar' %>
-<% if user_signed_in? %>
-  <%= render partial: 'layouts/partials/offline_status' %>
-<% end %>
-
-<main id="main-content" class="flex-1">
-  <div class="container mx-auto px-4">
-    <%= render partial: 'layouts/partials/flash' %>
-    <%= yield %>
+  <div class="bg-base-100 border-base-content/20 sticky top-0 z-50 flex border-b lg:ps-75">
+    <%= render "layouts/partials/admin_header" %>
   </div>
-</main>
+
+  <%= render "layouts/partials/admin_sidebar" %>
+
+  <div class="flex grow flex-col lg:ps-75">
+    <div class="mx-auto w-full max-w-7xl px-6 pt-4">
+      <%= render "layouts/partials/offline_status" if user_signed_in? %>
+    </div>
+    <main id="main-content" class="mx-auto w-full max-w-7xl flex-1 space-y-6 p-6">
+      <%= render "layouts/partials/flash" %>
+      <%= yield %>
+    </main>
+    <%= render "layouts/partials/footer" %>
+  </div>
 </body>
 </html>

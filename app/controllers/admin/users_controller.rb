@@ -1,6 +1,5 @@
 module Admin
-  class UsersController < ApplicationController
-    before_action :authenticate_user!
+  class UsersController < AuthenticatedController
     before_action :authorize_account_management
     before_action :set_user, only: %i[show edit update]
 

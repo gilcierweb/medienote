@@ -1,5 +1,3 @@
-class DashboardController < ApplicationController
-  before_action :authenticate_user!
-
+class DashboardController < AuthenticatedController
   def index; end
 end

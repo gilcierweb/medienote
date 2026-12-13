@@ -1,0 +1,9 @@
+<li>
+  <% active = navigation_active?(item[:path]) %>
+  <%= link_to item[:path],
+              class: "inline-flex w-full items-center gap-2 px-2 #{'menu-active' if active}",
+              aria: { current: (active ? "page" : nil) } do %>
+    <span class="<%= item[:icon] %> size-4.5" aria-hidden="true"></span>
+    <span class="grow"><%= item[:label] %></span>
+  <% end %>
+</li>

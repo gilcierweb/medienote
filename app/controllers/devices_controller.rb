@@ -1,5 +1,4 @@
-class DevicesController < ApplicationController
-  before_action :authenticate_user!
+class DevicesController < AuthenticatedController
   before_action :set_device, only: :destroy
 
   def index

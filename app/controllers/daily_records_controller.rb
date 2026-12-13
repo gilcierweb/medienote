@@ -1,5 +1,4 @@
-class DailyRecordsController < ApplicationController
-  before_action :authenticate_user!
+class DailyRecordsController < AuthenticatedController
   before_action :set_daily_record, only: %i[show edit update]
 
   def index

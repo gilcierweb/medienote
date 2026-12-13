@@ -1,16 +1,24 @@
 pt-BR:
   navigation:
     primary: Navegação principal
+    header: Navegação do topo
+    sidebar: Menu lateral
     skip_to_content: Ir para o conteúdo
+    dashboard: Painel
+    round: Ronda
+    residents: Residentes
+    devices: Dispositivos
+    audits: Auditoria
+    accounts: Contas
+    administration: Administração
+    open_menu: Abrir menu
+    close_menu: Fechar menu
+    profile: Menu do perfil
+    sign_in: Entrar
+    sign_out: Sair
+    online: Conectado
+    offline: Sem conexão
   layouts:
-    partials:
-      navbar:
-        round: Ronda
-        residents: Residentes
-        audits: Auditoria
-        accounts: Contas
-        devices: Dispositivos
-        sign_in: Entrar
-        sign_out: Sair
-        online: Conectado
-        offline: Sem conexão
+    footer:
+      copyright: "© %{year} MedieNote"
+      system: Registro digital de cuidados

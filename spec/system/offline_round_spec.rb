@@ -10,7 +10,7 @@ RSpec.describe 'Offline round', type: :feature, js: true do
     fill_in 'Email', with: user.email
     fill_in 'Senha', with: 'password123'
     click_button 'Entrar'
-    expect(page).to have_button('Sair')
+    expect(page).to have_css('#profile-dropdown')
   end
 
   after do
@@ -104,6 +104,7 @@ RSpec.describe 'Offline round', type: :feature, js: true do
     click_button 'Habilitar este dispositivo'
     expect(page).to have_content('Dispositivo habilitado')
 
+    find('#profile-dropdown').click
     click_button 'Sair'
 
     expect(page).to have_link('Entrar')

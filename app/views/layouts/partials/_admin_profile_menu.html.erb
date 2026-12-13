@@ -1,0 +1,26 @@
+<div class="dropdown relative inline-flex [--offset:21]">
+  <button id="profile-dropdown" type="button" class="dropdown-toggle avatar avatar-placeholder" aria-haspopup="menu" aria-expanded="false" aria-label="<%= t('navigation.profile') %>">
+    <span class="bg-primary/20 text-primary flex size-9.5 items-center justify-center rounded-full font-semibold">
+      <%= user_initials(current_user) %>
+    </span>
+  </button>
+  <ul class="dropdown-menu dropdown-open:opacity-100 hidden w-72" role="menu" aria-orientation="vertical" aria-labelledby="profile-dropdown">
+    <li class="dropdown-header mb-1 gap-3 px-4 pt-4 pb-2">
+      <div class="avatar avatar-placeholder">
+        <div class="bg-primary/20 text-primary flex size-10 items-center justify-center rounded-full font-semibold">
+          <%= user_initials(current_user) %>
+        </div>
+      </div>
+      <div>
+        <h6 class="text-base-content mb-0.5 font-semibold"><%= current_user.profile&.full_name.presence || current_user.email %></h6>
+        <p class="text-base-content/80 text-sm"><%= current_user.email %></p>
+        <p class="text-base-content/60 text-xs uppercase"><%= role_names(current_user) %></p>
+      </div>
+    </li>
+    <li class="px-2 pb-2">
+      <%= render "layouts/partials/sign_out",
+                 button_class: "btn btn-text btn-error btn-block h-11 justify-start px-3 font-normal",
+                 form_class: "w-full" %>
+    </li>
+  </ul>
+</div>

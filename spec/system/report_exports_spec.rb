@@ -13,7 +13,7 @@ RSpec.describe 'Report exports', type: :feature, js: true do
     fill_in 'Email', with: manager.email
     fill_in 'Senha', with: 'password123'
     click_button 'Entrar'
-    expect(page).to have_button('Sair')
+    expect(page).to have_css('#profile-dropdown')
   end
 
   it 'requests the PDF, polls the state and offers the authorized download' do

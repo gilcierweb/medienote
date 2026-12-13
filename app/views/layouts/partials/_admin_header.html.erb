@@ -1,0 +1,21 @@
+<header class="w-full">
+  <div class="mx-auto w-full max-w-7xl">
+    <nav class="navbar gap-2 py-2" aria-label="<%= t('navigation.header') %>">
+      <div class="navbar-start items-center gap-2">
+        <button type="button" class="btn btn-soft btn-square btn-sm lg:hidden" aria-haspopup="dialog" aria-expanded="false" aria-controls="layout-sidebar" data-overlay="#layout-sidebar" aria-label="<%= t('navigation.open_menu') %>">
+          <span class="icon-[tabler--menu-2] size-4.5" aria-hidden="true"></span>
+        </button>
+
+        <%= link_to dashboard_path, class: "flex items-center gap-2 no-underline lg:hidden" do %>
+          <span class="text-primary icon-[tabler--heart-handshake] size-6" aria-hidden="true"></span>
+          <span class="text-lg font-bold">MedieNote</span>
+        <% end %>
+      </div>
+
+      <div class="navbar-end items-center gap-4">
+        <%= render "layouts/partials/connectivity" %>
+        <%= render "layouts/partials/admin_profile_menu" %>
+      </div>
+    </nav>
+  </div>
+</header>

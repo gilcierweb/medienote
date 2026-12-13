@@ -1,5 +1,4 @@
-class ReportExportsController < ApplicationController
-  before_action :authenticate_user!
+class ReportExportsController < AuthenticatedController
   before_action :set_report_export, only: :show
 
   def create
