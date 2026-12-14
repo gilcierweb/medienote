@@ -25,5 +25,7 @@ pt-BR:
     footer:
       copyright: "© %{year} MedieNote"
       system: Registro digital de cuidados
+    dpo_contact:
+      label: "Encarregado (DPO):"
   toasts:
     close: Fechar

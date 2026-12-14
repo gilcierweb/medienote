@@ -1,0 +1,6 @@
+<% if dpo_email %>
+  <p class="text-base-content/80 text-sm">
+    <%= t('layouts.dpo_contact.label') %>
+    <%= mail_to dpo_email, dpo_email, class: 'link' %>
+  </p>
+<% end %>
