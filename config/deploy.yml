@@ -40,7 +40,12 @@ registry:
 env:
   secret:
     - RAILS_MASTER_KEY
+    - ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY
+    - ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY
+    - ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT
   # clear:
+  #   # Public DPO contact shown on the home and privacy pages.
+  #   DPO_EMAIL: dpo@example.com
   #   # Set number of cores available to the application on each server (default: 1).
   #   WEB_CONCURRENCY: auto
 
