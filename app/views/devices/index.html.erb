@@ -11,6 +11,7 @@
       <span class="icon-[tabler--device-mobile-plus] size-5"></span>
       <%= t('.enable') %>
     </button>
+    <p class="text-base-content/80 text-xs"><%= t('.enable_hint') %></p>
     <p data-offline-queue-target="status" role="status" aria-live="polite" class="text-sm"></p>
   </div>
 </div>
@@ -47,7 +48,8 @@
               </td>
               <td class="text-end">
                 <% unless device.revoked? %>
-                  <%= button_to device_path(device), method: :delete, class: 'btn btn-text btn-error btn-sm' do %>
+                  <%= button_to device_path(device), method: :delete, class: 'btn btn-text btn-error btn-sm',
+                                form: { data: { turbo_confirm: t('.confirm_revoke') } } do %>
                     <span class="icon-[tabler--trash] size-4"></span>
                     <%= t('.revoke') %>
                   <% end %>

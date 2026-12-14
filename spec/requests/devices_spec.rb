@@ -36,6 +36,15 @@ RSpec.describe 'Devices', type: :request do
 
       expect(response.body).to include(other_device.device_id)
     end
+
+    it 'confirms before revoking a device' do
+      create(:device, user: user)
+      sign_in user
+
+      get devices_path
+
+      expect(response.body).to include('data-turbo-confirm')
+    end
   end
 
   describe 'POST /devices' do
