@@ -60,6 +60,7 @@ class MedicationPrescription < ApplicationRecord
   validates :source_document, length: { maximum: 255 }, allow_blank: true
   validates :notes, length: { maximum: 10_000 }, allow_blank: true
   validates :discontinued_reason, presence: true, if: :discontinued_at?
+  validates :discontinued_by, presence: true, if: :discontinued_at?
   validate :ends_on_after_starts_on
   validate :schedules_required_unless_as_needed
 

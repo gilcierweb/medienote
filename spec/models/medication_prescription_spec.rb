@@ -116,4 +116,12 @@ RSpec.describe MedicationPrescription, type: :model do
     expect(prescription).not_to be_valid
     expect(prescription.errors[:discontinued_reason]).to be_present
   end
+
+  it 'requires who discontinued it' do
+    prescription.discontinued_at = Time.current
+    prescription.discontinued_reason = 'Suspensa pela enfermagem'
+
+    expect(prescription).not_to be_valid
+    expect(prescription.errors[:discontinued_by]).to be_present
+  end
 end
