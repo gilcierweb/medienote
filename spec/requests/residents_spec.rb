@@ -212,6 +212,12 @@ RSpec.describe 'Residents', type: :request do
       expect(response.body).not_to include('DESCRICAO-NAO-MOSTRAR')
     end
 
+    it 'renders translated labels instead of raw translation hashes' do
+      get resident_path(resident)
+
+      expect(response.body).not_to include('{title:')
+    end
+
     it 'hides the allergies block from roles that cannot read allergies' do
       create(:resident_allergy, resident: resident, substance: 'Dipirona')
       sign_in create(:user, :caregiver)

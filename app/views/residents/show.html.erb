@@ -45,7 +45,7 @@
                     class: 'dropdown-item' %>
       </li>
       <% if can?(:read, MedicationPrescription) %>
-        <li><%= link_to t('.medications'), resident_medication_prescriptions_path(@resident), class: 'dropdown-item' %></li>
+        <li><%= link_to t('.all_medications'), resident_medication_prescriptions_path(@resident), class: 'dropdown-item' %></li>
       <% end %>
       <% if can?(:read, DataSubjectRequest) %>
         <li><%= link_to t('.privacy'), resident_data_subject_requests_path(@resident), class: 'dropdown-item' %></li>
