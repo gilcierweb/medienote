@@ -32,4 +32,13 @@ module ApplicationHelper
   def dpo_email
     ENV["DPO_EMAIL"].presence
   end
+
+  # Translated model name with a readable fallback for models without locale.
+  def translated_model_name(model)
+    klass = model.is_a?(String) ? model.safe_constantize : model
+    return model.to_s if klass.nil?
+
+    klass = klass.class unless klass.is_a?(Class)
+    t("activerecord.models.#{klass.model_name.i18n_key}", default: klass.name.underscore.humanize)
+  end
 end

@@ -11,7 +11,7 @@
       <div>
         <%= form.label :resource, t('.resource'), class: 'label-text' %>
         <%= form.select :resource,
-                        Audited.audit_class.audited_class_names.sort,
+                        Audited.audit_class.audited_class_names.sort.map { |name| [ translated_model_name(name), name ] },
                         { include_blank: t('.all_resources'), selected: params[:resource] },
                         class: 'select w-full' %>
       </div>
@@ -58,7 +58,7 @@
               <tr>
                 <td class="whitespace-nowrap"><%= l(audit.created_at, format: :default) %></td>
                 <td><%= audit.user&.email %></td>
-                <td><%= audit.auditable_type %></td>
+                <td><%= translated_model_name(audit.auditable_type) %></td>
                 <td>
                   <span class="badge badge-soft rounded-field <%= audit_action_badge_class(audit) %>">
                     <%= audit_action_label(audit) %>

@@ -1,6 +1,8 @@
 ---
 pt-BR:
   activerecord:
+    models:
+      daily_record: Ronda
     attributes:
       daily_record:
         recorded_on: Data do registro

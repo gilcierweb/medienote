@@ -8,6 +8,13 @@ pt-BR:
       resource: Recurso
       action: Ação
       ip_address: IP
+      all_users: Todos os usuários
+      all_resources: Todos os recursos
+      from: De
+      to: Até
+      filter: Filtrar
+      clear: Limpar filtros
+      export: Exportar CSV
       empty: Nenhum acesso registrado.
       actions:
         view: Visualização

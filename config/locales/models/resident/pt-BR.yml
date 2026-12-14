@@ -1,6 +1,8 @@
 ---
 pt-BR:
   activerecord:
+    models:
+      resident: Residente
     attributes:
       resident:
         full_name: Nome completo

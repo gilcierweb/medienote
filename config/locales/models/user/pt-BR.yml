@@ -1,6 +1,9 @@
 ---
 pt-BR:
   activerecord:
+    models:
+      user: Usuário
+      profile: Perfil
     attributes:
       user:
         email: Email

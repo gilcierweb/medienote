@@ -1,20 +1,56 @@
 <% breadcrumb :access_logs %>
 <div class="my-6 flex flex-wrap items-center justify-between gap-3">
   <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
+
+  <%= link_to t('.export'), access_logs_path(request.query_parameters.merge(format: :csv)),
+              class: 'btn btn-soft btn-secondary btn-sm', data: { turbo: false } %>
 </div>
 
 <div class="rounded-box shadow-base-300/10 bg-base-100 w-full shadow-md">
+  <div class="p-4">
+    <%= form_with url: access_logs_path, method: :get, class: 'grid gap-3 sm:grid-cols-2 xl:grid-cols-5 xl:items-end' do |form| %>
+      <div>
+        <%= form.label :user_id, t('.user'), class: 'label-text' %>
+        <%= form.select :user_id, @users.map { |user| [ user.email, user.id ] },
+                        { include_blank: t('.all_users'), selected: params[:user_id] }, class: 'select w-full' %>
+      </div>
+
+      <div>
+        <%= form.label :resource_type, t('.resource'), class: 'label-text' %>
+        <%= form.select :resource_type, @resource_types.map { |type| [ translated_model_name(type), type ] },
+                        { include_blank: t('.all_resources'), selected: params[:resource_type] }, class: 'select w-full' %>
+      </div>
+
+      <div>
+        <%= form.label :from, t('.from'), class: 'label-text' %>
+        <%= form.date_field :from, value: params[:from], class: 'input w-full' %>
+      </div>
+
+      <div>
+        <%= form.label :to, t('.to'), class: 'label-text' %>
+        <%= form.date_field :to, value: params[:to], class: 'input w-full' %>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <%= form.submit t('.filter'), class: 'btn btn-soft btn-secondary' %>
+        <% if params.slice(:user_id, :resource_type, :from, :to).values.any?(&:present?) %>
+          <%= link_to t('.clear'), access_logs_path, class: 'btn btn-text' %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
   <% if @access_logs.any? %>
     <div class="overflow-x-auto">
       <table class="table">
         <caption class="sr-only"><%= t('.title') %></caption>
         <thead>
           <tr>
-            <th scope="col" scope="col"><%= t('.created_at') %></th>
-            <th scope="col" scope="col"><%= t('.user') %></th>
-            <th scope="col" scope="col"><%= t('.resource') %></th>
-            <th scope="col" scope="col"><%= t('.action') %></th>
-            <th scope="col" scope="col"><%= t('.ip_address') %></th>
+            <th scope="col"><%= t('.created_at') %></th>
+            <th scope="col"><%= t('.user') %></th>
+            <th scope="col"><%= t('.resource') %></th>
+            <th scope="col"><%= t('.action') %></th>
+            <th scope="col"><%= t('.ip_address') %></th>
           </tr>
         </thead>
         <tbody>
@@ -22,13 +58,7 @@
             <tr>
               <td class="whitespace-nowrap"><%= l(access_log.created_at, format: :default) %></td>
               <td><%= access_log.user.email %></td>
-              <td>
-                <% if access_log.resource %>
-                  <%= access_log.resource.model_name.human %> #<%= access_log.resource_id %>
-                <% else %>
-                  <%= access_log.resource_type %> #<%= access_log.resource_id %>
-                <% end %>
-              </td>
+              <td><%= access_log_resource(access_log) %></td>
               <td>
                 <span class="badge badge-soft rounded-field <%= access_log.action == 'download' ? 'badge-warning' : 'badge-info' %>">
                   <%= t(".actions.#{access_log.action}") %>
