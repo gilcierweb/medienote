@@ -5,6 +5,7 @@ RSpec.describe 'Offline round', type: :feature, js: true do
 
   before do
     visit new_user_session_path
+    clear_service_workers
     clear_offline_databases
 
     fill_in 'Email', with: user.email
@@ -19,6 +20,8 @@ RSpec.describe 'Offline round', type: :feature, js: true do
     end
   end
 
+  # The PWA service worker survives Capybara's cookie reset and can claim the
+  # page mid-interaction; drop it and its cache between examples.
   def clear_offline_databases
     evaluate_script(<<~JS)
       (async () => {
@@ -129,7 +132,7 @@ RSpec.describe 'Offline round', type: :feature, js: true do
     expect(page).to have_content('Dispositivo habilitado')
 
     visit devices_path
-    click_button 'Revogar'
+    accept_confirm { click_button 'Revogar' }
 
     expect(page).to have_content('Dispositivo revogado')
     wait_for_offline_cleanup

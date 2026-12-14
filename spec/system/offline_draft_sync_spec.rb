@@ -6,6 +6,7 @@ RSpec.describe 'Offline draft sync', type: :feature, js: true do
 
   before do
     visit new_user_session_path
+    clear_service_workers
     clear_offline_databases
     create(:shift, name: 'Manhã', position: 0)
 
