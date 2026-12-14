@@ -13,10 +13,11 @@
 #
 # Indexes
 #
-#  index_report_exports_on_requested_by_id        (requested_by_id)
-#  index_report_exports_on_resident_id            (resident_id)
-#  index_report_exports_on_resident_id_and_month  (resident_id,month)
-#  index_report_exports_on_status_and_created_at  (status,created_at)
+#  index_report_exports_active_on_resident_id_and_month  (resident_id,month) UNIQUE WHERE (status = ANY (ARRAY[0, 1]))
+#  index_report_exports_on_requested_by_id               (requested_by_id)
+#  index_report_exports_on_resident_id                   (resident_id)
+#  index_report_exports_on_resident_id_and_month         (resident_id,month)
+#  index_report_exports_on_status_and_created_at         (status,created_at)
 #
 # Foreign Keys
 #

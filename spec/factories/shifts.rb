@@ -13,7 +13,8 @@
 #
 # Indexes
 #
-#  index_shifts_on_name  (name) UNIQUE
+#  index_shifts_on_name      (name) UNIQUE
+#  index_shifts_on_position  (position) UNIQUE
 #
 FactoryBot.define do
   factory :shift do
