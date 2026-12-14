@@ -36,9 +36,11 @@
                   <% if allergy.reaction.present? %>· <%= allergy.reaction %><% end %>
                 </p>
               </div>
-              <%= button_to resident_allergy_path(@resident, allergy), method: :delete,
-                            class: 'btn btn-circle btn-text btn-sm text-error',
-                            form: { data: { turbo_confirm: t('.confirm_remove') } } do %>
+              <%= render_confirmation_dialog(
+                url: resident_allergy_path(@resident, allergy), method: :delete,
+                title: t('.remove_title'), message: t('.confirm_remove'),
+                confirm_label: t('.remove'),
+                trigger_class: 'btn btn-circle btn-text btn-sm text-error') do %>
                 <span class="icon-[tabler--trash] size-5"></span>
                 <span class="sr-only"><%= t('.remove') %></span>
               <% end %>

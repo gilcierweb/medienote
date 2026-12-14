@@ -49,8 +49,11 @@
               </td>
               <td class="text-end">
                 <% unless device.revoked? %>
-                  <%= button_to device_path(device), method: :delete, class: 'btn btn-text btn-error btn-sm',
-                                form: { data: { turbo_confirm: t('.confirm_revoke') } } do %>
+                  <%= render_confirmation_dialog(
+                    url: device_path(device), method: :delete,
+                    title: t('.revoke_title'), message: t('.confirm_revoke'),
+                    confirm_label: t('.revoke'),
+                    trigger_class: 'btn btn-text btn-error btn-sm') do %>
                     <span class="icon-[tabler--trash] size-4"></span>
                     <%= t('.revoke') %>
                   <% end %>

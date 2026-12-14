@@ -132,7 +132,8 @@ RSpec.describe 'Offline round', type: :feature, js: true do
     expect(page).to have_content('Dispositivo habilitado')
 
     visit devices_path
-    accept_confirm { click_button 'Revogar' }
+    click_button 'Revogar'
+    find('div[role="dialog"] button[type="submit"]').click
 
     expect(page).to have_content('Dispositivo revogado')
     wait_for_offline_cleanup

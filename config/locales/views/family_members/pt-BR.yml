@@ -12,6 +12,7 @@ pt-BR:
         revoked_at: "Revogado em %{date}"
         active: Ativo
         revoke: Revogar
+        revoke_title: Revogar acesso
         confirm_revoke: Revogar o acesso deste familiar?
         new_link: Autorizar familiar
         consent_missing: Este residente não tem consentimento ativo para comunicação com a família.

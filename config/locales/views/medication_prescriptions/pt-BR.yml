@@ -11,6 +11,7 @@ pt-BR:
         allergies_empty: Nenhuma alergia registrada.
         add_allergy: Adicionar alergia
         remove: Remover
+        remove_title: Remover alergia
         confirm_remove: Remover esta alergia?
         prescriptions: Prescrições
         prescriptions_empty: Nenhuma prescrição registrada.

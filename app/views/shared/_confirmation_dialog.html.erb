@@ -1,0 +1,18 @@
+<div id="<%= dialog_id %>" class="overlay modal overlay-open:opacity-100 overlay-open:duration-300 modal-middle hidden" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="<%= dialog_id %>-title">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="<%= dialog_id %>-title" class="modal-title"><%= title %></h3>
+      </div>
+      <div class="modal-body">
+        <p><%= message %></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="<%= cancel_class %>" data-overlay="#<%= dialog_id %>"><%= cancel_label %></button>
+        <%= button_to url, method: method, params: params, class: confirm_class do %>
+          <%= confirm_label %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

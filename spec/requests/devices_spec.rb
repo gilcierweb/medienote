@@ -43,7 +43,10 @@ RSpec.describe 'Devices', type: :request do
 
       get devices_path
 
-      expect(response.body).to include('data-turbo-confirm')
+      expect(response.body).not_to include('data-turbo-confirm')
+      expect(response.body).to include('aria-haspopup="dialog"')
+      expect(response.body).to include('data-overlay="#confirm-')
+      expect(response.body).to include('role="dialog"')
     end
   end
 

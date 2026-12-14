@@ -57,10 +57,12 @@
 
 <p><%= t('.unhappy') %></p>
 
-<%= button_to t('.cancel_account'),
-              registration_path(resource_name),
-              method: :delete,
-              class: 'btn btn-error btn-block',
-              data: { turbo_confirm: t('.cancel_confirm') } %>
+<%= render_confirmation_dialog(
+  url: registration_path(resource_name), method: :delete,
+  title: t('.cancel_title'), message: t('.cancel_confirm'),
+  confirm_label: t('.cancel_account'),
+  trigger_class: 'btn btn-error btn-block') do %>
+  <%= t('.cancel_account') %>
+<% end %>
 
 <%= link_to t('.back'), :back, class: 'link link-animated link-primary font-normal' %>

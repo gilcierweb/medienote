@@ -32,9 +32,11 @@
                 <span class="badge badge-soft badge-success rounded-field"><%= t('.active') %></span>
               </div>
 
-              <%= button_to revoke_resident_family_member_path(@resident, link), method: :patch,
-                            class: 'btn btn-circle btn-text btn-sm text-error',
-                            form: { data: { turbo_confirm: t('.confirm_revoke') } } do %>
+              <%= render_confirmation_dialog(
+                url: revoke_resident_family_member_path(@resident, link), method: :patch,
+                title: t('.revoke_title'), message: t('.confirm_revoke'),
+                confirm_label: t('.revoke'),
+                trigger_class: 'btn btn-circle btn-text btn-sm text-error') do %>
                 <span class="icon-[tabler--x] size-5"></span>
                 <span class="sr-only"><%= t('.revoke') %></span>
               <% end %>

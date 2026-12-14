@@ -14,6 +14,7 @@ pt-BR:
       expired: Expirado
       revoked: Revogado
       revoke: Revogar
+      revoke_title: Revogar dispositivo
       confirm_revoke: Revogar este dispositivo? A ronda offline neste navegador deixará de funcionar.
       none: Nenhum dispositivo habilitado.
     create:
