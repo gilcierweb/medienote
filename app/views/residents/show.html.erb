@@ -1,100 +1,226 @@
 <% breadcrumb :resident, @resident %>
-<div class="my-6 grid gap-6 xl:grid-cols-3">
-  <div class="card shadow-base-300/10 shadow-md">
-    <div class="card-body items-center gap-4 text-center">
-      <div class="avatar <%= 'avatar-placeholder' unless @resident.photo.attached? %>">
-        <div class="bg-base-200 rounded-field size-25">
-          <% if @resident.photo.attached? %>
-            <img src="<%= resident_photo_path(@resident) %>" alt="<%= t('.photo_alt', name: @resident.full_name) %>">
-          <% else %>
-            <span class="icon-[tabler--user] size-10"></span>
-          <% end %>
-        </div>
+<div class="my-6 flex flex-wrap items-start justify-between gap-4">
+  <div class="flex items-center gap-4">
+    <div class="avatar <%= 'avatar-placeholder' unless @resident.photo.attached? %>">
+      <div class="bg-base-200 rounded-field size-16">
+        <% if @resident.photo.attached? %>
+          <img src="<%= resident_photo_path(@resident) %>" alt="<%= t('.photo_alt', name: @resident.full_name) %>">
+        <% else %>
+          <span class="icon-[tabler--user] size-8" aria-hidden="true"></span>
+        <% end %>
       </div>
+    </div>
 
-      <div>
-        <h1 class="text-xl font-semibold"><%= @resident.full_name %></h1>
-        <p class="text-base-content/60">
-          <%= @resident.room_number.present? ? "#{t('.room_number')} #{@resident.room_number}" : t('.no_room') %>
-        </p>
+    <div>
+      <div class="flex flex-wrap items-center gap-2">
+        <h1 class="text-2xl font-semibold"><%= @resident.full_name %></h1>
+        <span class="badge badge-soft rounded-field <%= resident_status_badge_class(@resident) %>">
+          <%= t("residents.statuses.#{@resident.status}") %>
+        </span>
       </div>
+      <p class="text-base-content/80 text-sm">
+        <%= @resident.room_number.present? ? t('.room_number_label', number: @resident.room_number) : t('.no_room') %>
+        <% if @resident.birth_date %>
+          · <%= t('.birth_date') %> <%= l(@resident.birth_date, format: :default) %>
+        <% end %>
+        <% if @resident.admission_on %>
+          · <%= t('.admission_on') %> <%= l(@resident.admission_on, format: :default) %>
+        <% end %>
+      </p>
+    </div>
+  </div>
 
-      <span class="badge badge-soft rounded-field <%= resident_status_badge_class(@resident) %>">
-        <%= t("residents.statuses.#{@resident.status}") %>
-      </span>
-
-      <div class="flex flex-wrap justify-center gap-3">
-        <%= link_to t('.edit'), edit_resident_path(@resident), class: 'btn btn-primary' %>
+  <div class="dropdown relative inline-flex [--offset:8]">
+    <button id="resident-actions" type="button" class="btn btn-text btn-sm dropdown-toggle" aria-haspopup="menu" aria-expanded="false">
+      <%= t('.more_actions') %>
+      <span class="icon-[tabler--chevron-down] size-4" aria-hidden="true"></span>
+    </button>
+    <ul class="dropdown-menu dropdown-open:opacity-100 hidden min-w-56" role="menu" aria-orientation="vertical" aria-labelledby="resident-actions">
+      <% if can?(:update, @resident) %>
+        <li><%= link_to t('.edit'), edit_resident_path(@resident), class: 'dropdown-item' %></li>
+      <% end %>
+      <li>
         <%= link_to t('.monthly_history'),
                     resident_monthly_report_path(resident_id: @resident.public_uuid, month: Date.current.strftime('%Y-%m')),
-                    class: 'btn btn-soft btn-secondary' %>
-        <% if can?(:read, MedicationPrescription) %>
-          <%= link_to t('.medications'), resident_medication_prescriptions_path(@resident), class: 'btn btn-soft btn-accent' %>
+                    class: 'dropdown-item' %>
+      </li>
+      <% if can?(:read, MedicationPrescription) %>
+        <li><%= link_to t('.medications'), resident_medication_prescriptions_path(@resident), class: 'dropdown-item' %></li>
+      <% end %>
+      <% if can?(:read, DataSubjectRequest) %>
+        <li><%= link_to t('.privacy'), resident_data_subject_requests_path(@resident), class: 'dropdown-item' %></li>
+      <% end %>
+      <% if can?(:manage, FamilyMember) %>
+        <li><%= link_to t('.family'), resident_family_members_path(@resident), class: 'dropdown-item' %></li>
+      <% end %>
+      <li><%= link_to t('.back'), residents_path, class: 'dropdown-item' %></li>
+    </ul>
+  </div>
+</div>
+
+<div class="grid gap-6 xl:grid-cols-3">
+  <div class="flex flex-col gap-6 xl:col-span-2">
+    <% if @resident.active? %>
+      <div class="card shadow-base-300/10 shadow-md">
+        <div class="card-body flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-semibold"><%= t('.round.title') %></h2>
+            <p class="text-base-content/80 text-sm">
+              <% if @current_shift.nil? %>
+                <%= t('.round.no_shift') %>
+              <% elsif @today_record.nil? %>
+                <%= t('.round.pending', shift: @current_shift.name) %>
+              <% elsif @today_record.draft? %>
+                <%= t('.round.in_progress', shift: @current_shift.name) %>
+              <% else %>
+                <%= t('.round.completed', shift: @current_shift.name, time: l(@today_record.completed_at, format: :default)) %>
+              <% end %>
+            </p>
+          </div>
+
+          <div>
+            <% if @today_record&.draft? %>
+              <%= link_to t('.round.continue'), edit_daily_record_path(@today_record), class: 'btn btn-primary' %>
+            <% elsif @today_record %>
+              <%= link_to t('.round.open'), daily_record_path(@today_record), class: 'btn btn-soft btn-primary' %>
+            <% elsif @current_shift && can?(:create, DailyRecord) %>
+              <%= link_to t('.round.start'), new_daily_record_path(resident: @resident), class: 'btn btn-primary' %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="card shadow-base-300/10 shadow-md">
+      <div class="card-body gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="card-title text-lg"><%= t('.last_round.title') %></h2>
+          <% if @last_completed_record %>
+            <span class="text-base-content/80 text-sm">
+              <%= l(@last_completed_record.recorded_on, format: :default) %> · <%= @last_completed_record.shift.name %>
+            </span>
+          <% end %>
+        </div>
+
+        <% if @last_completed_record %>
+          <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <% %i[appetite_status hydration_status hygiene_status sleep_status mood_status elimination_status].each do |attribute| %>
+              <div class="border-base-content/20 rounded-box border px-3 py-2">
+                <p class="text-base-content/80 text-xs"><%= DailyRecord.human_attribute_name(attribute) %></p>
+                <p class="font-medium"><%= enum_label(@last_completed_record, attribute) %></p>
+              </div>
+            <% end %>
+            <% if @last_completed_record.diaper_count %>
+              <div class="border-base-content/20 rounded-box border px-3 py-2">
+                <p class="text-base-content/80 text-xs"><%= t('.last_round.diapers') %></p>
+                <p class="font-medium"><%= @last_completed_record.diaper_count %></p>
+              </div>
+            <% end %>
+          </div>
+          <%= link_to t('.last_round.open'), daily_record_path(@last_completed_record), class: 'btn btn-text btn-sm self-start' %>
+        <% else %>
+          <p class="text-base-content/80 text-sm"><%= t('.last_round.empty') %></p>
         <% end %>
-        <% if can?(:read, DataSubjectRequest) %>
-          <%= link_to t('.privacy'), resident_data_subject_requests_path(@resident), class: 'btn btn-soft btn-secondary' %>
+      </div>
+    </div>
+
+    <div class="card shadow-base-300/10 shadow-md">
+      <div class="card-body gap-4">
+        <h2 class="card-title text-lg">
+          <span class="icon-[tabler--alert-circle] size-5" aria-hidden="true"></span>
+          <%= t('.incidents.title') %>
+        </h2>
+
+        <% if @recent_incidents.any? %>
+          <ul class="flex flex-col gap-2">
+            <% @recent_incidents.each do |incident| %>
+              <li class="border-base-content/20 rounded-box flex flex-col gap-1 border px-3 py-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="badge badge-soft rounded-field <%= incident_severity_badge_class(incident) %>">
+                    <%= enum_label(incident, :severity) %>
+                  </span>
+                  <span class="text-base-content/80 text-xs"><%= l(incident.occurred_at, format: :default) %></span>
+                </div>
+                <%= link_to t('.incidents.open'), daily_record_path(incident.daily_record), class: 'link text-sm font-medium' %>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="text-base-content/80 text-sm"><%= t('.incidents.empty') %></p>
         <% end %>
-        <% if can?(:manage, FamilyMember) %>
-          <%= link_to t('.family'), resident_family_members_path(@resident), class: 'btn btn-soft btn-primary' %>
-        <% end %>
-        <%= link_to t('.back'), residents_path, class: 'btn btn-text' %>
       </div>
     </div>
   </div>
 
-  <div class="card shadow-base-300/10 shadow-md xl:col-span-2">
-    <div class="card-body gap-6">
-      <h2 class="card-title text-xl"><%= t('.details') %></h2>
+  <div class="flex flex-col gap-6">
+    <% if @active_allergies %>
+      <div class="card shadow-base-300/10 shadow-md">
+        <div class="card-body gap-3">
+          <h2 class="card-title text-lg">
+            <span class="icon-[tabler--alert-triangle] text-warning size-5" aria-hidden="true"></span>
+            <%= t('.allergies.title') %>
+          </h2>
 
-      <dl class="grid gap-4 sm:grid-cols-2">
-        <div class="border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3">
-          <div class="avatar avatar-placeholder">
-            <div class="text-success bg-success/20 rounded-field size-11.5">
-              <span class="icon-[tabler--heartbeat] size-6.5"></span>
-            </div>
-          </div>
-          <div class="flex flex-col">
-            <dt class="text-base-content/50 text-sm font-medium"><%= t('.status') %></dt>
-            <dd class="text-base-content text-lg font-semibold"><%= t("residents.statuses.#{@resident.status}") %></dd>
-          </div>
+          <% if @active_allergies.any? %>
+            <ul class="flex flex-col gap-2">
+              <% @active_allergies.each do |allergy| %>
+                <li class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-medium"><%= allergy.substance %></span>
+                  <span class="badge badge-soft rounded-field <%= allergy_severity_badge_class(allergy) %>">
+                    <%= enum_label(allergy, :severity) %>
+                  </span>
+                </li>
+              <% end %>
+            </ul>
+          <% else %>
+            <p class="text-base-content/80 text-sm"><%= t('.allergies.empty') %></p>
+          <% end %>
         </div>
+      </div>
+    <% end %>
 
-        <div class="border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3">
-          <div class="avatar avatar-placeholder">
-            <div class="text-primary bg-primary/20 rounded-field size-11.5">
-              <span class="icon-[tabler--calendar-event] size-6.5"></span>
-            </div>
-          </div>
-          <div class="flex flex-col">
-            <dt class="text-base-content/50 text-sm font-medium"><%= t('.birth_date') %></dt>
-            <dd class="text-base-content text-lg font-semibold"><%= l(@resident.birth_date, format: :default) if @resident.birth_date %></dd>
-          </div>
-        </div>
+    <% if @active_prescriptions %>
+      <div class="card shadow-base-300/10 shadow-md">
+        <div class="card-body gap-3">
+          <h2 class="card-title text-lg">
+            <span class="icon-[tabler--pill] size-5" aria-hidden="true"></span>
+            <%= t('.medications.title') %>
+          </h2>
 
-        <div class="border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3">
-          <div class="avatar avatar-placeholder">
-            <div class="text-warning bg-warning/20 rounded-field size-11.5">
-              <span class="icon-[tabler--calendar-plus] size-6.5"></span>
-            </div>
-          </div>
-          <div class="flex flex-col">
-            <dt class="text-base-content/50 text-sm font-medium"><%= t('.admission_on') %></dt>
-            <dd class="text-base-content text-lg font-semibold"><%= l(@resident.admission_on, format: :default) if @resident.admission_on %></dd>
-          </div>
-        </div>
+          <% if @medication_agenda.next_dose %>
+            <% time, prescription = @medication_agenda.next_dose %>
+            <p class="text-sm">
+              <%= t('.medications.next_dose', time: l(time, format: :default)) %>
+              <span class="font-medium"><%= prescription.name %></span>
+            </p>
+          <% else %>
+            <p class="text-base-content/80 text-sm"><%= t('.medications.no_next_dose') %></p>
+          <% end %>
 
-        <div class="border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3">
-          <div class="avatar avatar-placeholder">
-            <div class="text-accent bg-accent/20 rounded-field size-11.5">
-              <span class="icon-[tabler--door] size-6.5"></span>
-            </div>
-          </div>
-          <div class="flex flex-col">
-            <dt class="text-base-content/50 text-sm font-medium"><%= t('.room_number') %></dt>
-            <dd class="text-base-content text-lg font-semibold"><%= @resident.room_number.presence || t('.no_room') %></dd>
-          </div>
+          <% if @medication_agenda.overdue_count.positive? %>
+            <p class="badge badge-soft badge-warning rounded-field">
+              <%= t('.medications.overdue', count: @medication_agenda.overdue_count) %>
+            </p>
+          <% end %>
+
+          <% if @active_prescriptions.any? %>
+            <ul class="flex flex-col gap-1">
+              <% @active_prescriptions.first(5).each do |prescription| %>
+                <li class="flex flex-wrap items-center justify-between gap-2 text-sm">
+                  <span class="font-medium"><%= prescription.name %></span>
+                  <span class="text-base-content/80"><%= prescription.dose %></span>
+                </li>
+              <% end %>
+            </ul>
+            <% if @active_prescriptions.size > 5 %>
+              <p class="text-base-content/80 text-sm"><%= t('.medications.and_more', count: @active_prescriptions.size - 5) %></p>
+            <% end %>
+            <%= link_to t('.medications.open'), resident_medication_prescriptions_path(@resident), class: 'btn btn-text btn-sm self-start' %>
+          <% else %>
+            <p class="text-base-content/80 text-sm"><%= t('.medications.empty') %></p>
+          <% end %>
         </div>
-      </dl>
-    </div>
+      </div>
+    <% end %>
   </div>
 </div>

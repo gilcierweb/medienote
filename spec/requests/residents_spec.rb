@@ -140,6 +140,88 @@ RSpec.describe 'Residents', type: :request do
     end
   end
 
+  describe 'resident cockpit' do
+    let(:resident) { create(:resident) }
+    let(:shift) { create(:shift) }
+
+    before do
+      shift
+      sign_in nurse
+      travel_to Time.zone.parse('2026-12-13 10:00')
+    end
+
+    after { travel_back }
+
+    it 'offers starting the round when the current shift has no record' do
+      get resident_path(resident)
+
+      expect(response.body).to include('Iniciar ronda')
+      expect(response.body).to include(new_daily_record_path(resident: resident))
+    end
+
+    it 'offers continuing a draft round' do
+      record = create(:daily_record, resident: resident, shift: shift, author: nurse)
+
+      get resident_path(resident)
+
+      expect(response.body).to include('Continuar ronda')
+      expect(response.body).to include(edit_daily_record_path(record))
+    end
+
+    it 'shows the round as completed' do
+      create(:daily_record, :completed, resident: resident, shift: shift, author: nurse)
+
+      get resident_path(resident)
+
+      expect(response.body).to include('concluída em')
+      expect(response.body).not_to include('Iniciar ronda')
+    end
+
+    it 'does not offer a round for an inactive resident' do
+      resident.update!(status: :inactive)
+
+      get resident_path(resident)
+
+      expect(response.body).not_to include('Iniciar ronda')
+      expect(response.body).to include('Inativo')
+    end
+
+    it 'summarizes the last completed round without clinical notes' do
+      create(:daily_record, :completed, resident: resident, shift: shift, author: nurse,
+                                        recorded_on: Date.current - 1, appetite_status: :good,
+                                        general_notes: 'NOTA-SENSIVEL')
+
+      get resident_path(resident)
+
+      expect(response.body).to include('Bom')
+      expect(response.body).not_to include('NOTA-SENSIVEL')
+    end
+
+    it 'lists allergies, active medications and recent incidents without their text' do
+      create(:resident_allergy, resident: resident, substance: 'Dipirona', severity: :severe)
+      create(:medication_prescription, resident: resident, name: 'Losartana Ativa')
+      record = create(:daily_record, resident: resident, shift: shift, author: nurse)
+      create(:daily_record_incident, daily_record: record, severity: :medium,
+                                     description: 'DESCRICAO-NAO-MOSTRAR')
+
+      get resident_path(resident)
+
+      expect(response.body).to include('Dipirona')
+      expect(response.body).to include('Losartana Ativa')
+      expect(response.body).to include('Média')
+      expect(response.body).not_to include('DESCRICAO-NAO-MOSTRAR')
+    end
+
+    it 'hides the allergies block from roles that cannot read allergies' do
+      create(:resident_allergy, resident: resident, substance: 'Dipirona')
+      sign_in create(:user, :caregiver)
+
+      get resident_path(resident)
+
+      expect(response.body).not_to include('Dipirona')
+    end
+  end
+
   describe 'POST /residents' do
     it 'creates a resident as manager' do
       sign_in manager

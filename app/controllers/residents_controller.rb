@@ -11,6 +11,19 @@ class ResidentsController < AuthenticatedController
   def show
     authorize! :read, @resident
     log_access(@resident, "view")
+
+    @current_shift = current_shift
+    @today_record = @current_shift && DailyRecord.find_by(resident: @resident, recorded_on: Date.current, shift: @current_shift)
+    @last_completed_record = @resident.daily_records.completed.includes(:shift)
+                                    .order(recorded_on: :desc, completed_at: :desc).first
+    @recent_incidents = DailyRecordIncident.joins(:daily_record)
+                                           .where(daily_records: { resident_id: @resident.id })
+                                           .order(occurred_at: :desc).limit(3)
+    @active_allergies = @resident.allergies.order(:substance).to_a if can?(:read, ResidentAllergy)
+    if can?(:read, MedicationPrescription)
+      @active_prescriptions = @resident.medication_prescriptions.active.includes(:schedules).order(:name).to_a
+      @medication_agenda = MedicationAgenda.new(@resident)
+    end
   end
 
   def new

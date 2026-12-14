@@ -21,19 +21,49 @@ pt-BR:
       empty: Nenhum residente encontrado.
       showing: 'Exibindo %{from}-%{to} de %{count} residentes'
     show:
-      status: Situação
-      birth_date: Data de nascimento
-      admission_on: Data de admissão
-      room_number: Quarto
-      no_room: Sem quarto
-      details: Dados do residente
       photo_alt: Foto de %{name}
+      room_number_label: "Quarto %{number}"
+      no_room: Sem quarto
+      birth_date: Nascimento
+      admission_on: Admissão
+      more_actions: Mais ações
       edit: Editar
       monthly_history: Histórico mensal
       medications: Medicações
       privacy: Privacidade
       family: Família
       back: Voltar
+      round:
+        title: Ronda do turno
+        no_shift: Nenhum turno configurado.
+        pending: "A ronda do turno %{shift} está pendente."
+        in_progress: "A ronda do turno %{shift} está em andamento."
+        completed: "Ronda do turno %{shift} concluída em %{time}."
+        start: Iniciar ronda
+        continue: Continuar ronda
+        open: Ver ronda
+      last_round:
+        title: Última ronda
+        empty: Nenhuma ronda concluída ainda.
+        open: Abrir registro
+        diapers: Fraldas
+      allergies:
+        title: Alergias
+        empty: Nenhuma alergia registrada.
+      medications:
+        title: Medicações ativas
+        empty: Nenhuma medicação ativa.
+        next_dose: "Próxima dose às %{time}:"
+        no_next_dose: Nenhuma dose agendada.
+        overdue:
+          one: 1 dose atrasada hoje.
+          other: "%{count} doses atrasadas hoje."
+        and_more: "e mais %{count} prescrições"
+        open: Ver todas
+      incidents:
+        title: Incidentes recentes
+        empty: Nenhum incidente recente.
+        open: Abrir registro
     new:
       title: Novo residente
       back: Voltar
