@@ -9,7 +9,7 @@ class MedicationAgenda
   end
 
   def prescriptions
-    @prescriptions ||= resident.medication_prescriptions.active.includes(:schedules, :administrations).to_a
+    @prescriptions ||= resident.medication_prescriptions.active.includes(:schedules).to_a
   end
 
   # Returns [time, prescription] for the next dose, or nil.
@@ -34,7 +34,15 @@ class MedicationAgenda
   end
 
   def administered?(prescription, time)
-    prescription.administrations.any? { |administration| administration.scheduled_at == time }
+    administered_doses.include?([ prescription.id, time ])
+  end
+
+  # One query for the day instead of eager loading every administration.
+  def administered_doses
+    @administered_doses ||= MedicationAdministration
+                            .where(medication_prescription_id: prescriptions.map(&:id),
+                                   scheduled_at: Date.current.all_day)
+                            .pluck(:medication_prescription_id, :scheduled_at)
   end
 
   def time_on(time_of_day, date)
