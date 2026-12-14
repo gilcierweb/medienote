@@ -1,2 +1,10 @@
-<h1>Residents::Photos#show</h1>
-<p>Find me in app/views/residents/photos/show.html.erb</p>
+<% breadcrumb :resident, @resident %>
+<%= render 'residents/context_header', resident: @resident, active: :overview %>
+
+<div class="card shadow-base-300/10 max-w-xl shadow-md">
+  <div class="card-body items-center gap-4 text-center">
+    <span class="icon-[tabler--photo-off] text-base-content/40 size-16" aria-hidden="true"></span>
+    <p class="text-base-content/80"><%= t('.missing_photo') %></p>
+    <%= link_to t('residents.edit.back'), resident_path(@resident), class: 'btn btn-soft btn-sm' %>
+  </div>
+</div>

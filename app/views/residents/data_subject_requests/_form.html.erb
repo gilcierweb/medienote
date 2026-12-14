@@ -1,14 +1,6 @@
 <%= form_with model: @data_subject_request, url: resident_data_subject_requests_path(@resident),
               class: 'flex flex-col gap-4' do |form| %>
-  <% if @data_subject_request.errors.any? %>
-    <div class="alert alert-error">
-      <ul class="list-inside list-disc">
-        <% @data_subject_request.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+  <%= render_form_errors(@data_subject_request.errors.full_messages) %>
 
   <div>
     <%= form.label :kind, class: 'label-text' %>

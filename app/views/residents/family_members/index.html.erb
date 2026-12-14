@@ -1,14 +1,9 @@
 <% breadcrumb :family_members, @resident %>
-<div class="my-6 flex flex-wrap items-center justify-between gap-3">
-  <div>
-    <h1 class="text-2xl font-bold"><%= t('.title', name: @resident.full_name) %></h1>
-    <p class="text-base-content/80"><%= t('.subtitle') %></p>
-  </div>
+<%= render 'residents/context_header', resident: @resident, active: :family %>
 
-  <%= link_to resident_path(@resident), class: 'btn btn-text' do %>
-    <span class="icon-[tabler--arrow-left] size-5"></span>
-    <%= t('.back') %>
-  <% end %>
+<div class="mb-6">
+  <h1 class="text-2xl font-bold"><%= t('.title', name: @resident.full_name) %></h1>
+  <p class="text-base-content/80"><%= t('.subtitle') %></p>
 </div>
 
 <div class="grid gap-6 xl:grid-cols-3">

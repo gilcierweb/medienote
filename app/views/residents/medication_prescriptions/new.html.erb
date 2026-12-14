@@ -1,4 +1,5 @@
 <% breadcrumb :new_medication_prescription, @resident %>
+<%= render 'residents/context_header', resident: @resident, active: :medications %>
 <div class="my-6 flex flex-wrap items-center justify-between gap-3">
   <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
   <%= link_to resident_medication_prescriptions_path(@resident), class: 'btn btn-text' do %>

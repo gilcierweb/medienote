@@ -1,5 +1,7 @@
 <% breadcrumb :data_subject_requests, @resident %>
-<div class="my-6 flex flex-wrap items-center justify-between gap-3">
+<%= render 'residents/context_header', resident: @resident, active: :privacy %>
+
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
   <div>
     <h1 class="text-2xl font-bold"><%= t('.title', name: @resident.full_name) %></h1>
     <p class="text-base-content/80"><%= t('.subtitle') %></p>
@@ -11,16 +13,10 @@
     <% end %>
   </div>
 
-  <div class="flex flex-wrap gap-2">
-    <%= link_to resident_path(@resident), class: 'btn btn-text' do %>
-      <span class="icon-[tabler--arrow-left] size-5"></span>
-      <%= t('.back') %>
-    <% end %>
-    <%= link_to new_resident_data_subject_request_path(@resident), class: 'btn btn-primary' do %>
-      <span class="icon-[tabler--plus] size-5"></span>
-      <%= t('.new_request') %>
-    <% end %>
-  </div>
+  <%= link_to new_resident_data_subject_request_path(@resident), class: 'btn btn-primary' do %>
+    <span class="icon-[tabler--plus] size-5"></span>
+    <%= t('.new_request') %>
+  <% end %>
 </div>
 
 <div class="grid gap-6 xl:grid-cols-3">
@@ -103,10 +99,10 @@
           <caption class="sr-only"><%= t('.requests') %></caption>
           <thead>
             <tr>
-              <th scope="col" scope="col"><%= t('.received_at') %></th>
-              <th scope="col" scope="col"><%= t('.kind') %></th>
-              <th scope="col" scope="col"><%= t('.status') %></th>
-              <th scope="col" scope="col"><%= t('.actions') %></th>
+              <th scope="col"><%= t('.received_at') %></th>
+              <th scope="col"><%= t('.kind') %></th>
+              <th scope="col"><%= t('.status') %></th>
+              <th scope="col"><%= t('.actions') %></th>
             </tr>
           </thead>
           <tbody>
@@ -159,11 +155,11 @@
       <caption class="sr-only"><%= t('.inventory.title') %></caption>
       <thead>
         <tr>
-          <th scope="col" scope="col"><%= t('.inventory.data') %></th>
-          <th scope="col" scope="col"><%= t('.inventory.where') %></th>
-          <th scope="col" scope="col"><%= t('.inventory.purpose') %></th>
-          <th scope="col" scope="col"><%= t('.inventory.retention') %></th>
-          <th scope="col" scope="col"><%= t('.inventory.records') %></th>
+          <th scope="col"><%= t('.inventory.data') %></th>
+          <th scope="col"><%= t('.inventory.where') %></th>
+          <th scope="col"><%= t('.inventory.purpose') %></th>
+          <th scope="col"><%= t('.inventory.retention') %></th>
+          <th scope="col"><%= t('.inventory.records') %></th>
         </tr>
       </thead>
       <tbody>

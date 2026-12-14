@@ -10,7 +10,7 @@ crumb :residents do
 end
 
 crumb :resident do |resident|
-  link resident.full_name
+  link resident.full_name, resident_path(resident)
   parent :residents
 end
 
