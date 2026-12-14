@@ -24,4 +24,11 @@ RSpec.describe RetentionReport do
 
     expect(described_class.new(periods: [ 365 ]).rows.sole.access_logs).to eq(0)
   end
+
+  it 'counts care records for the same period' do
+    create(:daily_record, created_at: 400.days.ago)
+    create(:daily_record, created_at: 1.day.ago)
+
+    expect(described_class.new(periods: [ 365 ]).rows.sole.daily_records).to eq(1)
+  end
 end

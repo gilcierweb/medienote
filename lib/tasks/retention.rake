@@ -14,9 +14,10 @@ namespace :retention do
 
     puts
     puts "Impacto por período:"
-    puts format("%7s %11s %14s %7s", "dias", "acessos", "exportações", "auditoria")
+    puts format("%7s %11s %14s %7s %10s", "dias", "acessos", "exportações", "auditoria", "prontuário")
     RetentionReport.new.rows.each do |row|
-      puts format("%7d %11d %14d %7d", row.days, row.access_logs, row.report_exports, row.audits)
+      puts format("%7d %11d %14d %7d %10d", row.days, row.access_logs, row.report_exports, row.audits,
+                  row.daily_records)
     end
   end
 end
