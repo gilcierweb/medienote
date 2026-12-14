@@ -510,14 +510,14 @@ Set `DATA_RETENTION_LEGAL_HOLD=true` to freeze every purge during litigation or 
 
 Before production, list every external service that processes personal data. The deployment layout in this repository uses:
 
-| Service | Provider | Data | Notes |
-|---|---|---|---|
-| Hosting and servers | the institution's infrastructure | everything | Kamal deployment target |
-| PostgreSQL | the institution's database service | care data | primary database |
-| Redis | the institution's Redis service | cache and queues | never resident records |
-| File storage | persistent volume on the app server | photos, PDFs | Active Storage `:local` |
-| SMTP/e-mail | not configured | notifications | configure before enabling mail |
-| Backups | to be defined by the institution | database and files | same retention policy |
+| Service | Provider | Country | Data | DPA | Notes |
+|---|---|---|---|---|---|
+| Hosting and servers | the institution's infrastructure | to confirm | everything | pending | Kamal deployment target |
+| PostgreSQL | the institution's database service | to confirm | care data | pending | primary database |
+| Redis | the institution's Redis service | to confirm | cache and queues | pending | never resident records |
+| File storage | persistent volume on the app server | to confirm | photos, PDFs | pending | Active Storage `:local` |
+| SMTP/e-mail | not configured | to confirm | notifications | pending | configure before enabling mail |
+| Backups | to be defined by the institution | to confirm | database and files | pending | same retention policy |
 
 Replace each row with the real provider before going live. No third-party SaaS is configured in this repository.
 
