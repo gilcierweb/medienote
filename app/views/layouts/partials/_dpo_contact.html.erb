@@ -1,6 +1,14 @@
-<% if dpo_email %>
+<% if dpo_email || dpo_phone %>
   <p class="text-base-content/80 text-sm">
     <%= t('layouts.dpo_contact.label') %>
-    <%= mail_to dpo_email, dpo_email, class: 'link' %>
+    <% if dpo_email %>
+      <%= mail_to dpo_email, dpo_email, class: 'link' %>
+    <% end %>
+    <% if dpo_phone %>
+      <%= dpo_email ? ' · ' : '' %><%= link_to dpo_phone, "tel:#{dpo_phone.gsub(/[^0-9+]/, '')}", class: 'link' %>
+    <% end %>
+    <% if dpo_hours %>
+      <span class="block"><%= t('layouts.dpo_contact.hours', hours: dpo_hours) %></span>
+    <% end %>
   </p>
 <% end %>

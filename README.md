@@ -255,6 +255,8 @@ Open `http://localhost:3000`.
 | `DATA_RETENTION_LEGAL_HOLD` | Production | No | When true, the cleanup job purges nothing (litigation or investigation hold) |
 | `DATA_SUBJECT_REQUEST_DEADLINE_DAYS` | Production | No | Legal deadline for LGPD subject requests; unset disables the overdue alert |
 | `DPO_EMAIL` | Production | No | Public contact of the institution's DPO, shown on the home page, sign-in and resident privacy page |
+| `DPO_PHONE` | Production | No | Optional DPO phone, shown next to the email |
+| `DPO_HOURS` | Production | No | Optional DPO service hours, shown with the contact |
 | `ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY` | Production | Yes | Encrypts sensitive columns (the TOTP secret); generate the set with `bin/rails db:encryption:init` |
 | `ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY` | Production | Yes | Same key set as above |
 | `ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT` | Production | Yes | Same key set as above |

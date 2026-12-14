@@ -27,5 +27,8 @@ pt-BR:
       system: Registro digital de cuidados
     dpo_contact:
       label: "Encarregado (DPO):"
+      hours: "Atendimento: %{hours}"
+  confirmations:
+    cancel: Cancelar
   toasts:
     close: Fechar

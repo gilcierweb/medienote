@@ -33,6 +33,14 @@ module ApplicationHelper
     ENV["DPO_EMAIL"].presence
   end
 
+  def dpo_phone
+    ENV["DPO_PHONE"].presence
+  end
+
+  def dpo_hours
+    ENV["DPO_HOURS"].presence
+  end
+
   # Translated model name with a readable fallback for models without locale.
   def translated_model_name(model)
     klass = model.is_a?(String) ? model.safe_constantize : model
