@@ -17,6 +17,7 @@ require 'rails_helper'
 #  last_sign_in_ip        :string
 #  locked_at              :datetime
 #  otp_consumed_timestep  :bigint
+#  otp_recovery_codes     :jsonb            not null
 #  otp_required_for_login :boolean          default(FALSE), not null
 #  otp_secret             :string
 #  remember_created_at    :datetime
@@ -61,6 +62,14 @@ RSpec.describe User, type: :model do
   describe 'two factor authentication' do
     let(:secret) { Totp.generate_secret }
 
+    it 'encrypts the TOTP secret at rest' do
+      user = create(:user, otp_secret: secret, otp_required_for_login: true)
+      raw = described_class.connection.select_value("SELECT otp_secret FROM users WHERE id = #{user.id}")
+
+      expect(raw).not_to include(secret)
+      expect(user.reload.otp_secret).to eq(secret)
+    end
+
     it 'accepts a valid code only once' do
       user = create(:user, otp_secret: secret, otp_required_for_login: true)
       code = Totp.new(secret).code
@@ -84,6 +93,36 @@ RSpec.describe User, type: :model do
 
       user.disable_otp!
       expect(user.reload.otp_enabled?).to be(false)
+    end
+
+    it 'generates single-use recovery codes stored as digests' do
+      user = create(:user)
+
+      codes = user.generate_recovery_codes!
+
+      expect(codes.size).to eq(described_class::RECOVERY_CODE_COUNT)
+      expect(user.reload.otp_recovery_codes.size).to eq(codes.size)
+      expect(user.otp_recovery_codes).not_to include(codes.first)
+
+      expect(user.verify_recovery_code(codes.first)).to be(true)
+      expect(user.verify_recovery_code(codes.first)).to be(false)
+      expect(user.reload.otp_recovery_codes.size).to eq(codes.size - 1)
+    end
+
+    it 'rejects an invalid recovery code' do
+      user = create(:user)
+      user.generate_recovery_codes!
+
+      expect(user.verify_recovery_code('invalido')).to be(false)
+    end
+
+    it 'clears the recovery codes when the second factor is disabled' do
+      user = create(:user, otp_secret: secret, otp_required_for_login: true)
+      user.generate_recovery_codes!
+
+      user.disable_otp!
+
+      expect(user.reload.otp_recovery_codes).to be_empty
     end
   end
 

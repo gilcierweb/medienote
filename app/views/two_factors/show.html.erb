@@ -7,11 +7,26 @@
     <% if @enabled %>
       <p class="text-base-content/80"><%= t('.enabled') %></p>
 
+      <div class="border-base-content/20 rounded-box flex flex-col gap-3 border p-4">
+        <div>
+          <p class="font-medium"><%= t('.recovery_codes_title') %></p>
+          <p class="text-base-content/80 text-sm"><%= t('.recovery_codes_remaining', count: current_user.otp_recovery_codes.size) %></p>
+        </div>
+
+        <%= form_with url: two_factor_recovery_codes_path, class: 'flex flex-col gap-2 sm:flex-row sm:items-end' do |form| %>
+          <div class="grow">
+            <%= form.label :code, t('.code'), class: 'label-text' %>
+            <%= form.text_field :code, required: true, autocomplete: 'one-time-code', class: 'input w-full' %>
+          </div>
+          <%= form.submit t('.recovery_codes_regenerate'), class: 'btn btn-soft btn-secondary' %>
+        <% end %>
+      </div>
+
       <%= form_with url: two_factor_path, method: :delete, class: 'flex flex-col gap-3' do |form| %>
         <p class="text-sm"><%= t('.disable_hint') %></p>
         <div>
-          <%= form.label :code, t('.code'), class: 'label-text' %>
-          <%= form.text_field :code, required: true, inputmode: 'numeric', autocomplete: 'one-time-code', class: 'input w-full' %>
+          <%= form.label :code, t('.code_or_recovery'), class: 'label-text' %>
+          <%= form.text_field :code, required: true, autocomplete: 'one-time-code', class: 'input w-full' %>
         </div>
         <%= form.submit t('.disable'), class: 'btn btn-error self-start' %>
       <% end %>

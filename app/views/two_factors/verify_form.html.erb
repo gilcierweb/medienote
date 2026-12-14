@@ -5,7 +5,7 @@
       <p class="text-base-content/80 text-sm"><%= t('.hint') %></p>
 
       <%= form_with url: verify_two_factor_path, class: 'flex flex-col gap-3' do |form| %>
-        <%= form.text_field :code, required: true, autofocus: true, inputmode: 'numeric',
+        <%= form.text_field :code, required: true, autofocus: true,
                             autocomplete: 'one-time-code', class: 'input w-full' %>
         <%= form.submit t('.submit'), class: 'btn btn-primary' %>
       <% end %>

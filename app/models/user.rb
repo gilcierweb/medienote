@@ -15,6 +15,7 @@
 #  last_sign_in_ip        :string
 #  locked_at              :datetime
 #  otp_consumed_timestep  :bigint
+#  otp_recovery_codes     :jsonb            not null
 #  otp_required_for_login :boolean          default(FALSE), not null
 #  otp_secret             :string
 #  remember_created_at    :datetime
@@ -50,6 +51,8 @@ class User < ApplicationRecord
   devise :database_authenticatable, :recoverable, :rememberable, :validatable,
          :trackable, :lockable, :timeoutable
 
+  encrypts :otp_secret
+
   def otp_enabled?
     otp_required_for_login? && otp_secret.present?
   end
@@ -77,6 +80,27 @@ class User < ApplicationRecord
   end
 
   def disable_otp!
-    update!(otp_secret: nil, otp_required_for_login: false, otp_consumed_timestep: nil)
+    update!(otp_secret: nil, otp_required_for_login: false, otp_consumed_timestep: nil, otp_recovery_codes: [])
+  end
+
+  RECOVERY_CODE_COUNT = 10
+
+  # Returns the plaintext codes once; only their digests are stored.
+  def generate_recovery_codes!
+    codes = Array.new(RECOVERY_CODE_COUNT) { SecureRandom.base58(10) }
+    update!(otp_recovery_codes: codes.map { |code| self.class.recovery_code_digest(code) })
+    codes
+  end
+
+  def self.recovery_code_digest(code)
+    Digest::SHA256.hexdigest(code.to_s.strip)
+  end
+
+  def verify_recovery_code(code)
+    digest = self.class.recovery_code_digest(code)
+    return false unless otp_recovery_codes.include?(digest)
+
+    update!(otp_recovery_codes: otp_recovery_codes - [ digest ])
+    true
   end
 end

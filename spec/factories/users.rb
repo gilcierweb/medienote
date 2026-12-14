@@ -15,6 +15,7 @@
 #  last_sign_in_ip        :string
 #  locked_at              :datetime
 #  otp_consumed_timestep  :bigint
+#  otp_recovery_codes     :jsonb            not null
 #  otp_required_for_login :boolean          default(FALSE), not null
 #  otp_secret             :string
 #  remember_created_at    :datetime

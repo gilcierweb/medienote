@@ -10,18 +10,29 @@ pt-BR:
       secret: Chave manual
       uri: Endereço para o aplicativo autenticador
       code: Código de 6 dígitos
+      code_or_recovery: Código do autenticador ou de recuperação
       enable: Ativar
       disable: Desativar
-      disable_hint: Informe um código atual para desativar.
+      disable_hint: Informe um código atual (ou de recuperação) para desativar.
+      recovery_codes_title: Códigos de recuperação
+      recovery_codes_remaining:
+        one: 1 código restante.
+        other: "%{count} códigos restantes."
+      recovery_codes_regenerate: Gerar novos códigos
     create:
       success: Verificação em duas etapas ativada.
+      invalid: Código inválido. Tente novamente.
+    recovery_codes:
+      title: Códigos de recuperação
+      hint: Guarde estes códigos em local seguro. Cada um funciona uma única vez e não será mostrado de novo.
+      done: Entendi, continuar
       invalid: Código inválido. Tente novamente.
     destroy:
       success: Verificação em duas etapas desativada.
       invalid: Código inválido. Tente novamente.
     verify_form:
       title: Verificação em duas etapas
-      hint: Informe o código do aplicativo autenticador para continuar.
+      hint: Informe o código do aplicativo autenticador ou um código de recuperação para continuar.
       submit: Confirmar
     verify:
       success: Acesso confirmado.

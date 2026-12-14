@@ -31,6 +31,7 @@ Rails.application.routes.draw do
   resource :two_factor, only: %i[show create destroy], controller: "two_factors"
   get "two_factor/verify", to: "two_factors#verify_form", as: :verify_two_factor
   post "two_factor/verify", to: "two_factors#verify"
+  post "two_factor/recovery_codes", to: "two_factors#recovery_codes", as: :two_factor_recovery_codes
   get "dashboard", to: "dashboard#index", as: :dashboard
   namespace :admin do
     resources :users, only: %i[index show new create edit update]
