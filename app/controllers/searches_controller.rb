@@ -31,7 +31,7 @@ class SearchesController < AuthenticatedController
     DailyRecord.joins(:resident)
                .where("unaccent(residents.full_name) ILIKE unaccent(:query) OR unaccent(daily_records.general_notes) ILIKE unaccent(:query)",
                       query: like_pattern(@query))
-               .includes(:resident)
+               .includes(:resident, :shift)
                .order(recorded_on: :desc, id: :desc)
                .limit(RESULT_LIMIT)
   end

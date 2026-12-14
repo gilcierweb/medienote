@@ -17,6 +17,24 @@ RSpec.describe 'Searches', type: :request do
     expect(response.body).to include(daily_record_path(record))
   end
 
+  it 'does not load the shift with one query per record' do
+    create_list(:daily_record, 3, general_notes: 'ronda contável')
+    sign_in user
+
+    shift_queries = []
+    subscriber = lambda do |_name, _start, _finish, _id, payload|
+      next if payload[:cached]
+
+      shift_queries << payload[:sql] if payload[:sql].include?('FROM "shifts"')
+    end
+    ActiveSupport::Notifications.subscribed(subscriber, 'sql.active_record') do
+      get search_path, params: { q: 'contável' }
+    end
+
+    # Eager loading joins or preloads the shift; it never queries it per record.
+    expect(shift_queries.size).to be <= 1
+  end
+
   it 'finds a record by its own text' do
     record = create(:daily_record, general_notes: 'texto exclusivo')
     sign_in user
