@@ -1,14 +1,27 @@
 require 'rails_helper'
 
 RSpec.describe DataRetentionCleanupJob do
-  it 'deletes access logs older than the configured retention' do
-    old = create(:access_log, created_at: 31.days.ago)
+  it 'anonymizes access logs older than the configured retention' do
+    old = create(:access_log, created_at: 31.days.ago, ip_address: '10.0.0.1', user_agent: 'Browser')
     recent = create(:access_log, created_at: 29.days.ago)
 
     described_class.perform_now(access_logs_days: 30)
 
-    expect(AccessLog.exists?(old.id)).to be(false)
-    expect(AccessLog.exists?(recent.id)).to be(true)
+    old.reload
+    expect(old.ip_address).to be_nil
+    expect(old.user_agent).to be_nil
+    expect(AccessLog.exists?(old.id)).to be(true)
+    expect(recent.reload.ip_address).to be_present
+  end
+
+  it 'keeps the user and resource of an anonymized access log' do
+    log = create(:access_log, created_at: 31.days.ago)
+
+    described_class.perform_now(access_logs_days: 30)
+
+    log.reload
+    expect(log.user).to be_present
+    expect(log.resource).to be_present
   end
 
   it 'keeps access logs when no retention is configured' do
