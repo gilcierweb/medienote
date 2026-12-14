@@ -1,6 +1,312 @@
 pt-BR:
   home:
     index:
-      description: Registro digital diário de cuidados para casa de repouso.
-      open_dashboard: Abrir painel
-      sign_in: Entrar no sistema
+      meta:
+        title: Prontuário digital para casas de repouso
+        description: O MedieNote registra rondas, medicações, intercorrências e comunicação com a família em uma única trilha auditável, com ronda offline e privacidade LGPD por padrão.
+
+      hero:
+        title_line_1: A ronda termina.
+        title_line_2: O registro fica.
+        lead: "O MedieNote troca a ficha de papel por uma ronda digital no tablet: rotina, intercorrências e medicação com autoria, histórico e relatório pronto para a fiscalização."
+        cta_dashboard: Abrir painel
+        cta_sign_in: Entrar no sistema
+        cta_secondary: Conhecer os recursos
+        pills:
+          pwa: PWA instalável
+          offline: Ronda offline
+          privacy: LGPD desde a base
+        preview:
+          title: Ronda da manhã
+          badge: Em andamento
+          progress: 3 de 8 residentes
+          progress_value: 37%
+          steps:
+            identify: Identificar
+            routine: Rotina
+            incidents: Intercorrências
+            advance: Avançar
+          residents:
+            maria:
+              initials: MS
+              name: Maria S.
+              room: "Quarto 12 · Cuidado"
+              status: Concluído
+            joao:
+              initials: JA
+              name: João A.
+              room: "Quarto 07 · Cuidado"
+              status: Rascunho
+            lucia:
+              initials: LM
+              name: Lúcia M.
+              room: "Quarto 03 · Cuidado"
+              status: Intercorrência
+          footer_hint: Rascunho protegido no tablet
+          advance: Salvar e avançar
+          double_check:
+            title: Dupla checagem
+            first: 1ª conferência
+            second: 2ª conferência
+            badge: Confirmada
+          caption: "Prévia ilustrativa · dados fictícios"
+
+      trust:
+        label: Garantias do produto
+        offline: Ronda offline no tablet
+        audit: Autoria e trilha de auditoria
+        privacy: LGPD desde a base
+        pwa: PWA no tablet e no celular
+
+      problem:
+        title: O papel não sobrevive ao plantão.
+        body: "Uma anotação some, a letra não ajuda e ninguém sabe quem escreveu. No fim do mês, a equipe reconstrói o cuidado de memória. Quando a família pergunta, a resposta está em algum caderno."
+        quote: Registrar cuidado não pode ser mais lento do que cuidar.
+        questions:
+          who:
+            q: Quem registrou?
+            a: "A autoria e o horário entram no registro sozinhos, sem escolher o nome na tela."
+          yesterday:
+            q: O que aconteceu ontem?
+            a: "Histórico por residente, mês a mês, pronto para consultar em vez de garimpar."
+          family:
+            q: A família pode ver?
+            a: "Só o resumo estruturado. Notas clínicas e medicações continuam com a equipe."
+
+      round:
+        title: Quatro gestos. Uma ronda inteira.
+        lead: "A tela foi feita para o ritmo do turno: pouco toque, nenhum campo decorativo e o próximo residente sempre à mão."
+        note: "O rascunho é seu até concluir. Depois, alteração exige justificativa e fica na trilha de auditoria."
+        steps:
+          identify:
+            title: Identifique o residente
+            body: "Nome, quarto e situação na frente. Foto quando houver."
+          routine:
+            title: Registre a rotina
+            body: "Checagens do turno, observações e fraldas em um formulário curto."
+          incidents:
+            title: Abra as intercorrências
+            body: "Uma ou várias, com hora, gravidade e descrição estruturada."
+          advance:
+            title: Salve e avance
+            body: "Rascunho protegido, registro concluído e autoria preservada."
+
+      features:
+        title: O que a equipe usa, o que a gestão enxerga.
+        lead: "Cada registro nasce uma vez e serve à ronda, ao histórico e à fiscalização."
+        items:
+          round:
+            title: Ronda diária
+            body: "Um registro por residente e por dia, com estados claros e nada de duplicidade."
+            points:
+              draft: Rascunho e conclusão com autor visível
+              addendum: Aditivos com justificativa
+              versions: Histórico de versões preservado
+          incidents:
+            title: Intercorrências estruturadas
+            body: "Hora, gravidade e descrição em campos próprios. Não é um texto solto que ninguém consegue ler depois."
+          history:
+            title: Histórico mensal
+            body: "Por residente, ordenado e paginado. O mês inteiro sem planilha paralela."
+          reports:
+            title: Relatórios em PDF
+            body: "Gerados em segundo plano e baixados com autorização de quem pode exportar."
+          search:
+            title: Busca global
+            body: "Residente, registro ou trecho, sem precisar saber onde procurar."
+
+      medication:
+        title: Dupla checagem não é burocracia.
+        lead: "Prescrição e administração ficam no mesmo registro. A conferência passa por duas pessoas, e cada passo guarda quem fez, quando e o quê."
+        points:
+          prescription: "Prescrição com dose, horário e alerta de alto risco."
+          double_check: Administração conferida por duas pessoas.
+          history: Histórico da medicação por residente.
+        note: "O MedieNote registra e confere. A decisão clínica continua com a equipe de saúde."
+        preview:
+          title: "Administração · 08:00"
+          badge: Dupla checagem
+          item: Item da prescrição
+          dose: Dose conforme prescrição
+          first:
+            label: 1ª conferência
+            role: Enfermagem
+          second:
+            label: 2ª conferência
+            role: Cuidado
+          note: Autor e horário de cada conferência ficam no registro.
+          caption: "Exemplo ilustrativo · sem dados de residentes"
+
+      offline:
+        title: A internet cai. A ronda continua.
+        lead: "A ronda é preparada no tablet enquanto há conexão. Se a rede cair, o rascunho fica no dispositivo e sincroniza depois. O servidor é a fonte da verdade: nada é dado como salvo antes da confirmação."
+        points:
+          local: "Rascunho local com estado visível: pendente, sincronizando ou confirmado."
+          idempotent: "Sincronização idempotente: reenviar não duplica registro."
+          conflict: "Conflito aparece para a equipe resolver. Nunca é sobrescrito no escuro."
+        preview:
+          title: Ronda no tablet
+          badge: Conexão instável
+          draft:
+            label: Rascunho salvo no dispositivo
+            badge: Local
+          sync:
+            label: Enviando ao servidor
+            badge: Em curso
+          confirmed:
+            label: Registro confirmado
+            badge: Servidor
+          note: A tela nunca promete salvamento que o servidor ainda não confirmou.
+          caption: Exemplo ilustrativo de sincronização
+
+      privacy:
+        title: Privacidade não é um anexo.
+        lead: "O MedieNote nasce sob a LGPD: finalidades com consentimento, leitura e escrita auditadas e o mínimo de dado para cada papel."
+        guarantees:
+          consent:
+            title: Consentimento por finalidade
+            body: Acessos e usos acessórios só acontecem com base registrada.
+          audit:
+            title: Leitura auditada
+            body: "Quem abriu, quem alterou e quando. Auditoria não é só para escrita."
+          least:
+            title: Exposição mínima
+            body: "A família vê o resumo. Cada perfil vê só o que o seu papel permite."
+        audit:
+          title: Trilha de acesso
+          badge: Exemplo ilustrativo
+          read:
+            action: "Leitura · prontuário"
+            scope: Enfermagem
+          write:
+            action: "Escrita · ronda"
+            scope: Cuidado
+          export:
+            action: "Exportação · relatório mensal"
+            scope: Gestão
+          family:
+            action: "Acesso · área da família"
+            scope: Resumo
+          note: "Cada acesso deixa rastro com perfil, data e hora. Pedidos do titular e contato do DPO ficam no rodapé."
+
+      family:
+        title: A família acompanha, com privacidade.
+        lead: "Uma área separada, somente leitura, com o resumo estruturado do dia. Nunca notas clínicas, nomes de medicamentos ou outro residente."
+        points:
+          summary: Resumo do dia em linguagem clara.
+          communication: Recados da equipe sem expor o prontuário.
+          consent: Acesso controlado por consentimento e vínculo familiar.
+        preview:
+          title: Resumo para a família
+          badge: Hoje
+          rows:
+            day:
+              label: Como foi o dia
+              value: Tranquilo
+            meals:
+              label: Refeições
+              value: Aceitou bem
+            activity:
+              label: Atividade
+              value: Roda de música
+            message:
+              label: Recado da equipe
+              value: Dormiu bem à tarde
+          note: "Esta área não mostra notas clínicas, medicações nem outros residentes."
+          caption: Prévia ilustrativa do resumo
+
+      roles:
+        title: Cada pessoa vê o que precisa.
+        lead: "Cinco acessos, uma só verdade: o papel define o que aparece."
+        caption: Perfis de acesso e o que cada um enxerga
+        columns:
+          profile: Perfil
+          daily: No dia a dia
+          sees: Enxerga
+        rows:
+          admin:
+            name: Administração
+            desc: Cria e mantém contas e acessos.
+            sees: "Contas, permissões e visão completa."
+          manager:
+            name: Gestão
+            desc: "Acompanha qualidade, pendências e exportações."
+            sees: "Residentes, histórico, medicações e relatórios."
+          nurse:
+            name: Enfermagem
+            desc: "Registra, revisa e confere o cuidado."
+            sees: "Prontuários, prescrições e conferências."
+          caregiver:
+            name: Cuidado
+            desc: Faz a ronda e avança para o próximo residente.
+            sees: Ronda do turno e administração conferida.
+          family:
+            name: Família
+            desc: "Acompanha quem ama, em modo leitura."
+            sees: Somente o resumo do próprio familiar.
+
+      principles:
+        title: Cinco linhas que a gente não cruza.
+        items:
+          care:
+            title: Cuidado primeiro
+            body: A tela responde o que fazer agora por este residente. O resto espera.
+          least_exposure:
+            title: Exposição mínima
+            body: Só o que o papel e o consentimento permitem mostrar.
+          audit:
+            title: Auditoria do que importa
+            body: Quem leu ou mudou um registro não fica no anonimato.
+          offline:
+            title: Funciona sem rede
+            body: A ronda não depende da barra de sinal do corredor.
+          language:
+            title: Português claro
+            body: "Para uma equipe em turno, nunca jargão."
+
+      faq:
+        title: Perguntas diretas.
+        lead: O que a equipe e a família costumam querer saber antes de entrar.
+        items:
+          internet:
+            q: Preciso de internet para usar o MedieNote?
+            a: "Para entrar e sincronizar, sim. Durante a ronda, o tablet guarda o rascunho localmente e envia quando a conexão voltar."
+          family:
+            q: A família vê as anotações da equipe?
+            a: "Não. A área da família mostra um resumo estruturado, somente leitura. Notas clínicas, medicações e outros residentes ficam fora."
+          access:
+            q: Quem pode acessar o sistema?
+            a: "As contas são criadas pela administração. Não há cadastro público. Os perfis são administração, gestão, enfermagem, cuidado e família."
+          history:
+            q: Como o histórico é preservado?
+            a: "Registros concluídos não desaparecem: alterações exigem justificativa e ficam na trilha de auditoria, com autor e data."
+          device:
+            q: Funciona no celular?
+            a: "Sim. É uma PWA instalável, feita para tablet e celular, e também abre no navegador do computador."
+          conflict:
+            q: O que acontece se dois registros conflitarem?
+            a: "O conflito aparece para a equipe resolver. O sistema não sobrescreve um pelo outro no escuro."
+          privacy:
+            q: Como falar sobre privacidade ou meus dados?
+            a: "O contato do Encarregado (DPO) fica no rodapé desta página e na área de privacidade do sistema."
+
+      cta:
+        title: A próxima ronda pode começar sem papel.
+        body: "Entre no sistema se a sua casa já usa o MedieNote. Se ainda não usa, fale com quem cuida da implantação."
+        family_link: Como a família acompanha
+        note: Sem cadastro público. O acesso é criado pela administração.
+
+      footer:
+        tagline: "Prontuário diário para casas de repouso. Feito no Brasil, em português claro."
+        product_title: Produto
+        links:
+          round: A ronda
+          features: Recursos
+          medication: Medicação
+          offline: Modo offline
+          privacy: Privacidade
+          family: Família
+        access_title: Acesso e privacidade
+        privacy_link: Política de privacidade e LGPD
+        copyright: "© %{year} MedieNote. Todos os direitos reservados."
+        made_in: Feito para o cuidado de perto.

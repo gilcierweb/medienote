@@ -1,6 +1,12 @@
 pt-BR:
   navigation:
     primary: Navegação principal
+    landing:
+      round: A ronda
+      features: Recursos
+      medication: Medicação
+      privacy: Privacidade
+      family: Família
     header: Navegação do topo
     sidebar: Menu lateral
     skip_to_content: Ir para o conteúdo

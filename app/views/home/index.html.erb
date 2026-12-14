@@ -1,12 +1,633 @@
-<section class="mx-auto flex min-h-[70vh] max-w-xl flex-col items-center justify-center gap-6 text-center">
-  <h1 class="text-4xl font-bold">MedieNote</h1>
-  <p class="text-lg"><%= t('.description') %></p>
+<% content_for :title, t('.meta.title') %>
+<% content_for :head do %>
+  <meta name="description" content="<%= t('.meta.description') %>">
+<% end %>
 
-  <% if user_signed_in? %>
-    <%= link_to t('.open_dashboard'), dashboard_path, class: 'btn btn-primary' %>
-  <% else %>
-    <%= link_to t('.sign_in'), new_user_session_path, class: 'btn btn-primary' %>
-  <% end %>
+<div class="mx-auto max-w-6xl">
+  <%# 1. Hero %>
+  <section class="grid items-center gap-10 py-12 lg:grid-cols-12 lg:gap-8 lg:py-20" aria-labelledby="home-hero-title">
+    <div class="lg:col-span-7">
+      <div class="flex items-center gap-2.5">
+        <span class="icon-[tabler--heart-handshake] text-primary size-8" aria-hidden="true"></span>
+        <span class="text-lg font-semibold tracking-tight">MedieNote</span>
+      </div>
 
-  <%= render 'layouts/partials/dpo_contact' %>
-</section>
+      <h1 id="home-hero-title" class="mt-6 text-4xl font-bold tracking-tight text-balance sm:text-5xl xl:text-6xl">
+        <%= t('.hero.title_line_1') %>
+        <span class="text-primary block"><%= t('.hero.title_line_2') %></span>
+      </h1>
+
+      <p class="text-base-content/80 mt-5 max-w-xl text-lg leading-relaxed"><%= t('.hero.lead') %></p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <% if user_signed_in? %>
+          <%= link_to dashboard_path, class: 'btn btn-primary gap-2' do %>
+            <%= t('.hero.cta_dashboard') %>
+            <span class="icon-[tabler--arrow-right] size-4" aria-hidden="true"></span>
+          <% end %>
+        <% else %>
+          <%= link_to new_user_session_path, class: 'btn btn-primary gap-2 text-white' do %>
+            <%= t('.hero.cta_sign_in') %>
+            <span class="icon-[tabler--arrow-right] size-4" aria-hidden="true"></span>
+          <% end %>
+        <% end %>
+        <a href="#recursos" class="btn btn-text gap-2">
+          <%= t('.hero.cta_secondary') %>
+          <span class="icon-[tabler--arrow-down] size-4" aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <ul class="text-base-content/80 mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
+        <li class="flex items-center gap-1.5">
+          <span class="icon-[tabler--device-mobile] size-4" aria-hidden="true"></span>
+          <%= t('.hero.pills.pwa') %>
+        </li>
+        <li class="flex items-center gap-1.5">
+          <span class="icon-[tabler--cloud-off] size-4" aria-hidden="true"></span>
+          <%= t('.hero.pills.offline') %>
+        </li>
+        <li class="flex items-center gap-1.5">
+          <span class="icon-[tabler--shield-lock] size-4" aria-hidden="true"></span>
+          <%= t('.hero.pills.privacy') %>
+        </li>
+      </ul>
+    </div>
+
+    <div class="lg:col-span-5">
+      <figure class="mx-auto w-full max-w-md lg:max-w-none">
+        <div class="relative">
+          <div class="card bg-base-100 shadow-base-300/20 rounded-box shadow-lg">
+            <div class="card-body gap-4 p-5">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="flex items-center gap-2 text-sm font-semibold">
+                  <span class="icon-[tabler--clipboard-list] text-primary size-5" aria-hidden="true"></span>
+                  <%= t('.hero.preview.title') %>
+                </h2>
+                <span class="badge badge-soft badge-warning badge-sm text-base-content"><%= t('.hero.preview.badge') %></span>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-x-1">
+                  <% %i[identify routine incidents advance].each_with_index do |step, index| %>
+                    <div class="progress-step <%= index < 2 ? 'bg-primary' : 'bg-primary/10' %>" role="progressbar" aria-label="<%= t(".hero.preview.steps.#{step}") %>" aria-valuenow="<%= index < 2 ? 100 : 0 %>" aria-valuemin="0" aria-valuemax="100"></div>
+                  <% end %>
+                  <p class="text-primary ms-1 text-xs font-medium"><%= t('.hero.preview.progress_value') %></p>
+                </div>
+                <div class="progress h-2" role="progressbar" aria-label="<%= t('.hero.preview.progress') %>" aria-valuenow="37" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar progress-success w-[37%]"></div>
+                </div>
+                <p class="text-base-content/80 text-xs"><%= t('.hero.preview.progress') %></p>
+              </div>
+
+              <ul class="divide-base-content/10 divide-y">
+                <% [
+                     { key: :maria, badge: 'badge-success' },
+                     { key: :joao, badge: 'badge-warning' },
+                     { key: :lucia, badge: 'badge-error' }
+                   ].each do |resident| %>
+                  <li class="flex items-center gap-3 py-2.5">
+                    <div class="avatar avatar-placeholder">
+                      <div class="bg-base-content/10 rounded-field size-9">
+                        <span class="text-xs font-semibold"><%= t(".hero.preview.residents.#{resident[:key]}.initials") %></span>
+                      </div>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <p class="truncate text-sm font-medium"><%= t(".hero.preview.residents.#{resident[:key]}.name") %></p>
+                      <p class="text-base-content/80 truncate text-xs"><%= t(".hero.preview.residents.#{resident[:key]}.room") %></p>
+                    </div>
+                    <span class="badge badge-soft badge-sm text-base-content <%= resident[:badge] %>"><%= t(".hero.preview.residents.#{resident[:key]}.status") %></span>
+                  </li>
+                <% end %>
+              </ul>
+
+              <div class="border-base-content/10 flex items-center justify-between border-t pt-3">
+                <span class="text-base-content/80 text-xs"><%= t('.hero.preview.footer_hint') %></span>
+                <span class="text-primary flex items-center gap-1 text-sm font-medium">
+                  <%= t('.hero.preview.advance') %>
+                  <span class="icon-[tabler--arrow-right] size-4" aria-hidden="true"></span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-base-100 rounded-box absolute -bottom-5 -left-4 hidden w-56 p-4 shadow-lg sm:block">
+            <div class="flex items-center gap-2">
+              <span class="icon-[tabler--checks] text-success size-5" aria-hidden="true"></span>
+              <p class="text-sm font-semibold"><%= t('.hero.preview.double_check.title') %></p>
+            </div>
+            <ul class="mt-3 space-y-2 text-xs">
+              <li class="flex items-center gap-2">
+                <span class="icon-[tabler--circle-check] text-success size-4" aria-hidden="true"></span>
+                <%= t('.hero.preview.double_check.first') %>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="icon-[tabler--circle-check] text-success size-4" aria-hidden="true"></span>
+                <%= t('.hero.preview.double_check.second') %>
+              </li>
+            </ul>
+            <span class="badge badge-soft badge-success badge-sm mt-3 text-base-content"><%= t('.hero.preview.double_check.badge') %></span>
+          </div>
+        </div>
+
+        <figcaption class="text-base-content/80 mt-8 text-center text-xs"><%= t('.hero.preview.caption') %></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <%# 2. Trust strip %>
+  <section aria-label="<%= t('.trust.label') %>" class="border-base-content/10 grid gap-4 border-y py-5 sm:grid-cols-2 lg:grid-cols-4">
+    <% [
+         { key: :offline, icon: 'icon-[tabler--cloud-off]' },
+         { key: :audit, icon: 'icon-[tabler--history]' },
+         { key: :privacy, icon: 'icon-[tabler--shield-lock]' },
+         { key: :pwa, icon: 'icon-[tabler--device-mobile]' }
+       ].each do |item| %>
+      <div class="flex items-center gap-2.5 text-sm">
+        <span class="<%= item[:icon] %> text-primary size-5 shrink-0" aria-hidden="true"></span>
+        <span><%= t(".trust.#{item[:key]}") %></span>
+      </div>
+    <% end %>
+  </section>
+
+  <%# 3. Problem %>
+  <section id="problema" class="py-14 sm:py-20" aria-labelledby="home-problem-title">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-7">
+        <h2 id="home-problem-title" class="text-3xl font-bold tracking-tight text-balance sm:text-4xl"><%= t('.problem.title') %></h2>
+        <p class="text-base-content/80 mt-4 max-w-2xl text-lg leading-relaxed"><%= t('.problem.body') %></p>
+        <p class="mt-8 max-w-xl text-2xl leading-snug font-medium text-balance sm:text-3xl">
+          <span class="text-primary" aria-hidden="true">“</span><%= t('.problem.quote') %><span class="text-primary" aria-hidden="true">”</span>
+        </p>
+      </div>
+
+      <dl class="lg:col-span-5">
+        <% [
+             { key: :who, icon: 'icon-[tabler--user-question]' },
+             { key: :yesterday, icon: 'icon-[tabler--history]' },
+             { key: :family, icon: 'icon-[tabler--shield-lock]' }
+           ].each do |question| %>
+          <div class="border-base-content/10 flex gap-4 border-t py-5 last:border-b">
+            <span class="<%= question[:icon] %> text-primary mt-0.5 size-5 shrink-0" aria-hidden="true"></span>
+            <div>
+              <dt class="font-semibold"><%= t(".problem.questions.#{question[:key]}.q") %></dt>
+              <dd class="text-base-content/80 mt-1 text-sm leading-relaxed"><%= t(".problem.questions.#{question[:key]}.a") %></dd>
+            </div>
+          </div>
+        <% end %>
+      </dl>
+    </div>
+  </section>
+
+  <%# 4. Round flow %>
+  <section id="ronda" class="py-14 sm:py-20" aria-labelledby="home-round-title">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-5">
+        <h2 id="home-round-title" class="text-3xl font-bold tracking-tight text-balance sm:text-4xl"><%= t('.round.title') %></h2>
+        <p class="text-base-content/80 mt-4 text-lg leading-relaxed"><%= t('.round.lead') %></p>
+        <p class="text-base-content/80 mt-6 flex max-w-md items-start gap-2 text-sm leading-relaxed">
+          <span class="icon-[tabler--lock] text-primary mt-0.5 size-4 shrink-0" aria-hidden="true"></span>
+          <%= t('.round.note') %>
+        </p>
+      </div>
+
+      <ul class="timeline timeline-vertical lg:col-span-7">
+        <% %i[identify routine incidents advance].each_with_index do |step, index| %>
+          <li>
+            <% if index.positive? %>
+              <hr class="bg-base-content/15" />
+            <% end %>
+            <div class="timeline-start text-base-content text-sm font-bold sm:text-lg"><%= format('%02d', index + 1) %></div>
+            <div class="timeline-middle">
+              <% if index < 3 %>
+                <span class="badge badge-primary size-4.5 rounded-full p-0">
+                  <span class="icon-[tabler--check] text-primary-content size-3.5" aria-hidden="true"></span>
+                </span>
+              <% else %>
+                <span class="badge badge-secondary size-4.5 rounded-full p-0">
+                  <span class="icon-[tabler--target] text-secondary-content size-3.5" aria-hidden="true"></span>
+                </span>
+              <% end %>
+            </div>
+            <div class="timeline-end timeline-box max-w-xl">
+              <h3 class="text-lg font-semibold"><%= t(".round.steps.#{step}.title") %></h3>
+              <p class="text-base-content/80 mt-1 text-sm leading-relaxed"><%= t(".round.steps.#{step}.body") %></p>
+            </div>
+            <% if index < 3 %>
+              <hr class="bg-primary" />
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </section>
+
+  <%# 5. Features %>
+  <section id="recursos" class="py-14 sm:py-20" aria-labelledby="home-features-title">
+    <div class="max-w-2xl">
+      <h2 id="home-features-title" class="text-3xl font-bold tracking-tight text-balance sm:text-4xl"><%= t('.features.title') %></h2>
+      <p class="text-base-content/80 mt-4 text-lg leading-relaxed"><%= t('.features.lead') %></p>
+    </div>
+
+    <div class="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-12">
+      <article class="rounded-box bg-base-100 p-6 shadow-sm md:col-span-2 xl:col-span-7">
+        <span class="bg-primary/10 text-primary rounded-field flex size-11 items-center justify-center">
+          <span class="icon-[tabler--clipboard-list] size-5" aria-hidden="true"></span>
+        </span>
+        <h3 class="mt-4 text-xl font-semibold"><%= t('.features.items.round.title') %></h3>
+        <p class="text-base-content/80 mt-2 max-w-md text-sm leading-relaxed"><%= t('.features.items.round.body') %></p>
+        <ul class="border-base-content/10 mt-5 space-y-2 border-t pt-4 text-sm">
+          <% %i[draft addendum versions].each do |point| %>
+            <li class="flex items-center gap-2">
+              <span class="icon-[tabler--check] text-success size-4 shrink-0" aria-hidden="true"></span>
+              <%= t(".features.items.round.points.#{point}") %>
+            </li>
+          <% end %>
+        </ul>
+      </article>
+
+      <% [
+           { key: :incidents, span: 'xl:col-span-5', icon: 'icon-[tabler--alert-triangle]' },
+           { key: :history, span: 'xl:col-span-4', icon: 'icon-[tabler--history]' },
+           { key: :reports, span: 'xl:col-span-4', icon: 'icon-[tabler--file-download]' },
+           { key: :search, span: 'xl:col-span-4', icon: 'icon-[tabler--search]' }
+         ].each do |feature| %>
+        <article class="rounded-box bg-base-100 p-6 shadow-sm <%= feature[:span] %>">
+          <span class="bg-primary/10 text-primary rounded-field flex size-11 items-center justify-center">
+            <span class="<%= feature[:icon] %> size-5" aria-hidden="true"></span>
+          </span>
+          <h3 class="mt-4 text-lg font-semibold"><%= t(".features.items.#{feature[:key]}.title") %></h3>
+          <p class="text-base-content/80 mt-2 text-sm leading-relaxed"><%= t(".features.items.#{feature[:key]}.body") %></p>
+        </article>
+      <% end %>
+    </div>
+  </section>
+
+  <%# 6. Medication %>
+  <section id="medicacao" class="py-14 sm:py-20" aria-labelledby="home-medication-title">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <div class="lg:col-span-6">
+        <h2 id="home-medication-title" class="text-3xl font-bold tracking-tight text-balance sm:text-4xl"><%= t('.medication.title') %></h2>
+        <p class="text-base-content/80 mt-4 text-lg leading-relaxed"><%= t('.medication.lead') %></p>
+        <ul class="mt-6 space-y-3">
+          <% %i[prescription double_check history].each do |point| %>
+            <li class="flex items-start gap-3">
+              <span class="icon-[tabler--circle-check] text-success mt-0.5 size-5 shrink-0" aria-hidden="true"></span>
+              <span><%= t(".medication.points.#{point}") %></span>
+            </li>
+          <% end %>
+        </ul>
+        <div class="rounded-box border-base-content/10 bg-base-200/50 mt-6 flex items-start gap-3 border p-4" role="note">
+          <span class="icon-[tabler--stethoscope] text-primary size-5 shrink-0" aria-hidden="true"></span>
+          <p class="text-sm"><%= t('.medication.note') %></p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="rounded-box bg-base-200/40 p-4 sm:p-6">
+          <div class="card bg-base-100 shadow-base-300/10 shadow-md">
+            <div class="card-body gap-4 p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="flex items-center gap-2 text-sm font-semibold">
+                  <span class="icon-[tabler--pill] text-primary size-5" aria-hidden="true"></span>
+                  <%= t('.medication.preview.title') %>
+                </h3>
+                <span class="badge badge-soft badge-success badge-sm text-base-content"><%= t('.medication.preview.badge') %></span>
+              </div>
+
+              <div class="border-base-content/10 rounded-field flex items-center justify-between border px-3 py-2.5">
+                <span class="text-sm font-medium"><%= t('.medication.preview.item') %></span>
+                <span class="text-base-content/80 text-xs"><%= t('.medication.preview.dose') %></span>
+              </div>
+
+              <ul class="space-y-2">
+                <% %i[first second].each do |check| %>
+                  <li class="flex items-center gap-3 text-sm">
+                    <span class="bg-success/15 text-success flex size-8 items-center justify-center rounded-full">
+                      <span class="icon-[tabler--check] size-4" aria-hidden="true"></span>
+                    </span>
+                    <span class="flex-1"><%= t(".medication.preview.#{check}.label") %></span>
+                    <span class="text-base-content/80 text-xs"><%= t(".medication.preview.#{check}.role") %></span>
+                  </li>
+                <% end %>
+              </ul>
+
+              <p class="text-base-content/80 border-base-content/10 border-t pt-3 text-xs"><%= t('.medication.preview.note') %></p>
+            </div>
+          </div>
+          <p class="text-base-content/80 mt-3 text-center text-xs"><%= t('.medication.preview.caption') %></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%# 7. Offline / PWA %>
+  <section id="offline" class="py-14 sm:py-20" aria-labelledby="home-offline-title">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <div class="order-2 lg:order-1 lg:col-span-6">
+        <div class="rounded-box bg-base-200/40 p-4 sm:p-6">
+          <div class="card bg-base-100 shadow-base-300/10 shadow-md">
+            <div class="card-body gap-4 p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="flex items-center gap-2 text-sm font-semibold">
+                  <span class="icon-[tabler--device-tablet] text-primary size-5" aria-hidden="true"></span>
+                  <%= t('.offline.preview.title') %>
+                </h3>
+                <span class="badge badge-soft badge-warning badge-sm text-base-content"><%= t('.offline.preview.badge') %></span>
+              </div>
+
+              <ul class="space-y-2">
+                <% [
+                     { key: :draft, icon: 'icon-[tabler--cloud-off]', badge: 'badge-warning' },
+                     { key: :sync, icon: 'icon-[tabler--refresh]', badge: 'badge-info' },
+                     { key: :confirmed, icon: 'icon-[tabler--circle-check]', badge: 'badge-success' }
+                   ].each do |state| %>
+                  <li class="border-base-content/10 rounded-field flex items-center gap-3 border px-3 py-2.5 text-sm">
+                    <span class="<%= state[:icon] %> text-primary size-5 shrink-0" aria-hidden="true"></span>
+                    <span class="flex-1"><%= t(".offline.preview.#{state[:key]}.label") %></span>
+                    <span class="badge badge-soft badge-sm text-base-content <%= state[:badge] %>"><%= t(".offline.preview.#{state[:key]}.badge") %></span>
+                  </li>
+                <% end %>
+              </ul>
+
+              <p class="text-base-content/80 border-base-content/10 border-t pt-3 text-xs"><%= t('.offline.preview.note') %></p>
+            </div>
+          </div>
+          <p class="text-base-content/80 mt-3 text-center text-xs"><%= t('.offline.preview.caption') %></p>
+        </div>
+      </div>
+
+      <div class="order-1 lg:order-2 lg:col-span-6">
+        <h2 id="home-offline-title" class="text-3xl font-bold tracking-tight text-balance sm:text-4xl"><%= t('.offline.title') %></h2>
+        <p class="text-base-content/80 mt-4 text-lg leading-relaxed"><%= t('.offline.lead') %></p>
+        <ul class="mt-6 space-y-3">
+          <% %i[local idempotent conflict].each do |point| %>
+            <li class="flex items-start gap-3">
+              <span class="icon-[tabler--circle-check] text-success mt-0.5 size-5 shrink-0" aria-hidden="true"></span>
+              <span><%= t(".offline.points.#{point}") %></span>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <%# 8. Privacy / LGPD %>
+  <section id="privacidade" class="bg-base-content text-base-100 rounded-box my-14 px-6 py-12 sm:my-20 sm:px-10 sm:py-16" aria-labelledby="home-privacy-title">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-6">
+        <h2 id="home-privacy-title" class="text-3xl font-bold tracking-tight text-balance sm:text-4xl"><%= t('.privacy.title') %></h2>
+        <p class="text-base-100/80 mt-4 text-lg leading-relaxed"><%= t('.privacy.lead') %></p>
+
+        <dl class="mt-8 space-y-5">
+          <% [
+               { key: :consent, icon: 'icon-[tabler--key]' },
+               { key: :audit, icon: 'icon-[tabler--eye]' },
+               { key: :least, icon: 'icon-[tabler--shield-check]' }
+             ].each do |guarantee| %>
+            <div class="flex gap-4">
+              <span class="bg-base-100/10 rounded-field flex size-10 shrink-0 items-center justify-center">
+                <span class="<%= guarantee[:icon] %> size-5" aria-hidden="true"></span>
+              </span>
+              <div>
+                <dt class="font-semibold"><%= t(".privacy.guarantees.#{guarantee[:key]}.title") %></dt>
+                <dd class="text-base-100/80 mt-1 text-sm leading-relaxed"><%= t(".privacy.guarantees.#{guarantee[:key]}.body") %></dd>
+              </div>
+            </div>
+          <% end %>
+        </dl>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="border-base-100/15 rounded-box border p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="flex items-center gap-2 text-sm font-semibold">
+              <span class="icon-[tabler--history] size-5" aria-hidden="true"></span>
+              <%= t('.privacy.audit.title') %>
+            </h3>
+            <span class="text-base-100/80 text-xs"><%= t('.privacy.audit.badge') %></span>
+          </div>
+
+          <ul class="divide-base-100/15 mt-3 divide-y">
+            <% [
+                 { key: :read, icon: 'icon-[tabler--eye]' },
+                 { key: :write, icon: 'icon-[tabler--pencil]' },
+                 { key: :export, icon: 'icon-[tabler--file-download]' },
+                 { key: :family, icon: 'icon-[tabler--users]' }
+               ].each do |row| %>
+              <li class="flex items-center gap-3 py-3 text-sm">
+                <span class="bg-base-100/10 rounded-field flex size-8 shrink-0 items-center justify-center">
+                  <span class="<%= row[:icon] %> size-4" aria-hidden="true"></span>
+                </span>
+                <span class="flex-1"><%= t(".privacy.audit.#{row[:key]}.action") %></span>
+                <span class="text-base-100/80 text-xs"><%= t(".privacy.audit.#{row[:key]}.scope") %></span>
+              </li>
+            <% end %>
+          </ul>
+
+          <p class="text-base-100/80 mt-3 text-xs leading-relaxed"><%= t('.privacy.audit.note') %></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%# 9. Family %>
+  <section id="familia" class="py-14 sm:py-20" aria-labelledby="home-family-title">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <div class="lg:col-span-6">
+        <h2 id="home-family-title" class="text-3xl font-bold tracking-tight text-balance sm:text-4xl"><%= t('.family.title') %></h2>
+        <p class="text-base-content/80 mt-4 text-lg leading-relaxed"><%= t('.family.lead') %></p>
+        <ul class="mt-6 space-y-3">
+          <% %i[summary communication consent].each do |point| %>
+            <li class="flex items-start gap-3">
+              <span class="icon-[tabler--circle-check] text-success mt-0.5 size-5 shrink-0" aria-hidden="true"></span>
+              <span><%= t(".family.points.#{point}") %></span>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="card bg-base-100 shadow-base-300/10 rounded-box shadow-md">
+          <div class="card-body gap-4 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="flex items-center gap-2 text-sm font-semibold">
+                <span class="icon-[tabler--users] text-primary size-5" aria-hidden="true"></span>
+                <%= t('.family.preview.title') %>
+              </h3>
+              <span class="badge badge-soft badge-sm"><%= t('.family.preview.badge') %></span>
+            </div>
+
+            <dl class="space-y-3 text-sm">
+              <% %i[day meals activity message].each do |row| %>
+                <div class="flex items-start justify-between gap-4">
+                  <dt class="text-base-content/80"><%= t(".family.preview.rows.#{row}.label") %></dt>
+                  <dd class="max-w-[60%] text-right font-medium"><%= t(".family.preview.rows.#{row}.value") %></dd>
+                </div>
+              <% end %>
+            </dl>
+
+            <p class="text-base-content/80 border-base-content/10 flex items-start gap-2 border-t pt-3 text-xs leading-relaxed">
+              <span class="icon-[tabler--shield-lock] mt-0.5 size-4 shrink-0" aria-hidden="true"></span>
+              <%= t('.family.preview.note') %>
+            </p>
+          </div>
+        </div>
+        <p class="text-base-content/80 mt-3 text-center text-xs"><%= t('.family.preview.caption') %></p>
+      </div>
+    </div>
+  </section>
+
+  <%# 10. Roles %>
+  <section id="perfis" class="py-14 sm:py-20" aria-labelledby="home-roles-title">
+    <div class="max-w-2xl">
+      <h2 id="home-roles-title" class="text-3xl font-bold tracking-tight text-balance sm:text-4xl"><%= t('.roles.title') %></h2>
+      <p class="text-base-content/80 mt-4 text-lg leading-relaxed"><%= t('.roles.lead') %></p>
+    </div>
+
+    <div class="rounded-box border-base-content/10 mt-8 overflow-x-auto border">
+      <table class="table">
+        <caption class="sr-only"><%= t('.roles.caption') %></caption>
+        <thead>
+          <tr>
+            <th scope="col"><%= t('.roles.columns.profile') %></th>
+            <th scope="col"><%= t('.roles.columns.daily') %></th>
+            <th scope="col" class="hidden md:table-cell"><%= t('.roles.columns.sees') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% [
+               { key: :admin, badge: 'badge-primary' },
+               { key: :manager, badge: 'badge-info' },
+               { key: :nurse, badge: 'badge-success' },
+               { key: :caregiver, badge: 'badge-warning' },
+               { key: :family, badge: 'badge-accent' }
+             ].each do |role| %>
+            <tr>
+              <th scope="row" class="whitespace-nowrap">
+                <span class="badge badge-soft badge-sm text-base-content <%= role[:badge] %>"><%= t(".roles.rows.#{role[:key]}.name") %></span>
+              </th>
+              <td class="whitespace-normal"><%= t(".roles.rows.#{role[:key]}.desc") %></td>
+              <td class="text-base-content/80 hidden whitespace-normal md:table-cell"><%= t(".roles.rows.#{role[:key]}.sees") %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <%# 11. Principles %>
+  <section id="principios" class="py-14 sm:py-20" aria-labelledby="home-principles-title">
+    <h2 id="home-principles-title" class="max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl"><%= t('.principles.title') %></h2>
+    <dl class="mt-10">
+      <% %i[care least_exposure audit offline language].each do |principle| %>
+        <div class="border-base-content/10 grid gap-2 border-t py-6 last:border-b md:grid-cols-12 md:gap-6">
+          <dt class="text-lg font-semibold md:col-span-4"><%= t(".principles.items.#{principle}.title") %></dt>
+          <dd class="text-base-content/80 md:col-span-8 md:max-w-2xl"><%= t(".principles.items.#{principle}.body") %></dd>
+        </div>
+      <% end %>
+    </dl>
+  </section>
+
+  <%# 12. FAQ %>
+  <section id="perguntas" class="py-14 sm:py-20" aria-labelledby="home-faq-title">
+    <div class="grid gap-8 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-4">
+        <h2 id="home-faq-title" class="text-3xl font-bold tracking-tight text-balance sm:text-4xl"><%= t('.faq.title') %></h2>
+        <p class="text-base-content/80 mt-4 text-lg leading-relaxed"><%= t('.faq.lead') %></p>
+      </div>
+
+      <div class="lg:col-span-8">
+        <div class="accordion accordion-shadow *:accordion-item-active:shadow-md">
+          <% %i[internet family access history device conflict privacy].each_with_index do |question, index| %>
+            <div class="accordion-item <%= 'active' if index.zero? %>" id="home-faq-<%= question %>">
+              <h3 id="home-faq-<%= question %>-heading">
+                <button class="accordion-toggle inline-flex w-full items-center justify-between gap-x-4 px-5 py-4 text-start" aria-controls="home-faq-<%= question %>-collapse" aria-expanded="<%= index.zero? %>">
+                  <span class="text-base font-medium sm:text-lg"><%= t(".faq.items.#{question}.q") %></span>
+                  <span class="icon-[tabler--plus] accordion-item-active:hidden text-base-content block size-5 shrink-0" aria-hidden="true"></span>
+                  <span class="icon-[tabler--minus] accordion-item-active:block text-base-content hidden size-5 shrink-0" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div id="home-faq-<%= question %>-collapse" class="accordion-content w-full overflow-hidden transition-[height] duration-300 <%= 'hidden' unless index.zero? %>" role="region" aria-labelledby="home-faq-<%= question %>-heading">
+                <div class="px-5 pb-4">
+                  <p class="text-base-content/80 text-sm leading-relaxed sm:text-base"><%= t(".faq.items.#{question}.a") %></p>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%# 13. Final call to action %>
+  <section id="acesso" class="py-14 sm:py-20" aria-labelledby="home-cta-title">
+    <div class="card card-lg bg-primary/10 border-primary/20 border">
+      <div class="card-body px-6 py-12 sm:px-12 sm:py-16">
+        <div class="max-w-2xl">
+          <h2 id="home-cta-title" class="card-title text-3xl font-bold tracking-tight text-balance sm:text-4xl"><%= t('.cta.title') %></h2>
+          <p class="text-base-content/80 mt-4 text-lg leading-relaxed"><%= t('.cta.body') %></p>
+
+          <div class="card-actions mt-8 flex flex-wrap items-center gap-3">
+            <% if user_signed_in? %>
+              <%= link_to dashboard_path, class: 'btn btn-primary gap-2 text-white' do %>
+                <%= t('.hero.cta_dashboard') %>
+                <span class="icon-[tabler--arrow-right] size-4" aria-hidden="true"></span>
+              <% end %>
+            <% else %>
+              <%= link_to new_user_session_path, class: 'btn btn-primary gap-2 text-white' do %>
+                <%= t('.hero.cta_sign_in') %>
+                <span class="icon-[tabler--arrow-right] size-4" aria-hidden="true"></span>
+              <% end %>
+            <% end %>
+            <a href="#familia" class="link link-primary text-sm no-underline"><%= t('.cta.family_link') %></a>
+          </div>
+
+          <p class="text-base-content/80 mt-5 text-sm"><%= t('.cta.note') %></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%# 14. Footer %>
+  <footer class="border-base-content/10 mt-8 border-t py-10">
+    <div class="footer">
+      <aside class="max-w-xs">
+        <div class="flex items-center gap-2.5">
+          <span class="icon-[tabler--heart-handshake] text-primary size-7" aria-hidden="true"></span>
+          <span class="text-lg font-semibold">MedieNote</span>
+        </div>
+        <p class="text-base-content/80 mt-3 text-sm leading-relaxed"><%= t('.footer.tagline') %></p>
+      </aside>
+
+      <nav aria-labelledby="home-footer-product">
+        <h2 id="home-footer-product" class="footer-title"><%= t('.footer.product_title') %></h2>
+        <% [
+             ['#ronda', t('.footer.links.round')],
+             ['#recursos', t('.footer.links.features')],
+             ['#medicacao', t('.footer.links.medication')],
+             ['#offline', t('.footer.links.offline')],
+             ['#privacidade', t('.footer.links.privacy')],
+             ['#familia', t('.footer.links.family')]
+           ].each do |href, label| %>
+          <a class="link link-hover" href="<%= href %>"><%= label %></a>
+        <% end %>
+      </nav>
+
+      <nav aria-labelledby="home-footer-access">
+        <h2 id="home-footer-access" class="footer-title"><%= t('.footer.access_title') %></h2>
+        <% if user_signed_in? %>
+          <%= link_to t('.hero.cta_dashboard'), dashboard_path, class: 'btn btn-primary btn-sm text-white' %>
+        <% else %>
+          <%= link_to t('.hero.cta_sign_in'), new_user_session_path, class: 'btn btn-primary btn-sm text-white' %>
+        <% end %>
+        <a href="#privacidade" class="link link-hover"><%= t('.footer.privacy_link') %></a>
+        <%= render 'layouts/partials/dpo_contact' %>
+      </nav>
+    </div>
+
+    <div class="border-base-content/10 mt-8 flex flex-col gap-2 border-t pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-base-content/80"><%= t('.footer.copyright', year: Date.current.year) %></p>
+      <p class="text-base-content/80"><%= t('.footer.made_in') %></p>
+    </div>
+  </footer>
+</div>

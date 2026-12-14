@@ -1,10 +1,18 @@
-<header class="border-base-300 bg-base-100 border-b">
-  <nav class="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-2" aria-label="<%= t('navigation.primary') %>">
-    <div class="flex flex-1 items-center gap-2">
-      <%= link_to 'MedieNote', root_path, class: 'text-xl font-bold no-underline' %>
+<% landing_links = [
+     [t('navigation.landing.round'), root_path(anchor: 'ronda')],
+     [t('navigation.landing.features'), root_path(anchor: 'recursos')],
+     [t('navigation.landing.medication'), root_path(anchor: 'medicacao')],
+     [t('navigation.landing.privacy'), root_path(anchor: 'privacidade')],
+     [t('navigation.landing.family'), root_path(anchor: 'familia')]
+   ] %>
+
+<header class="border-base-content/10 bg-base-100 border-b">
+  <nav class="navbar mx-auto max-w-6xl gap-2 px-4 py-2" aria-label="<%= t('navigation.primary') %>">
+    <div class="navbar-start flex-1 flex-wrap items-center gap-2">
+      <%= link_to 'MedieNote', root_path, class: 'link link-neutral text-xl font-bold no-underline' %>
 
       <% if user_signed_in? %>
-        <ul class="menu menu-horizontal flex-wrap gap-1">
+        <ul class="menu menu-horizontal flex-wrap gap-1 p-0">
           <% navigation_items.each do |item| %>
             <% active = navigation_active?(item[:path]) %>
             <li>
@@ -17,13 +25,38 @@
       <% end %>
     </div>
 
-    <div class="flex items-center gap-2">
+    <% unless user_signed_in? %>
+      <div class="navbar-center hidden justify-center lg:flex">
+        <ul class="menu menu-horizontal p-0 font-medium">
+          <% landing_links.each do |label, href| %>
+            <li><a href="<%= href %>"><%= label %></a></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="navbar-end flex-1 items-center gap-2">
       <% if user_signed_in? %>
         <%= render 'layouts/partials/connectivity' %>
         <span class="hidden text-sm md:inline"><%= current_user.email %></span>
         <%= render 'layouts/partials/sign_out' %>
       <% else %>
-        <%= link_to t('navigation.sign_in'), new_user_session_path, class: 'btn btn-primary' %>
+        <div class="dropdown relative inline-flex lg:hidden">
+          <button id="navbar-menu" type="button" class="dropdown-toggle btn btn-text btn-secondary btn-square" aria-haspopup="menu" aria-expanded="false" aria-label="<%= t('navigation.open_menu') %>">
+            <span class="icon-[tabler--menu-2] dropdown-open:hidden size-5" aria-hidden="true"></span>
+            <span class="icon-[tabler--x] dropdown-open:block hidden size-5" aria-hidden="true"></span>
+          </button>
+          <ul class="dropdown-menu dropdown-open:opacity-100 hidden min-w-60" role="menu" aria-orientation="vertical" aria-labelledby="navbar-menu">
+            <% landing_links.each do |label, href| %>
+              <li><a class="dropdown-item" role="menuitem" href="<%= href %>"><%= label %></a></li>
+            <% end %>
+          </ul>
+        </div>
+
+        <%= link_to new_user_session_path, class: 'btn btn-primary gap-1.5' do %>
+          <%= t('navigation.sign_in') %>
+          <span class="icon-[tabler--arrow-right] rtl:rotate-180 size-4 max-sm:hidden" aria-hidden="true"></span>
+        <% end %>
       <% end %>
     </div>
   </nav>
