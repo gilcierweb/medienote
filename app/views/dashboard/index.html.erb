@@ -16,8 +16,8 @@
                    extra_class: 'mb-6') %>
 <% end %>
 
-<div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-  <%= link_to residents_path, class: 'card shadow-base-300/10 shadow-md hover:bg-base-200' do %>
+<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <%= link_to residents_path, class: 'card shadow-base-300/10 shadow-md transition-colors hover:bg-base-200' do %>
     <div class="card-body flex-row items-center gap-4">
       <div class="avatar avatar-placeholder">
         <div class="text-success bg-success/20 rounded-field size-11.5">
@@ -31,7 +31,7 @@
     </div>
   <% end %>
 
-  <%= link_to daily_records_path, class: 'card shadow-base-300/10 shadow-md hover:bg-base-200' do %>
+  <%= link_to daily_records_path, class: 'card shadow-base-300/10 shadow-md transition-colors hover:bg-base-200' do %>
     <div class="card-body flex-row items-center gap-4">
       <div class="avatar avatar-placeholder">
         <div class="text-primary bg-primary/20 rounded-field size-11.5">
@@ -46,7 +46,7 @@
     </div>
   <% end %>
 
-  <%= link_to incidents_path, class: 'card shadow-base-300/10 shadow-md hover:bg-base-200' do %>
+  <%= link_to incidents_path, class: 'card shadow-base-300/10 shadow-md transition-colors hover:bg-base-200' do %>
     <div class="card-body flex-row items-center gap-4">
       <div class="avatar avatar-placeholder">
         <div class="text-error bg-error/20 rounded-field size-11.5">
@@ -61,7 +61,7 @@
     </div>
   <% end %>
 
-  <%= link_to devices_path, class: 'card shadow-base-300/10 shadow-md hover:bg-base-200' do %>
+  <%= link_to devices_path, class: 'card shadow-base-300/10 shadow-md transition-colors hover:bg-base-200' do %>
     <div class="card-body flex-row items-center gap-4">
       <div class="avatar avatar-placeholder">
         <div class="text-warning bg-warning/20 rounded-field size-11.5">
@@ -128,7 +128,7 @@
       <% if @today_pending_preview.any? %>
         <ul class="flex flex-col gap-2">
           <% @today_pending_preview.each do |resident| %>
-            <li class="border-base-content/20 rounded-box flex flex-wrap items-center justify-between gap-2 border px-4 py-2">
+            <li class="border-base-content/20 rounded-box flex flex-wrap items-center justify-between gap-2 border px-4 py-2 transition-colors hover:bg-base-200/40">
               <span class="flex items-center gap-2 text-sm font-medium">
                 <span class="icon-[tabler--user] text-base-content/80 size-4"></span>
                 <%= resident.full_name %>
@@ -156,7 +156,7 @@
       <% if @recent_incidents.any? %>
         <ul class="flex flex-col gap-3">
           <% @recent_incidents.each do |incident| %>
-            <li class="border-base-content/20 rounded-box flex flex-col gap-1 border px-4 py-3">
+            <li class="border-base-content/20 rounded-box flex flex-col gap-1 border px-4 py-3 transition-colors hover:bg-base-200/40">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="badge badge-soft rounded-field <%= incident_severity_badge_class(incident) %>">
                   <%= enum_label(incident, :severity) %>
@@ -198,7 +198,7 @@
         </thead>
         <tbody>
           <% @recent_records.each do |record| %>
-            <tr>
+            <tr class="transition-colors hover:bg-base-200/50">
               <td><%= link_to record.resident.full_name, daily_record_path(record), class: 'link font-medium' %></td>
               <td><%= l(record.recorded_on) %></td>
               <td>
@@ -224,8 +224,8 @@
   <div class="card-body gap-4">
     <h2 class="card-title text-lg"><%= t('.shortcuts') %></h2>
 
-    <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-      <%= link_to daily_records_path, class: 'border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3 hover:bg-base-200' do %>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <%= link_to daily_records_path, class: 'border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3 transition-colors hover:bg-base-200' do %>
         <div class="avatar avatar-placeholder">
           <div class="text-primary bg-primary/20 rounded-field size-11.5">
             <span class="icon-[tabler--clipboard-list] size-6.5"></span>
@@ -237,7 +237,7 @@
         </div>
       <% end %>
 
-      <%= link_to residents_path, class: 'border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3 hover:bg-base-200' do %>
+      <%= link_to residents_path, class: 'border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3 transition-colors hover:bg-base-200' do %>
         <div class="avatar avatar-placeholder">
           <div class="text-success bg-success/20 rounded-field size-11.5">
             <span class="icon-[tabler--users] size-6.5"></span>
@@ -249,7 +249,7 @@
         </div>
       <% end %>
 
-      <%= link_to devices_path, class: 'border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3 hover:bg-base-200' do %>
+      <%= link_to devices_path, class: 'border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3 transition-colors hover:bg-base-200' do %>
         <div class="avatar avatar-placeholder">
           <div class="text-warning bg-warning/20 rounded-field size-11.5">
             <span class="icon-[tabler--device-tablet] size-6.5"></span>
@@ -262,7 +262,7 @@
       <% end %>
 
       <% if can?(:read, Audited::Audit) %>
-        <%= link_to audits_path, class: 'border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3 hover:bg-base-200' do %>
+        <%= link_to audits_path, class: 'border-base-content/20 rounded-box flex items-center gap-4 border px-4 py-3 transition-colors hover:bg-base-200' do %>
           <div class="avatar avatar-placeholder">
             <div class="text-accent bg-accent/20 rounded-field size-11.5">
               <span class="icon-[tabler--history] size-6.5"></span>

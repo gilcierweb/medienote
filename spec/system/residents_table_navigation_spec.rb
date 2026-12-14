@@ -42,7 +42,7 @@ RSpec.describe 'Residents table navigation', type: :feature, js: true do
     resident = create(:resident, full_name: 'Aberta Synthetic')
 
     visit residents_path
-    find("a[aria-label='Ver']").click
+    find("a[aria-label='Ver Aberta Synthetic']").click
 
     expect(page).to have_current_path(resident_path(resident))
     expect(page).to have_content('Aberta Synthetic')

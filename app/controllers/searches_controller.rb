@@ -6,7 +6,7 @@ class SearchesController < AuthenticatedController
   def show
     @query = params[:q].to_s.strip
     @residents = search(Resident, :full_name)
-    @prescriptions = search(MedicationPrescription, :name)
+    @prescriptions = search(MedicationPrescription, :name).includes(:resident)
     @records = search_records
   end
 

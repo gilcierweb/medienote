@@ -1,35 +1,57 @@
 <% breadcrumb :residents %>
-<div class="my-6 flex flex-wrap items-center justify-between gap-3">
-  <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
+<div class="my-6 flex flex-wrap items-start justify-between gap-4">
+  <div>
+    <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
+    <p class="text-base-content/70 mt-1 text-sm"><%= t('.subtitle', default: 'Acompanhe os residentes e acesse rapidamente a ficha, a ronda e as medicações.') %></p>
+  </div>
 
-  <%= link_to new_resident_path, class: 'btn btn-primary' do %>
-    <span class="icon-[tabler--plus] size-5"></span>
+  <%= link_to new_resident_path, class: 'btn btn-primary gap-2' do %>
+    <span class="icon-[tabler--plus] size-5" aria-hidden="true"></span>
     <%= t('.new') %>
   <% end %>
 </div>
 
 <div class="rounded-box shadow-base-300/10 bg-base-100 w-full shadow-md">
-  <div class="p-4">
+  <div class="border-base-content/10 border-b p-4">
     <%= form_with url: residents_path, method: :get,
                   data: { turbo_frame: 'residents_results', turbo_action: 'advance' },
-                  class: 'flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between' do |form| %>
-      <%= form.select :status,
-                      Resident.statuses.keys.map { |status| [t("residents.statuses.#{status}"), status] },
-                      { include_blank: t('.all_statuses'), selected: params[:status] },
-                      class: 'select max-w-xs',
-                      'aria-label': t('.status') %>
+                  class: 'flex flex-col gap-3 sm:flex-row sm:items-end' do |form| %>
+      <div class="flex flex-col gap-1">
+        <%= form.label :status, t('.status'), class: 'label-text text-sm font-medium' %>
+        <%= form.select :status,
+                        Resident.statuses.keys.map { |status| [t("residents.statuses.#{status}"), status] },
+                        { include_blank: t('.all_statuses'), selected: params[:status] },
+                        class: 'select w-full sm:w-48',
+                        onchange: 'this.form.requestSubmit()' %>
+      </div>
 
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div class="input max-w-xs">
-          <span class="icon-[tabler--search] text-base-content/80 my-auto me-3 size-5 shrink-0"></span>
-          <%= form.search_field :q, value: params[:q], class: 'grow', placeholder: t('.search'), 'aria-label': t('.search') %>
+      <div class="flex flex-col gap-1 sm:flex-1 sm:max-w-sm">
+        <%= form.label :q, t('.search_label', default: 'Buscar por nome'), class: 'label-text text-sm font-medium' %>
+        <div class="input w-full">
+          <span class="icon-[tabler--search] text-base-content/70 my-auto me-2 size-5 shrink-0" aria-hidden="true"></span>
+          <%= form.search_field :q, value: params[:q], class: 'grow', placeholder: t('.search'), autocomplete: 'off' %>
         </div>
+      </div>
+
+      <div class="flex items-center gap-2">
         <%= form.submit t('.filter'), class: 'btn btn-soft btn-secondary' %>
       </div>
     <% end %>
   </div>
 
   <%= turbo_frame_tag 'residents_results' do %>
+    <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+      <p class="text-base-content/70 text-sm">
+        <%= t('.showing', from: @pagy.from, to: @pagy.to, count: @pagy.count) %>
+      </p>
+      <% if params[:status].present? || params[:q].present? %>
+        <%= link_to residents_path, class: 'btn btn-text btn-sm gap-1', data: { turbo_frame: 'residents_results', turbo_action: 'advance' } do %>
+          <span class="icon-[tabler--x] size-4" aria-hidden="true"></span>
+          <%= t('.clear', default: 'Limpar filtros') %>
+        <% end %>
+      <% end %>
+    </div>
+
     <% if @residents.any? %>
       <div class="overflow-x-auto">
         <table id="residents" class="table">
@@ -37,46 +59,54 @@
           <thead>
             <tr>
               <th scope="col"><%= t('.resident') %></th>
-              <th scope="col"><%= Resident.human_attribute_name(:status) %></th>
-              <th scope="col"><%= Resident.human_attribute_name(:admission_on) %></th>
-              <th scope="col" class="text-end"><%= t('.actions') %></th>
+              <th scope="col" class="w-36"><%= Resident.human_attribute_name(:status) %></th>
+              <th scope="col" class="hidden w-36 md:table-cell"><%= Resident.human_attribute_name(:admission_on) %></th>
+              <th scope="col" class="w-24 text-end"><%= t('.actions') %></th>
             </tr>
           </thead>
           <tbody>
             <% @residents.each do |resident| %>
-              <tr>
+              <tr class="hover">
                 <td>
                   <div class="flex items-center gap-3">
                     <div class="avatar <%= 'avatar-placeholder' unless resident.photo.attached? %>">
                       <div class="bg-base-content/10 rounded-field size-10">
                         <% if resident.photo.attached? %>
-                          <img src="<%= resident_photo_path(resident) %>" alt="<%= t('.photo_alt', name: resident.full_name) %>">
+                          <img src="<%= resident_photo_path(resident) %>" alt="<%= t('.photo_alt', name: resident.full_name) %>" loading="lazy">
                         <% else %>
-                          <span class="icon-[tabler--user] size-5"></span>
+                          <span class="icon-[tabler--user] text-base-content/70 size-5" aria-hidden="true"></span>
                         <% end %>
                       </div>
                     </div>
-                    <div>
-                      <%= link_to resident.full_name, resident_path(resident), class: 'resident-name font-medium', data: { turbo_frame: '_top' } %>
-                      <div class="text-sm opacity-80">
-                        <%= resident.room_number.present? ? "#{Resident.human_attribute_name(:room_number)} #{resident.room_number}" : t('.no_room') %>
+                    <div class="min-w-0">
+                      <%= link_to resident.full_name, resident_path(resident), class: 'resident-name link-hover block truncate font-medium', data: { turbo_frame: '_top' } %>
+                      <div class="text-base-content/70 mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
+                        <span class="inline-flex items-center gap-1">
+                          <span class="icon-[tabler--bed] size-3.5" aria-hidden="true"></span>
+                          <%= resident.room_number.present? ? t('.room', default: "Quarto %{number}", number: resident.room_number) : t('.no_room') %>
+                        </span>
+                        <% if resident.admission_on %>
+                          <span class="text-base-content/50 md:hidden" aria-hidden="true">·</span>
+                          <span class="md:hidden"><%= t('.admitted', default: 'Admissão') %> <%= l(resident.admission_on, format: :default) %></span>
+                        <% end %>
                       </div>
                     </div>
                   </div>
                 </td>
                 <td>
-                  <span class="badge badge-soft rounded-field <%= resident_status_badge_class(resident) %>">
+                  <span class="badge badge-soft rounded-field <%= resident_status_badge_class(resident) %> whitespace-nowrap">
                     <%= t("residents.statuses.#{resident.status}") %>
                   </span>
                 </td>
-                <td><%= resident.admission_on ? l(resident.admission_on, format: :default) : '—' %></td>
-                <td class="text-end">
-                  <div class="flex justify-end">
-                    <%= link_to resident_path(resident), class: 'btn btn-circle btn-text btn-sm', aria: { label: t('.view') }, data: { turbo_frame: '_top' } do %>
-                      <span class="icon-[tabler--eye] size-5"></span>
+                <td class="hidden text-base-content/80 md:table-cell"><%= resident.admission_on ? l(resident.admission_on, format: :default) : '—' %></td>
+                <td>
+                  <div class="flex justify-end gap-1">
+                    <%= link_to resident_path(resident), class: 'btn btn-text btn-sm gap-1', aria: { label: t('.view_name', default: "Ver %{name}", name: resident.full_name) }, data: { turbo_frame: '_top' } do %>
+                      <span class="icon-[tabler--chevron-right] size-5" aria-hidden="true"></span>
+                      <span class="hidden sm:inline"><%= t('.view') %></span>
                     <% end %>
-                    <%= link_to edit_resident_path(resident), class: 'btn btn-circle btn-text btn-sm', aria: { label: t('.edit') }, data: { turbo_frame: '_top' } do %>
-                      <span class="icon-[tabler--pencil] size-5"></span>
+                    <%= link_to edit_resident_path(resident), class: 'btn btn-circle btn-text btn-sm', aria: { label: t('.edit_name', default: "Editar %{name}", name: resident.full_name) }, data: { turbo_frame: '_top' } do %>
+                      <span class="icon-[tabler--pencil] size-5" aria-hidden="true"></span>
                     <% end %>
                   </div>
                 </td>
@@ -86,16 +116,30 @@
         </table>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 px-4 pb-4 pt-2">
-        <div class="text-base-content/80 text-sm">
-          <%= t('.showing', from: @pagy.from, to: @pagy.to, count: @pagy.count) %>
-        </div>
+      <div class="border-base-content/10 flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3">
+        <p class="text-base-content/70 text-sm">
+          <%= t('.page_hint', default: 'Selecione um residente para abrir a ficha e registrar a ronda.') %>
+        </p>
         <%== @pagy.series_nav(anchor_string: 'data-turbo-frame="residents_results"') %>
       </div>
     <% else %>
-      <div class="flex min-h-60 flex-col items-center justify-center gap-2 px-4 pb-6 text-center">
-        <span class="icon-[tabler--users] size-8"></span>
-        <span><%= t('.empty') %></span>
+      <div class="flex min-h-60 flex-col items-center justify-center gap-3 px-6 py-10 text-center">
+        <div class="bg-base-200 rounded-full p-4">
+          <span class="icon-[tabler--users] text-base-content/60 block size-8" aria-hidden="true"></span>
+        </div>
+        <div>
+          <p class="font-medium"><%= t('.empty_title', default: 'Nenhum residente encontrado') %></p>
+          <p class="text-base-content/70 mt-1 text-sm">
+            <% if params[:status].present? || params[:q].present? %>
+              <%= t('.empty_filtered', default: 'Tente ajustar a busca ou limpar os filtros.') %>
+            <% else %>
+              <%= t('.empty') %>
+            <% end %>
+          </p>
+        </div>
+        <% if params[:status].present? || params[:q].present? %>
+          <%= link_to t('.clear', default: 'Limpar filtros'), residents_path, class: 'btn btn-soft btn-secondary btn-sm', data: { turbo_frame: 'residents_results', turbo_action: 'advance' } %>
+        <% end %>
       </div>
     <% end %>
   <% end %>

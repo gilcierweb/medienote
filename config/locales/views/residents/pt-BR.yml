@@ -7,19 +7,29 @@ pt-BR:
       archived: Arquivado
     index:
       title: Residentes
+      subtitle: Acompanhe os residentes e acesse rapidamente a ficha, a ronda e as medicações.
       new: Novo residente
       search: Buscar por nome
+      search_label: Buscar por nome
       status: Situação
       all_statuses: Todas as situações
       filter: Filtrar
+      clear: Limpar filtros
       resident: Residente
       actions: Ações
       view: Ver
+      view_name: "Ver %{name}"
       edit: Editar
+      edit_name: "Editar %{name}"
       photo_alt: Foto de %{name}
       no_room: Sem quarto
+      room: "Quarto %{number}"
+      admitted: Admissão
       empty: Nenhum residente encontrado.
+      empty_title: Nenhum residente encontrado
+      empty_filtered: Tente ajustar a busca ou limpar os filtros.
       showing: 'Exibindo %{from}-%{to} de %{count} residentes'
+      page_hint: Selecione um residente para abrir a ficha e registrar a ronda.
     show:
       photo_alt: Foto de %{name}
       room_number_label: "Quarto %{number}"
@@ -48,6 +58,8 @@ pt-BR:
         status_no_shift: Sem turno
       alerts:
         title: Pontos de atenção
+        severe: grave(s)
+        high: de alta gravidade
       last_round:
         title: Última ronda
         empty: Nenhuma ronda concluída ainda.
@@ -60,6 +72,7 @@ pt-BR:
         title: Medicações ativas
         empty: Nenhuma medicação ativa.
         next_dose: "Próxima dose às %{time}:"
+        next_dose_label: "Próxima dose:"
         no_next_dose: Nenhuma dose agendada.
         overdue:
           one: 1 dose atrasada hoje.
@@ -68,8 +81,12 @@ pt-BR:
         open: Ver todas
       incidents:
         title: Incidentes recentes
+        recent_count:
+          one: Último incidente
+          other: "Últimos %{count}"
         empty: Nenhum incidente recente.
         open: Abrir registro
+        open_record: Ver registro da ronda
     new:
       title: Novo residente
       back: Voltar

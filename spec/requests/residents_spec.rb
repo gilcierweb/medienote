@@ -258,7 +258,7 @@ RSpec.describe 'Residents', type: :request do
 
       get resident_path(resident)
 
-      expect(section_labels).to eq([ 'Visão geral', 'Medicações', 'Histórico mensal', 'Família', 'Privacidade' ])
+      expect(section_labels).to eq([ 'Visão geral', 'Medicações', 'Família', 'Privacidade', 'Histórico mensal' ])
       expect(response.body).not_to include('Mais ações')
       expect(Nokogiri::HTML(response.body).at_css('nav[aria-label="Seções do residente"] a[aria-current="page"]').text.squish)
         .to eq('Visão geral')

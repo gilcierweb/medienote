@@ -75,16 +75,16 @@
               <% end %>
             <% end %>
             <% if severe_allergies.positive? %>
-              <span class="badge badge-soft badge-error gap-1 rounded-field py-3">
+              <a href="#resident-allergies" class="badge badge-soft badge-error gap-1 rounded-field py-3">
                 <span class="icon-[tabler--alert-triangle] size-4" aria-hidden="true"></span>
-                <%= t('.allergies.title') %>: <%= severe_allergies %>
-              </span>
+                <%= t('.allergies.title') %>: <%= severe_allergies %> <%= t('.alerts.severe', default: 'grave(s)') %>
+              </a>
             <% end %>
             <% if high_incidents.positive? %>
-              <span class="badge badge-soft badge-error gap-1 rounded-field py-3">
+              <a href="#resident-incidents" class="badge badge-soft badge-error gap-1 rounded-field py-3">
                 <span class="icon-[tabler--alert-circle] size-4" aria-hidden="true"></span>
-                <%= t('.incidents.title') %>: <%= high_incidents %>
-              </span>
+                <%= t('.incidents.title') %>: <%= high_incidents %> <%= t('.alerts.high', default: 'de alta gravidade') %>
+              </a>
             <% end %>
           </div>
         </div>
@@ -124,36 +124,47 @@
               </div>
             <% end %>
           </div>
-          <%= link_to t('.last_round.open'), daily_record_path(@last_completed_record), class: 'btn btn-text btn-sm self-start' %>
+          <%= link_to daily_record_path(@last_completed_record), class: 'btn btn-text btn-sm self-start gap-1 px-0' do %>
+            <span><%= t('.last_round.open') %></span>
+            <span class="icon-[tabler--arrow-right] size-4" aria-hidden="true"></span>
+          <% end %>
         <% else %>
-          <p class="text-base-content/80 text-sm"><%= t('.last_round.empty') %></p>
+          <p class="text-base-content/70 text-sm"><%= t('.last_round.empty') %></p>
         <% end %>
       </div>
     </div>
 
-    <div class="card shadow-base-300/10 shadow-md">
+    <div id="resident-incidents" class="card shadow-base-300/10 shadow-md scroll-mt-4">
       <div class="card-body gap-4">
-        <h2 class="card-title text-lg">
-          <span class="icon-[tabler--alert-circle] size-5" aria-hidden="true"></span>
-          <%= t('.incidents.title') %>
-        </h2>
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="card-title text-lg">
+            <span class="icon-[tabler--alert-circle] size-5" aria-hidden="true"></span>
+            <%= t('.incidents.title') %>
+          </h2>
+          <% if @recent_incidents.any? %>
+            <span class="text-base-content/70 text-sm"><%= t('.incidents.recent_count', default: 'Últimos %{count}', count: @recent_incidents.size) %></span>
+          <% end %>
+        </div>
 
         <% if @recent_incidents.any? %>
-          <ul class="flex flex-col gap-2">
+          <ul class="flex flex-col gap-3">
             <% @recent_incidents.each do |incident| %>
-              <li class="border-base-content/20 rounded-box flex flex-col gap-1 border px-3 py-2 <%= 'border-error/40 bg-error/5' if incident.severity == 'high' %>">
+              <li class="border-base-content/15 rounded-box flex flex-col gap-2 border px-3 py-3 <%= 'border-error/30 bg-error/5' if incident.severity == 'high' %>">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="badge badge-soft rounded-field <%= incident_severity_badge_class(incident) %>">
                     <%= enum_label(incident, :severity) %>
                   </span>
-                  <span class="text-base-content/80 text-xs"><%= l(incident.occurred_at, format: :default) %></span>
+                  <span class="text-base-content/70 text-xs"><%= l(incident.occurred_at, format: :default) %></span>
                 </div>
-                <%= link_to t('.incidents.open'), daily_record_path(incident.daily_record), class: 'link text-sm font-medium' %>
+                <%= link_to daily_record_path(incident.daily_record), class: 'btn btn-text btn-sm self-start gap-1 px-0' do %>
+                  <span><%= t('.incidents.open_record', default: 'Ver registro da ronda') %></span>
+                  <span class="icon-[tabler--arrow-right] size-4" aria-hidden="true"></span>
+                <% end %>
               </li>
             <% end %>
           </ul>
         <% else %>
-          <p class="text-base-content/80 text-sm"><%= t('.incidents.empty') %></p>
+          <p class="text-base-content/70 text-sm"><%= t('.incidents.empty') %></p>
         <% end %>
       </div>
     </div>
@@ -161,7 +172,7 @@
 
   <div class="flex flex-col gap-6">
     <% if @active_allergies %>
-      <div class="card shadow-base-300/10 shadow-md <%= 'border-error/30 border' if @active_allergies.any? %>">
+      <div id="resident-allergies" class="card shadow-base-300/10 shadow-md scroll-mt-4 <%= 'border-error/30 border' if @active_allergies.any? %>">
         <div class="card-body gap-3">
           <h2 class="card-title text-lg">
             <span class="icon-[tabler--alert-triangle] text-warning size-5" aria-hidden="true"></span>
@@ -174,7 +185,7 @@
           <% if @active_allergies.any? %>
             <ul class="flex flex-col gap-2">
               <% @active_allergies.each do |allergy| %>
-                <li class="flex flex-wrap items-center justify-between gap-2">
+                <li class="border-base-content/10 flex flex-wrap items-center justify-between gap-2 rounded-box border px-3 py-2">
                   <span class="font-medium"><%= allergy.substance %></span>
                   <span class="badge badge-soft rounded-field <%= allergy_severity_badge_class(allergy) %>">
                     <%= enum_label(allergy, :severity) %>
@@ -183,7 +194,7 @@
               <% end %>
             </ul>
           <% else %>
-            <p class="text-base-content/80 text-sm"><%= t('.allergies.empty') %></p>
+            <p class="text-base-content/70 text-sm"><%= t('.allergies.empty') %></p>
           <% end %>
         </div>
       </div>
@@ -192,43 +203,54 @@
     <% if @active_prescriptions %>
       <div class="card shadow-base-300/10 shadow-md">
         <div class="card-body gap-3">
-          <h2 class="card-title text-lg">
-            <span class="icon-[tabler--pill] size-5" aria-hidden="true"></span>
-            <%= t('.medications.title') %>
-          </h2>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="card-title text-lg">
+              <span class="icon-[tabler--pill] size-5" aria-hidden="true"></span>
+              <%= t('.medications.title') %>
+            </h2>
+            <% if @active_prescriptions.any? %>
+              <span class="text-base-content/70 text-sm"><%= @active_prescriptions.size %></span>
+            <% end %>
+          </div>
 
           <% if @medication_agenda.overdue_count.positive? %>
-            <p class="badge badge-soft badge-warning rounded-field self-start gap-1">
+            <%= link_to resident_medication_prescriptions_path(@resident), class: 'alert alert-warning alert-soft py-2 text-sm' do %>
               <span class="icon-[tabler--clock-exclamation] size-4" aria-hidden="true"></span>
-              <%= t('.medications.overdue', count: @medication_agenda.overdue_count) %>
-            </p>
+              <span><%= t('.medications.overdue', count: @medication_agenda.overdue_count) %></span>
+            <% end %>
           <% end %>
 
           <% if @medication_agenda.next_dose %>
             <% time, prescription = @medication_agenda.next_dose %>
             <p class="text-sm">
-              <%= t('.medications.next_dose', time: l(time, format: :default)) %>
+              <span class="text-base-content/70"><%= t('.medications.next_dose_label', default: 'Próxima dose:') %></span>
+              <span class="font-medium"><%= l(time, format: :default) %></span>
+              <span class="text-base-content/70">·</span>
               <span class="font-medium"><%= prescription.name %></span>
             </p>
           <% else %>
-            <p class="text-base-content/80 text-sm"><%= t('.medications.no_next_dose') %></p>
+            <p class="text-base-content/70 text-sm"><%= t('.medications.no_next_dose') %></p>
           <% end %>
 
           <% if @active_prescriptions.any? %>
-            <ul class="flex flex-col gap-1">
+            <ul class="divide-base-content/10 divide-y">
               <% @active_prescriptions.first(5).each do |prescription| %>
-                <li class="flex flex-wrap items-center justify-between gap-2 text-sm">
+                <li class="flex flex-wrap items-center justify-between gap-2 py-2 text-sm first:pt-0 last:pb-0">
                   <span class="font-medium"><%= prescription.name %></span>
-                  <span class="text-base-content/80"><%= prescription.dose %></span>
+                  <span class="text-base-content/70"><%= prescription.dose %></span>
                 </li>
               <% end %>
             </ul>
             <% if @active_prescriptions.size > 5 %>
-              <p class="text-base-content/80 text-sm"><%= t('.medications.and_more', count: @active_prescriptions.size - 5) %></p>
+              <p class="text-base-content/70 text-sm"><%= t('.medications.and_more', count: @active_prescriptions.size - 5) %></p>
             <% end %>
-            <%= link_to t('.medications.open'), resident_medication_prescriptions_path(@resident), class: 'btn btn-text btn-sm self-start' %>
           <% else %>
-            <p class="text-base-content/80 text-sm"><%= t('.medications.empty') %></p>
+            <p class="text-base-content/70 text-sm"><%= t('.medications.empty') %></p>
+          <% end %>
+
+          <%= link_to resident_medication_prescriptions_path(@resident), class: 'btn btn-soft btn-secondary btn-sm self-start gap-2' do %>
+            <span><%= t('.medications.open') %></span>
+            <span class="icon-[tabler--arrow-right] size-4" aria-hidden="true"></span>
           <% end %>
         </div>
       </div>

@@ -5,9 +5,21 @@ pt-BR:
       title: Busca
       hint: Busque por residente, medicação ou registro.
       results_for: "Resultados para “%{query}”"
+      search_label: O que você procura?
+      search_placeholder: Nome do residente, medicação ou registro
+      search_action: Buscar
+      clear_search: Limpar busca
       residents: Residentes
+      residents_hint: Encontre pelo nome do morador.
       prescriptions: Medicações
+      prescriptions_hint: Busque pelo nome do medicamento.
       records: Registros
+      records_hint: Localize por nome do residente.
       none: Nenhum resultado.
+      no_results_title: Nada encontrado
+      no_results_help: "Não encontramos resultados para “%{query}”. Tente outro nome ou termo."
+      results_count:
+        one: "%{count} resultado"
+        other: "%{count} resultados"
       room_number: "Quarto %{number}"
       no_room: Sem quarto

@@ -6,7 +6,12 @@
       <% if user_signed_in? %>
         <ul class="menu menu-horizontal flex-wrap gap-1">
           <% navigation_items.each do |item| %>
-            <li><%= link_to item[:label], item[:path] %></li>
+            <% active = navigation_active?(item[:path]) %>
+            <li>
+              <%= link_to item[:label], item[:path],
+                          class: [ 'rounded-field transition-colors', ('menu-active font-medium' if active) ],
+                          aria: { current: ('page' if active) } %>
+            </li>
           <% end %>
         </ul>
       <% end %>
