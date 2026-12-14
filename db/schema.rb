@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_220000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_230000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -184,6 +184,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_220000) do
     t.datetime "updated_at", null: false
     t.index ["device_id"], name: "index_devices_on_device_id", unique: true
     t.index ["user_id", "revoked_at"], name: "index_devices_on_user_id_and_revoked_at"
+  end
+
+  create_table "family_members", force: :cascade do |t|
+    t.bigint "resident_id", null: false
+    t.bigint "user_id", null: false
+    t.bigint "authorized_by_id", null: false
+    t.integer "relationship", null: false
+    t.datetime "authorized_at", null: false
+    t.datetime "revoked_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["authorized_by_id"], name: "index_family_members_on_authorized_by_id"
+    t.index ["resident_id", "user_id"], name: "index_family_members_on_active_resident_and_user", unique: true, where: "(revoked_at IS NULL)"
+    t.index ["resident_id"], name: "index_family_members_on_resident_id"
+    t.index ["user_id"], name: "index_family_members_on_user_id"
   end
 
   create_table "medication_administrations", force: :cascade do |t|
@@ -372,6 +387,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_220000) do
   add_foreign_key "data_subject_requests", "residents", on_delete: :restrict
   add_foreign_key "data_subject_requests", "users", column: "handled_by_id", on_delete: :restrict
   add_foreign_key "devices", "users", on_delete: :restrict
+  add_foreign_key "family_members", "residents", on_delete: :restrict
+  add_foreign_key "family_members", "users", column: "authorized_by_id", on_delete: :restrict
+  add_foreign_key "family_members", "users", on_delete: :restrict
   add_foreign_key "medication_administrations", "medication_prescriptions", on_delete: :restrict
   add_foreign_key "medication_administrations", "users", column: "administered_by_id", on_delete: :restrict
   add_foreign_key "medication_administrations", "users", column: "second_check_by_id", on_delete: :restrict

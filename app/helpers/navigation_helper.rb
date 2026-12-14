@@ -2,6 +2,8 @@ module NavigationHelper
   # Single source of truth for the app navigation. Both the public navbar and
   # the authenticated sidebar render from this list, filtered by CanCan.
   def navigation_sections
+    return family_navigation_sections if family_only_user?
+
     sections = [
       {
         title: nil,
@@ -41,6 +43,15 @@ module NavigationHelper
   end
 
   private
+
+  # A family account sees only its own area, never the staff navigation.
+  def family_only_user?
+    current_user.has_role?(:family) && !current_user.staff?
+  end
+
+  def family_navigation_sections
+    [ { title: nil, items: [ navigation_item(:family_area, family_residents_path, "icon-[tabler--users]") ] } ]
+  end
 
   def navigation_item(key, path, icon)
     { key: key, path: path, icon: icon, label: t("navigation.#{key}") }

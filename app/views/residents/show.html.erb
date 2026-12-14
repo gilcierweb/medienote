@@ -34,6 +34,9 @@
         <% if can?(:read, DataSubjectRequest) %>
           <%= link_to t('.privacy'), resident_data_subject_requests_path(@resident), class: 'btn btn-soft btn-secondary' %>
         <% end %>
+        <% if can?(:manage, FamilyMember) %>
+          <%= link_to t('.family'), resident_family_members_path(@resident), class: 'btn btn-soft btn-primary' %>
+        <% end %>
         <%= link_to t('.back'), residents_path, class: 'btn btn-text' %>
       </div>
     </div>

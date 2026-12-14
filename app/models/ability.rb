@@ -18,10 +18,13 @@ class Ability
       can :manage, ResidentAllergy
       can :manage, DataSubjectRequest
       can :manage, Consent
+      can :manage, FamilyMember
       can :read, Audited::Audit
       can :read, AccessLog
       can %i[read create], ReportExport
       can %i[read destroy], Device
+    elsif user.has_role?(:family)
+      can :read, FamilyMember, user_id: user.id
     elsif user.has_role?(:nurse) || user.has_role?(:caregiver)
       can :read, Resident
       can :read, DailyRecord

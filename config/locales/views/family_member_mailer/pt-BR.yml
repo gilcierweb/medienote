@@ -1,0 +1,10 @@
+---
+pt-BR:
+  family_member_mailer:
+    access_granted:
+      subject: Acesso à área da família autorizado
+      greeting: "Olá, %{name}."
+      intro: "Seu acesso ao resumo de cuidado de %{resident} foi autorizado pela instituição."
+      hint: Você verá apenas um resumo estruturado do dia; anotações clínicas não são exibidas.
+      open_portal: Abrir a área da família
+      team_hint: Em dúvidas, fale com a equipe assistencial.

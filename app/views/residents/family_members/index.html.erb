@@ -1,0 +1,105 @@
+<% breadcrumb :family_members, @resident %>
+<div class="my-6 flex flex-wrap items-center justify-between gap-3">
+  <div>
+    <h1 class="text-2xl font-bold"><%= t('.title', name: @resident.full_name) %></h1>
+    <p class="text-base-content/70"><%= t('.subtitle') %></p>
+  </div>
+
+  <%= link_to resident_path(@resident), class: 'btn btn-text' do %>
+    <span class="icon-[tabler--arrow-left] size-5"></span>
+    <%= t('.back') %>
+  <% end %>
+</div>
+
+<div class="grid gap-6 xl:grid-cols-3">
+  <div class="card shadow-base-300/10 shadow-md">
+    <div class="card-body gap-4">
+      <h2 class="card-title text-xl">
+        <span class="icon-[tabler--users] size-5"></span>
+        <%= t('.links') %>
+      </h2>
+
+      <% if @active_family_members.any? %>
+        <ul class="flex flex-col gap-2">
+          <% @active_family_members.each do |link| %>
+            <li class="border-base-content/20 rounded-box flex items-start justify-between gap-2 border px-3 py-2">
+              <div>
+                <p class="font-semibold"><%= link.user.profile&.full_name.presence || link.user.email %></p>
+                <p class="text-base-content/60 text-sm"><%= link.user.email %></p>
+                <p class="text-base-content/60 text-sm">
+                  <%= enum_label(link, :relationship) %> · <%= l(link.authorized_at, format: :default) %>
+                </p>
+                <span class="badge badge-soft badge-success rounded-field"><%= t('.active') %></span>
+              </div>
+
+              <%= button_to revoke_resident_family_member_path(@resident, link), method: :patch,
+                            class: 'btn btn-circle btn-text btn-sm text-error',
+                            form: { data: { turbo_confirm: t('.confirm_revoke') } } do %>
+                <span class="icon-[tabler--x] size-5"></span>
+                <span class="sr-only"><%= t('.revoke') %></span>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="text-base-content/60"><%= t('.links_empty') %></p>
+      <% end %>
+
+      <% if @revoked_family_members.any? %>
+        <h3 class="text-base-content/80 pt-2 text-sm font-semibold uppercase"><%= t('.history') %></h3>
+        <ul class="flex flex-col gap-1">
+          <% @revoked_family_members.each do |link| %>
+            <li class="text-base-content/60 flex flex-wrap items-center justify-between gap-2 text-sm">
+              <span><%= link.user.email %> · <%= enum_label(link, :relationship) %></span>
+              <span><%= t('.revoked_at', date: l(link.revoked_at, format: :default)) %></span>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="card shadow-base-300/10 shadow-md xl:col-span-2">
+    <div class="card-body gap-4">
+      <h2 class="card-title text-xl">
+        <span class="icon-[tabler--user-plus] size-5"></span>
+        <%= t('.new_link') %>
+      </h2>
+
+      <% unless @resident.family_communication_consented? %>
+        <div role="alert" class="alert alert-warning alert-soft">
+          <span class="icon-[tabler--alert-triangle] size-5"></span>
+          <span class="flex-1"><%= t('.consent_missing') %></span>
+          <%= link_to t('.privacy'), resident_data_subject_requests_path(@resident), class: 'btn btn-warning btn-sm' %>
+        </div>
+      <% end %>
+
+      <% if @family_member.errors.any? %>
+        <div role="alert" class="alert alert-error alert-soft">
+          <span class="icon-[tabler--alert-circle] size-5"></span>
+          <span><%= @family_member.errors.full_messages.to_sentence %></span>
+        </div>
+      <% end %>
+
+      <% if @family_users.any? %>
+        <%= form_with model: @family_member, url: resident_family_members_path(@resident), class: 'flex flex-col gap-3' do |form| %>
+          <div>
+            <%= form.label :user_id, class: 'label-text' %>
+            <%= form.select :user_id,
+                            @family_users.map { |user| [user.profile&.full_name.presence || user.email, user.id] },
+                            { include_blank: true }, required: true, class: 'select w-full' %>
+          </div>
+          <div>
+            <%= form.label :relationship, class: 'label-text' %>
+            <%= form.select :relationship,
+                            FamilyMember.relationships.keys.map { |relationship| [t("activerecord.enums.family_member.relationship.#{relationship}"), relationship] },
+                            { include_blank: true }, required: true, class: 'select w-full' %>
+          </div>
+          <%= form.submit t('.authorize'), class: 'btn btn-primary self-start' %>
+        <% end %>
+      <% else %>
+        <p class="text-base-content/60"><%= t('.no_family_users') %></p>
+      <% end %>
+    </div>
+  </div>
+</div>

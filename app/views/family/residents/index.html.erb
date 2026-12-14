@@ -1,0 +1,35 @@
+<div class="my-6">
+  <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
+  <p class="text-base-content/70"><%= t('.subtitle') %></p>
+</div>
+
+<% if @family_members.any? %>
+  <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+    <% @family_members.each do |link| %>
+      <%= link_to family_resident_path(link.resident), class: 'card shadow-base-300/10 no-underline shadow-md' do %>
+        <div class="card-body gap-2">
+          <div class="flex items-center gap-3">
+            <div class="avatar avatar-placeholder">
+              <div class="bg-primary/20 text-primary rounded-field flex size-11.5 items-center justify-center">
+                <span class="icon-[tabler--user] size-6"></span>
+              </div>
+            </div>
+            <div>
+              <h2 class="card-title text-lg"><%= link.resident.full_name %></h2>
+              <p class="text-base-content/60 text-sm">
+                <%= link.resident.room_number.present? ? "#{t('.room_number')} #{link.resident.room_number}" : t('.no_room') %>
+                · <%= enum_label(link, :relationship) %>
+              </p>
+            </div>
+          </div>
+          <p class="text-base-content/70 text-sm"><%= t('.open') %></p>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+<% else %>
+  <div class="flex min-h-40 flex-col items-center justify-center gap-2 text-center">
+    <span class="icon-[tabler--users] size-8"></span>
+    <span><%= t('.empty') %></span>
+  </div>
+<% end %>

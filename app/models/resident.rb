@@ -28,6 +28,7 @@ class Resident < ApplicationRecord
   has_many :allergies, class_name: "ResidentAllergy", dependent: :restrict_with_error
   has_many :medication_prescriptions, dependent: :restrict_with_error
   has_many :data_subject_requests, dependent: :restrict_with_error
+  has_many :family_members, dependent: :restrict_with_error
   has_many :consents, as: :subject, dependent: :restrict_with_error
   has_one_attached :photo
 
@@ -35,6 +36,7 @@ class Resident < ApplicationRecord
   attr_readonly :public_uuid
 
   before_validation :assign_public_uuid, on: :create
+  after_update :revoke_family_access, if: :saved_change_to_status?
 
   validates :full_name, presence: true
   validate :birth_date_not_in_future
@@ -45,7 +47,20 @@ class Resident < ApplicationRecord
     public_uuid
   end
 
+  # Accessory purpose (family communication): needs a recorded, active consent.
+  def family_communication_consented?
+    consents.any? { |consent| consent.purpose == "family_communication" && !consent.revoked? }
+  end
+
   private
+
+  # Death or discharge: the family link ends immediately; the history and the
+  # access logs stay under the retention policy.
+  def revoke_family_access
+    return if active?
+
+    family_members.active.find_each(&:revoke!)
+  end
 
   def assign_public_uuid
     self.public_uuid ||= SecureRandom.uuid

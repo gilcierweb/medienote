@@ -149,4 +149,34 @@ RSpec.describe Resident, type: :model do
       expect(resident.errors[:photo]).to be_present
     end
   end
+
+  describe 'family access' do
+    let(:resident) { create(:resident) }
+    let(:manager) { create(:user, :manager) }
+    let(:link) { create(:family_member, resident: resident, authorized_by: manager) }
+
+    before do
+      resident.consents.create!(purpose: :family_communication, legal_basis: :consent,
+                                granted_by: manager, granted_at: Time.current)
+      link
+    end
+
+    it 'revokes active links when the resident becomes inactive' do
+      resident.update!(status: :inactive)
+
+      expect(link.reload.revoked_at).to be_present
+    end
+
+    it 'revokes active links when the resident is archived' do
+      resident.update!(status: :archived)
+
+      expect(link.reload.revoked_at).to be_present
+    end
+
+    it 'keeps links while the resident stays active' do
+      resident.update!(room_number: '202')
+
+      expect(link.reload.revoked_at).to be_nil
+    end
+  end
 end

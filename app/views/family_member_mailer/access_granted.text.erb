@@ -1,0 +1,9 @@
+<%= t('.greeting', name: @family_member.user.profile&.full_name || @family_member.user.email) %>
+
+<%= t('.intro', resident: @resident.full_name) %>
+
+<%= t('.hint') %>
+
+<%= t('.open_portal') %>: <%= @portal_url %>
+
+<%= t('.team_hint') %>

@@ -17,6 +17,9 @@ Rails.application.routes.draw do
       end
     end
   end
+  namespace :family do
+    resources :residents, only: %i[index show]
+  end
   resources :audits, only: %i[index show]
   resources :access_logs, only: :index
   get "reports/resident_monthly/:resident_id", to: "reports/resident_monthly#show", as: :resident_monthly_report
@@ -45,6 +48,9 @@ Rails.application.routes.draw do
       member { get :export }
     end
     resources :consents, only: %i[create], module: :residents do
+      member { patch :revoke }
+    end
+    resources :family_members, only: %i[index create], module: :residents do
       member { patch :revoke }
     end
   end

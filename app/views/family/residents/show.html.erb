@@ -1,0 +1,107 @@
+<div class="my-6 flex flex-wrap items-center justify-between gap-3">
+  <div>
+    <h1 class="text-2xl font-bold"><%= @summary.resident.full_name %></h1>
+    <p class="text-base-content/70"><%= t('.subtitle', date: l(@summary.date, format: :default)) %></p>
+    <p class="text-base-content/60 text-sm">
+      <%= @summary.resident.room_number.present? ? t('.room_number', number: @summary.resident.room_number) : t('.no_room') %>
+    </p>
+  </div>
+
+  <%= link_to family_residents_path, class: 'btn btn-text' do %>
+    <span class="icon-[tabler--arrow-left] size-5"></span>
+    <%= t('.back') %>
+  <% end %>
+</div>
+
+<div class="grid gap-6 xl:grid-cols-3">
+  <div class="card shadow-base-300/10 shadow-md">
+    <div class="card-body gap-2">
+      <h2 class="card-title text-lg">
+        <span class="icon-[tabler--checks] size-5"></span>
+        <%= t('.rounds') %>
+      </h2>
+      <p class="text-4xl font-bold"><%= @summary.rounds_count %></p>
+      <p class="text-base-content/60 text-sm"><%= t('.rounds_hint') %></p>
+    </div>
+  </div>
+
+  <div class="card shadow-base-300/10 shadow-md">
+    <div class="card-body gap-2">
+      <h2 class="card-title text-lg">
+        <span class="icon-[tabler--pill] size-5"></span>
+        <%= t('.medications') %>
+      </h2>
+      <dl class="flex flex-wrap gap-x-6 gap-y-1 text-lg">
+        <div class="flex items-baseline gap-2">
+          <dt class="text-base-content/60 text-sm"><%= t('.administered') %></dt>
+          <dd class="font-bold"><%= @summary.administered_medications_count %></dd>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <dt class="text-base-content/60 text-sm"><%= t('.refused') %></dt>
+          <dd class="font-bold"><%= @summary.refused_medications_count %></dd>
+        </div>
+      </dl>
+      <p class="text-base-content/60 text-sm"><%= t('.medications_hint') %></p>
+    </div>
+  </div>
+
+  <div class="card shadow-base-300/10 shadow-md">
+    <div class="card-body gap-2">
+      <h2 class="card-title text-lg">
+        <span class="icon-[tabler--alert-triangle] size-5"></span>
+        <%= t('.incidents') %>
+      </h2>
+      <p class="text-4xl font-bold"><%= @summary.low_incidents_count %></p>
+      <p class="text-base-content/60 text-sm"><%= t('.incidents_hint') %></p>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-base-300/10 mt-6 shadow-md">
+  <div class="card-body gap-4">
+    <h2 class="card-title text-xl">
+      <span class="icon-[tabler--clipboard-list] size-5"></span>
+      <%= t('.daily') %>
+    </h2>
+
+    <% if @summary.rounds.any? %>
+      <div class="overflow-x-auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th><%= t('.shift') %></th>
+              <th><%= t('.appetite') %></th>
+              <th><%= t('.hydration') %></th>
+              <th><%= t('.hygiene') %></th>
+              <th><%= t('.sleep') %></th>
+              <th><%= t('.mood') %></th>
+              <th><%= t('.elimination') %></th>
+              <th><%= t('.diapers') %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @summary.rounds.each do |record| %>
+              <tr>
+                <td class="whitespace-nowrap"><%= record.shift.name %></td>
+                <td><%= enum_label(record, :appetite_status) %></td>
+                <td><%= enum_label(record, :hydration_status) %></td>
+                <td><%= enum_label(record, :hygiene_status) %></td>
+                <td><%= enum_label(record, :sleep_status) %></td>
+                <td><%= enum_label(record, :mood_status) %></td>
+                <td><%= enum_label(record, :elimination_status) %></td>
+                <td><%= record.diaper_count %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="text-base-content/60"><%= t('.no_rounds') %></p>
+    <% end %>
+  </div>
+</div>
+
+<div class="alert alert-info alert-soft mt-6">
+  <span class="icon-[tabler--info-circle] size-5"></span>
+  <span><%= t('.team_hint') %></span>
+</div>

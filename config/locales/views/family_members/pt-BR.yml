@@ -1,0 +1,25 @@
+---
+pt-BR:
+  residents:
+    family_members:
+      index:
+        title: "Família de %{name}"
+        subtitle: Familiares autorizados a acompanhar o cuidado.
+        back: Voltar ao residente
+        links: Familiares autorizados
+        links_empty: Nenhum familiar autorizado.
+        history: Histórico
+        revoked_at: "Revogado em %{date}"
+        active: Ativo
+        revoke: Revogar
+        confirm_revoke: Revogar o acesso deste familiar?
+        new_link: Autorizar familiar
+        consent_missing: Este residente não tem consentimento ativo para comunicação com a família.
+        privacy: Ir para privacidade
+        authorize: Autorizar
+        no_family_users: Nenhuma conta com perfil Familiar. Um administrador precisa criar a conta em Contas.
+      create:
+        success: Familiar autorizado.
+      revoke:
+        success: Acesso do familiar revogado.
+        already: Este acesso já estava revogado.

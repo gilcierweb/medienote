@@ -1,6 +1,8 @@
 class DashboardController < AuthenticatedController
   RECENT_LIMIT = 5
 
+  before_action :redirect_family_member
+
   def index
     @active_residents = Resident.active
     @active_residents_count = @active_residents.count
@@ -27,5 +29,14 @@ class DashboardController < AuthenticatedController
       else
         DataSubjectRequest.none
       end
+  end
+
+  private
+
+  # The dashboard aggregates every resident; family accounts see only their area.
+  def redirect_family_member
+    return unless current_user.has_role?(:family) && !current_user.staff?
+
+    redirect_to family_residents_path
   end
 end

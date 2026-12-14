@@ -1,0 +1,30 @@
+---
+pt-BR:
+  activerecord:
+    models:
+      family_member: Familiar autorizado
+    attributes:
+      family_member:
+        resident: Residente
+        user: Usuário
+        authorized_by: Autorizado por
+        relationship: Parentesco
+        authorized_at: Autorizado em
+        revoked_at: Revogado em
+    enums:
+      family_member:
+        relationship:
+          child: Filho(a)
+          spouse: Cônjuge
+          guardian: Responsável legal
+          other: Outro
+    errors:
+      models:
+        family_member:
+          attributes:
+            revoked_at:
+              before_authorization: deve ser posterior à autorização
+            user:
+              family_role_required: precisa ter o perfil Familiar
+            resident:
+              family_communication_consent_required: precisa de consentimento ativo para comunicação com a família

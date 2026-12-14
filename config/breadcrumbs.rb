@@ -109,6 +109,11 @@ crumb :report_export do |report_export|
   parent :resident_monthly_report, report_export.resident
 end
 
+crumb :family_members do |resident|
+  link t("breadcrumbs.family_members"), resident_family_members_path(resident)
+  parent :resident, resident
+end
+
 crumb :data_subject_requests do |resident|
   link t("breadcrumbs.data_subject_requests"), resident_data_subject_requests_path(resident)
   parent :resident, resident

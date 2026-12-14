@@ -39,7 +39,7 @@ FactoryBot.define do
     password { 'password123' }
     password_confirmation { 'password123' }
 
-    %i[admin manager nurse caregiver].each do |role_name|
+    %i[admin manager nurse caregiver family].each do |role_name|
       trait role_name do
         after(:create) { |user| user.add_role(role_name) }
       end

@@ -34,7 +34,8 @@
 #  index_users_on_unlock_token          (unlock_token) UNIQUE
 #
 class User < ApplicationRecord
-  ROLE_NAMES = %w[admin manager nurse caregiver].freeze
+  ROLE_NAMES = %w[admin manager nurse caregiver family].freeze
+  STAFF_ROLES = %w[admin manager nurse caregiver].freeze
 
   rolify
 
@@ -42,6 +43,8 @@ class User < ApplicationRecord
   accepts_nested_attributes_for :profile, update_only: true
 
   has_many :devices, dependent: :restrict_with_error
+  has_many :family_members, dependent: :restrict_with_error
+  has_many :family_residents, through: :family_members, source: :resident
 
   # :registerable is intentionally absent: accounts are created only by an admin.
   devise :database_authenticatable, :recoverable, :rememberable, :validatable,
@@ -49,6 +52,10 @@ class User < ApplicationRecord
 
   def otp_enabled?
     otp_required_for_login? && otp_secret.present?
+  end
+
+  def staff?
+    roles.exists?(name: STAFF_ROLES)
   end
 
   def totp

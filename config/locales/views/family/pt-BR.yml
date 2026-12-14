@@ -1,0 +1,36 @@
+---
+pt-BR:
+  family:
+    access_denied: Área exclusiva de familiares autorizados.
+    residents:
+      index:
+        title: Área da família
+        subtitle: Resumo do cuidado dos residentes que autorizaram o seu acompanhamento.
+        room_number: Quarto
+        no_room: Sem quarto informado
+        open: Ver resumo do dia
+        empty: Nenhum residente autorizado para a sua conta.
+      show:
+        back: Voltar
+        subtitle: "Resumo de %{date}"
+        room_number: "Quarto %{number}"
+        no_room: Sem quarto informado
+        rounds: Rondas concluídas
+        rounds_hint: Registros finalizados pela equipe hoje.
+        medications: Medicações
+        administered: Administradas
+        refused: Recusadas
+        medications_hint: Apenas contagens; nomes e doses não são exibidos.
+        incidents: Incidentes leves
+        incidents_hint: Ocorrências leves registradas hoje. A equipe orienta sobre casos mais graves.
+        daily: Registro do dia
+        shift: Turno
+        appetite: Apetite
+        hydration: Hidratação
+        hygiene: Higiene
+        sleep: Sono
+        mood: Humor
+        elimination: Eliminação
+        diapers: Fraldas
+        no_rounds: Nenhuma ronda concluída hoje.
+        team_hint: Este resumo não substitui o contato com a equipe assistencial. Em dúvidas, fale com a enfermagem.

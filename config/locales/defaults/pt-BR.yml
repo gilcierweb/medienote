@@ -212,6 +212,7 @@ pt-BR:
     manager: Gestor
     nurse: Enfermeiro(a)
     caregiver: Cuidador(a)
+    family: Familiar
   shifts:
     morning: Manhã
     afternoon: Tarde
