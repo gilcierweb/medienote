@@ -47,11 +47,12 @@
     <% if @audit.audited_changes.any? %>
       <div class="mt-2 overflow-x-auto">
         <table class="table">
+          <caption class="sr-only"><%= t('.changes') %></caption>
           <thead>
             <tr>
-              <th><%= t('.attribute') %></th>
-              <th><%= t('.previous') %></th>
-              <th><%= t('.current') %></th>
+              <th scope="col" scope="col"><%= t('.attribute') %></th>
+              <th scope="col" scope="col"><%= t('.previous') %></th>
+              <th scope="col" scope="col"><%= t('.current') %></th>
             </tr>
           </thead>
           <tbody>

@@ -42,14 +42,15 @@
     <% if @audits.any? %>
       <div class="overflow-x-auto">
         <table class="table">
+          <caption class="sr-only"><%= t('.title') %></caption>
           <thead>
             <tr>
-              <th><%= t('.created_at') %></th>
-              <th><%= t('.user') %></th>
-              <th><%= t('.resource') %></th>
-              <th><%= t('.action') %></th>
-              <th><%= t('.comment') %></th>
-              <th class="text-end"><span class="sr-only"><%= t('.show') %></span></th>
+              <th scope="col" scope="col"><%= t('.created_at') %></th>
+              <th scope="col" scope="col"><%= t('.user') %></th>
+              <th scope="col" scope="col"><%= t('.resource') %></th>
+              <th scope="col" scope="col"><%= t('.action') %></th>
+              <th scope="col" scope="col"><%= t('.comment') %></th>
+              <th scope="col" class="text-end"><span class="sr-only"><%= t('.show') %></span></th>
             </tr>
           </thead>
           <tbody>

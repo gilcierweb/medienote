@@ -161,15 +161,16 @@
     <% if @medication_administrations.any? %>
       <div class="overflow-x-auto">
         <table class="table">
+          <caption class="sr-only"><%= t('.medications') %></caption>
           <thead>
             <tr>
-              <th><%= t('.medication') %></th>
-              <th><%= t('.dose') %></th>
-              <th><%= t('.scheduled_at') %></th>
-              <th><%= t('.administered_at') %></th>
-              <th><%= t('.status') %></th>
-              <th><%= t('.reason') %></th>
-              <th><%= t('.administered_by') %></th>
+              <th scope="col" scope="col"><%= t('.medication') %></th>
+              <th scope="col" scope="col"><%= t('.dose') %></th>
+              <th scope="col" scope="col"><%= t('.scheduled_at') %></th>
+              <th scope="col" scope="col"><%= t('.administered_at') %></th>
+              <th scope="col" scope="col"><%= t('.status') %></th>
+              <th scope="col" scope="col"><%= t('.reason') %></th>
+              <th scope="col" scope="col"><%= t('.administered_by') %></th>
             </tr>
           </thead>
           <tbody>

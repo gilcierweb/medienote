@@ -130,11 +130,12 @@
   <% if @daily_record.daily_record_incidents.any? %>
     <div class="mt-2 overflow-x-auto">
       <table class="table">
+        <caption class="sr-only"><%= t('.incidents') %></caption>
         <thead>
           <tr>
-            <th><%= t('.occurred_at') %></th>
-            <th><%= t('.severity') %></th>
-            <th><%= t('.description') %></th>
+            <th scope="col" scope="col"><%= t('.occurred_at') %></th>
+            <th scope="col" scope="col"><%= t('.severity') %></th>
+            <th scope="col" scope="col"><%= t('.description') %></th>
           </tr>
         </thead>
         <tbody>

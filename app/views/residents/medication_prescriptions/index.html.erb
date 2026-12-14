@@ -80,14 +80,15 @@
     <% if @prescriptions.any? %>
       <div class="overflow-x-auto">
         <table class="table">
+          <caption class="sr-only"><%= t('.prescriptions') %></caption>
           <thead>
             <tr>
-              <th><%= t('.name') %></th>
-              <th><%= t('.dose') %></th>
-              <th><%= t('.route') %></th>
-              <th><%= t('.times') %></th>
-              <th><%= t('.status') %></th>
-              <th><%= t('.actions') %></th>
+              <th scope="col" scope="col"><%= t('.name') %></th>
+              <th scope="col" scope="col"><%= t('.dose') %></th>
+              <th scope="col" scope="col"><%= t('.route') %></th>
+              <th scope="col" scope="col"><%= t('.times') %></th>
+              <th scope="col" scope="col"><%= t('.status') %></th>
+              <th scope="col" scope="col"><%= t('.actions') %></th>
             </tr>
           </thead>
           <tbody>

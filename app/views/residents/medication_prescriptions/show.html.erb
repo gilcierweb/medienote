@@ -110,14 +110,15 @@
     <% if @administrations.any? %>
       <div class="overflow-x-auto">
         <table class="table">
+          <caption class="sr-only"><%= t('.administrations') %></caption>
           <thead>
             <tr>
-              <th><%= t('.scheduled_at') %></th>
-              <th><%= t('.administered_at') %></th>
-              <th><%= t('.status') %></th>
-              <th><%= t('.reason') %></th>
-              <th><%= t('.administered_by') %></th>
-              <th><%= t('.second_check') %></th>
+              <th scope="col" scope="col"><%= t('.scheduled_at') %></th>
+              <th scope="col" scope="col"><%= t('.administered_at') %></th>
+              <th scope="col" scope="col"><%= t('.status') %></th>
+              <th scope="col" scope="col"><%= t('.reason') %></th>
+              <th scope="col" scope="col"><%= t('.administered_by') %></th>
+              <th scope="col" scope="col"><%= t('.second_check') %></th>
             </tr>
           </thead>
           <tbody>

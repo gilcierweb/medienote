@@ -116,13 +116,14 @@
       <% end %>
       <% if prescription[:administrations].any? %>
         <table class="table table-sm mt-2 text-xs">
+          <caption class="sr-only"><%= t('.medication_prescriptions') %></caption>
           <thead>
             <tr>
-              <th><%= MedicationAdministration.human_attribute_name(:scheduled_at) %></th>
-              <th><%= MedicationAdministration.human_attribute_name(:administered_at) %></th>
-              <th><%= MedicationAdministration.human_attribute_name(:status) %></th>
-              <th><%= MedicationAdministration.human_attribute_name(:reason) %></th>
-              <th><%= MedicationAdministration.human_attribute_name(:second_checked_at) %></th>
+              <th scope="col" scope="col"><%= MedicationAdministration.human_attribute_name(:scheduled_at) %></th>
+              <th scope="col" scope="col"><%= MedicationAdministration.human_attribute_name(:administered_at) %></th>
+              <th scope="col" scope="col"><%= MedicationAdministration.human_attribute_name(:status) %></th>
+              <th scope="col" scope="col"><%= MedicationAdministration.human_attribute_name(:reason) %></th>
+              <th scope="col" scope="col"><%= MedicationAdministration.human_attribute_name(:second_checked_at) %></th>
             </tr>
           </thead>
           <tbody>
@@ -149,11 +150,12 @@
   <p class="text-base-content/80 text-sm"><%= t('.empty') %></p>
 <% else %>
   <table class="table table-sm text-sm">
+    <caption class="sr-only"><%= t('.allergies') %></caption>
     <thead>
       <tr>
-        <th><%= ResidentAllergy.human_attribute_name(:substance) %></th>
-        <th><%= ResidentAllergy.human_attribute_name(:severity) %></th>
-        <th><%= ResidentAllergy.human_attribute_name(:reaction) %></th>
+        <th scope="col" scope="col"><%= ResidentAllergy.human_attribute_name(:substance) %></th>
+        <th scope="col" scope="col"><%= ResidentAllergy.human_attribute_name(:severity) %></th>
+        <th scope="col" scope="col"><%= ResidentAllergy.human_attribute_name(:reaction) %></th>
       </tr>
     </thead>
     <tbody>
@@ -173,14 +175,15 @@
   <p class="text-base-content/80 text-sm"><%= t('.empty') %></p>
 <% else %>
   <table class="table table-sm text-sm">
+    <caption class="sr-only"><%= t('.consents') %></caption>
     <thead>
       <tr>
-        <th><%= Consent.human_attribute_name(:purpose) %></th>
-        <th><%= Consent.human_attribute_name(:legal_basis) %></th>
-        <th><%= Consent.human_attribute_name(:granted_at) %></th>
-        <th><%= Consent.human_attribute_name(:revoked_at) %></th>
-        <th><%= Consent.human_attribute_name(:evidence) %></th>
-        <th><%= Consent.human_attribute_name(:version) %></th>
+        <th scope="col" scope="col"><%= Consent.human_attribute_name(:purpose) %></th>
+        <th scope="col" scope="col"><%= Consent.human_attribute_name(:legal_basis) %></th>
+        <th scope="col" scope="col"><%= Consent.human_attribute_name(:granted_at) %></th>
+        <th scope="col" scope="col"><%= Consent.human_attribute_name(:revoked_at) %></th>
+        <th scope="col" scope="col"><%= Consent.human_attribute_name(:evidence) %></th>
+        <th scope="col" scope="col"><%= Consent.human_attribute_name(:version) %></th>
       </tr>
     </thead>
     <tbody>
@@ -203,13 +206,14 @@
   <p class="text-base-content/80 text-sm"><%= t('.empty') %></p>
 <% else %>
   <table class="table table-sm text-sm">
+    <caption class="sr-only"><%= t('.data_subject_requests') %></caption>
     <thead>
       <tr>
-        <th><%= DataSubjectRequest.human_attribute_name(:kind) %></th>
-        <th><%= DataSubjectRequest.human_attribute_name(:status) %></th>
-        <th><%= DataSubjectRequest.human_attribute_name(:received_at) %></th>
-        <th><%= DataSubjectRequest.human_attribute_name(:responded_at) %></th>
-        <th><%= DataSubjectRequest.human_attribute_name(:response_summary) %></th>
+        <th scope="col" scope="col"><%= DataSubjectRequest.human_attribute_name(:kind) %></th>
+        <th scope="col" scope="col"><%= DataSubjectRequest.human_attribute_name(:status) %></th>
+        <th scope="col" scope="col"><%= DataSubjectRequest.human_attribute_name(:received_at) %></th>
+        <th scope="col" scope="col"><%= DataSubjectRequest.human_attribute_name(:responded_at) %></th>
+        <th scope="col" scope="col"><%= DataSubjectRequest.human_attribute_name(:response_summary) %></th>
       </tr>
     </thead>
     <tbody>
@@ -231,11 +235,12 @@
   <p class="text-base-content/80 text-sm"><%= t('.empty') %></p>
 <% else %>
   <table class="table table-sm text-sm">
+    <caption class="sr-only"><%= t('.report_exports') %></caption>
     <thead>
       <tr>
-        <th><%= t('.columns.month') %></th>
-        <th><%= t('.columns.status') %></th>
-        <th><%= t('.columns.created_at') %></th>
+        <th scope="col" scope="col"><%= t('.columns.month') %></th>
+        <th scope="col" scope="col"><%= t('.columns.status') %></th>
+        <th scope="col" scope="col"><%= t('.columns.created_at') %></th>
       </tr>
     </thead>
     <tbody>

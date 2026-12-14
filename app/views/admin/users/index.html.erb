@@ -11,12 +11,13 @@
   <% if @users.any? %>
     <div class="overflow-x-auto">
       <table class="table">
+        <caption class="sr-only"><%= t('.title') %></caption>
         <thead>
           <tr>
-            <th><%= t('.email') %></th>
-            <th><%= t('.full_name') %></th>
-            <th><%= t('.role') %></th>
-            <th class="text-end"><span class="sr-only"><%= t('.show') %></span></th>
+            <th scope="col" scope="col"><%= t('.email') %></th>
+            <th scope="col" scope="col"><%= t('.full_name') %></th>
+            <th scope="col" scope="col"><%= t('.role') %></th>
+            <th scope="col" class="text-end"><span class="sr-only"><%= t('.show') %></span></th>
           </tr>
         </thead>
         <tbody>
