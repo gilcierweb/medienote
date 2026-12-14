@@ -12,7 +12,7 @@
 #
 # Indexes
 #
-#  index_resident_allergies_on_resident_id_and_substance  (resident_id,substance) UNIQUE
+#  index_resident_allergies_on_resident_id_and_lower_substance  (resident_id, lower((substance)::text)) UNIQUE
 #
 # Foreign Keys
 #

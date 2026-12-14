@@ -14,7 +14,7 @@ require 'rails_helper'
 #
 # Indexes
 #
-#  index_resident_allergies_on_resident_id_and_substance  (resident_id,substance) UNIQUE
+#  index_resident_allergies_on_resident_id_and_lower_substance  (resident_id, lower((substance)::text)) UNIQUE
 #
 # Foreign Keys
 #
@@ -54,6 +54,17 @@ RSpec.describe ResidentAllergy, type: :model do
     create(:resident_allergy, substance: 'Penicilina')
 
     expect(allergy).to be_valid
+  end
+
+  it 'enforces case-insensitive uniqueness in the database' do
+    create(:resident_allergy, resident: resident, substance: 'Penicilina')
+
+    expect do
+      described_class.connection.execute(
+        "INSERT INTO resident_allergies (resident_id, substance, severity, created_at, updated_at) " \
+        "VALUES (#{resident.id}, 'penicilina', 0, NOW(), NOW())"
+      )
+    end.to raise_error(ActiveRecord::StatementInvalid)
   end
 
   it 'strips the substance' do
