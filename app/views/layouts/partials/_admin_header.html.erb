@@ -13,8 +13,8 @@
 
         <% unless family_only_user? %>
           <%= form_with url: search_path, method: :get, class: 'hidden md:block' do |form| %>
-            <label class="input input-sm w-56">
-              <span class="icon-[tabler--search] size-4" aria-hidden="true"></span>
+            <label class="input input-sm w-56 rounded-full">
+              <span class="icon-[tabler--search] text-base-content/80 my-auto me-3 size-5 shrink-0" aria-hidden="true"></span>
               <%= form.search_field :q, value: params[:q], placeholder: t('navigation.search'),
                                     'aria-label': t('navigation.search'), class: 'grow' %>
             </label>
