@@ -23,6 +23,22 @@ RSpec.describe 'Dashboard', type: :request do
     expect(response.body).to include('data-controller="theme"')
   end
 
+  it 'sets a page-specific title' do
+    sign_in create(:user)
+
+    get dashboard_path
+
+    expect(response.body).to include('<title>Painel · MedieNote</title>')
+  end
+
+  it 'links the incident stat to the incident list' do
+    sign_in create(:user)
+
+    get dashboard_path
+
+    expect(response.body).to include(incidents_path)
+  end
+
   it 'summarizes the rounds of active residents' do
     user = create(:user)
     sign_in user

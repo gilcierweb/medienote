@@ -10,6 +10,16 @@
           <span class="text-primary icon-[tabler--heart-handshake] size-6" aria-hidden="true"></span>
           <span class="text-lg font-bold">MedieNote</span>
         <% end %>
+
+        <% unless family_only_user? %>
+          <%= form_with url: search_path, method: :get, class: 'hidden md:block' do |form| %>
+            <label class="input input-sm w-56">
+              <span class="icon-[tabler--search] size-4" aria-hidden="true"></span>
+              <%= form.search_field :q, value: params[:q], placeholder: t('navigation.search'),
+                                    'aria-label': t('navigation.search'), class: 'grow' %>
+            </label>
+          <% end %>
+        <% end %>
       </div>
 
       <div class="navbar-end items-center gap-4">

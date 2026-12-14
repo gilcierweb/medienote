@@ -1,0 +1,57 @@
+---
+pt-BR:
+  page_titles:
+    dashboard:
+      index: Painel
+    residents:
+      index: Residentes
+      show: Residente
+      new: Novo residente
+      edit: Editar residente
+      family_members:
+        index: Família do residente
+      data_subject_requests:
+        index: Privacidade
+        show: Pedido de titular
+        new: Novo pedido de titular
+      medication_prescriptions:
+        index: Medicações
+        show: Prescrição
+        new: Nova prescrição
+    daily_records:
+      index: Ronda
+      show: Registro de ronda
+      new: Nova ronda
+      edit: Editar ronda
+    incidents:
+      index: Incidentes
+    devices:
+      index: Dispositivos
+    two_factors:
+      show: Segurança
+      verify_form: Verificação em duas etapas
+    access_logs:
+      index: Auditoria de acesso
+    audits:
+      index: Auditoria
+      show: Detalhe da auditoria
+    admin:
+      users:
+        index: Contas
+        show: Conta
+        new: Nova conta
+        edit: Editar conta
+    family:
+      residents:
+        index: Área da família
+        show: Resumo do residente
+    report_exports:
+      show: Relatório em PDF
+    reports:
+      resident_monthly:
+        show: Histórico mensal
+    users:
+      sessions:
+        new: Entrar
+      passwords:
+        new: Recuperar senha

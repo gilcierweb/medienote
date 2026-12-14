@@ -19,6 +19,7 @@ class Ability
       can :manage, DataSubjectRequest
       can :manage, Consent
       can :manage, FamilyMember
+      can :read, DailyRecordIncident
       can :read, Audited::Audit
       can :read, AccessLog
       can %i[read create], ReportExport
@@ -28,6 +29,7 @@ class Ability
     elsif user.has_role?(:nurse) || user.has_role?(:caregiver)
       can :read, Resident
       can :read, DailyRecord
+      can :read, DailyRecordIncident
       can :create, DailyRecord
       can :update, DailyRecord do |record|
         record.author_id == user.id && record.draft?

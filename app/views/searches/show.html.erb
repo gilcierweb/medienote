@@ -1,0 +1,68 @@
+<div class="my-6">
+  <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
+  <p class="text-base-content/80">
+    <%= @query.present? ? t('.results_for', query: @query) : t('.hint') %>
+  </p>
+</div>
+
+<% if @query.present? %>
+  <div class="grid gap-6 xl:grid-cols-3">
+    <div class="card shadow-base-300/10 shadow-md">
+      <div class="card-body gap-3">
+        <h2 class="card-title text-xl"><%= t('.residents') %></h2>
+        <% if @residents.any? %>
+          <ul class="flex flex-col gap-2">
+            <% @residents.each do |resident| %>
+              <li>
+                <%= link_to resident.full_name, resident_path(resident), class: 'link font-medium' %>
+                <span class="text-base-content/80 text-sm">
+                  <%= resident.room_number.present? ? t('.room_number', number: resident.room_number) : t('.no_room') %>
+                </span>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="text-base-content/80 text-sm"><%= t('.none') %></p>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="card shadow-base-300/10 shadow-md">
+      <div class="card-body gap-3">
+        <h2 class="card-title text-xl"><%= t('.prescriptions') %></h2>
+        <% if @prescriptions.any? %>
+          <ul class="flex flex-col gap-2">
+            <% @prescriptions.each do |prescription| %>
+              <li>
+                <%= link_to prescription.name, resident_medication_prescription_path(prescription.resident, prescription),
+                            class: 'link font-medium' %>
+                <span class="text-base-content/80 text-sm"><%= prescription.dose %> · <%= prescription.resident.full_name %></span>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="text-base-content/80 text-sm"><%= t('.none') %></p>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="card shadow-base-300/10 shadow-md">
+      <div class="card-body gap-3">
+        <h2 class="card-title text-xl"><%= t('.records') %></h2>
+        <% if @records.any? %>
+          <ul class="flex flex-col gap-2">
+            <% @records.each do |record| %>
+              <li>
+                <%= link_to "#{record.resident.full_name} · #{l(record.recorded_on, format: :default)}",
+                            daily_record_path(record), class: 'link font-medium' %>
+                <span class="text-base-content/80 text-sm"><%= enum_label(record, :status) %> · <%= record.shift.name %></span>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="text-base-content/80 text-sm"><%= t('.none') %></p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>

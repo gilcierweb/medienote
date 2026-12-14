@@ -62,7 +62,7 @@
           <dt class="text-base-content/80 text-sm font-medium"><%= t('.roles') %></dt>
           <dd class="flex flex-wrap gap-1">
             <% @user.roles.each do |role| %>
-              <span class="badge badge-soft badge-primary rounded-field">
+              <span class="badge badge-soft <%= role_badge_class(role.name) %> rounded-field">
                 <%= t("roles.#{role.name}", default: role.name.humanize) %>
               </span>
             <% end %>

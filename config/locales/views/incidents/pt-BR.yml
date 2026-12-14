@@ -1,0 +1,13 @@
+---
+pt-BR:
+  incidents:
+    index:
+      title: Incidentes
+      subtitle: Ocorrências registradas nas rondas, mais recentes primeiro.
+      occurred_at: Data
+      resident: Residente
+      severity: Gravidade
+      description: Descrição
+      record: Registro
+      view_record: Ver registro
+      empty: Nenhum incidente registrado.

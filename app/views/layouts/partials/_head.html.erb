@@ -1,5 +1,6 @@
 <head>
-  <title><%= content_for(:title) || "MedieNote" %></title>
+  <% page_title = content_for(:title).presence || t("page_titles.#{controller_path.tr('/', '.')}.#{action_name}", default: "") %>
+  <title><%= page_title.presence ? "#{page_title} · MedieNote" : "MedieNote" %></title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="application-name" content="MedieNote">

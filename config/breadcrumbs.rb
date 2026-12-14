@@ -59,6 +59,10 @@ crumb :audit do |audit|
   parent :audits
 end
 
+crumb :incidents do
+  link t("breadcrumbs.incidents"), incidents_path
+end
+
 crumb :access_logs do
   link t("breadcrumbs.access_logs"), access_logs_path
   parent :dashboard

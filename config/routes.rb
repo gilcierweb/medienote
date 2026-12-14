@@ -21,6 +21,8 @@ Rails.application.routes.draw do
     resources :residents, only: %i[index show]
   end
   resources :audits, only: %i[index show]
+  resources :incidents, only: :index
+  get "search", to: "searches#show", as: :search
   resources :access_logs, only: :index
   get "reports/resident_monthly/:resident_id", to: "reports/resident_monthly#show", as: :resident_monthly_report
   resources :daily_records, only: %i[index show new create edit update] do

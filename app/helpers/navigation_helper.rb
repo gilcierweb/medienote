@@ -42,12 +42,12 @@ module NavigationHelper
     user.roles.map { |role| t("roles.#{role.name}", default: role.name.humanize) }.join(", ")
   end
 
-  private
-
   # A family account sees only its own area, never the staff navigation.
   def family_only_user?
     current_user.has_role?(:family) && !current_user.staff?
   end
+
+  private
 
   def family_navigation_sections
     [ { title: nil, items: [ navigation_item(:family_area, family_residents_path, "icon-[tabler--users]") ] } ]

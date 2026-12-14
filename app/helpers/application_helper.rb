@@ -1,4 +1,12 @@
 module ApplicationHelper
+  ROLE_BADGE_CLASSES = {
+    "admin" => "badge-error",
+    "manager" => "badge-warning",
+    "nurse" => "badge-success",
+    "caregiver" => "badge-info",
+    "family" => "badge-neutral"
+  }.freeze
+
   def enum_label(record, attribute)
     value = record.public_send(attribute)
     return if value.blank?
@@ -39,6 +47,10 @@ module ApplicationHelper
 
   def dpo_hours
     ENV["DPO_HOURS"].presence
+  end
+
+  def role_badge_class(role_name)
+    ROLE_BADGE_CLASSES.fetch(role_name.to_s, "badge-primary")
   end
 
   # Translated model name with a readable fallback for models without locale.

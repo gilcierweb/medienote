@@ -1,0 +1,52 @@
+<% breadcrumb :incidents %>
+<div class="my-6 flex flex-wrap items-center justify-between gap-3">
+  <div>
+    <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
+    <p class="text-base-content/80"><%= t('.subtitle') %></p>
+  </div>
+</div>
+
+<div class="rounded-box shadow-base-300/10 bg-base-100 w-full shadow-md">
+  <% if @incidents.any? %>
+    <div class="overflow-x-auto">
+      <table class="table">
+        <caption class="sr-only"><%= t('.title') %></caption>
+        <thead>
+          <tr>
+            <th scope="col"><%= t('.occurred_at') %></th>
+            <th scope="col"><%= t('.resident') %></th>
+            <th scope="col"><%= t('.severity') %></th>
+            <th scope="col"><%= t('.description') %></th>
+            <th scope="col"><span class="sr-only"><%= t('.record') %></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @incidents.each do |incident| %>
+            <tr>
+              <td class="whitespace-nowrap"><%= l(incident.occurred_at, format: :default) %></td>
+              <td><%= incident.daily_record.resident.full_name %></td>
+              <td>
+                <span class="badge badge-soft rounded-field <%= incident_severity_badge_class(incident) %>">
+                  <%= enum_label(incident, :severity) %>
+                </span>
+              </td>
+              <td class="max-w-md truncate"><%= incident.description %></td>
+              <td>
+                <%= link_to t('.view_record'), daily_record_path(incident.daily_record), class: 'btn btn-text btn-sm' %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 px-4 pb-4 pt-2">
+      <%== @pagy.series_nav %>
+    </div>
+  <% else %>
+    <div class="flex min-h-60 flex-col items-center justify-center gap-2 text-center">
+      <span class="icon-[tabler--alert-circle] size-8"></span>
+      <span><%= t('.empty') %></span>
+    </div>
+  <% end %>
+</div>

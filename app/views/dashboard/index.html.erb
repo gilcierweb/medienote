@@ -46,7 +46,7 @@
     </div>
   <% end %>
 
-  <div class="card shadow-base-300/10 shadow-md">
+  <%= link_to incidents_path, class: 'card shadow-base-300/10 shadow-md hover:bg-base-200' do %>
     <div class="card-body flex-row items-center gap-4">
       <div class="avatar avatar-placeholder">
         <div class="text-error bg-error/20 rounded-field size-11.5">
@@ -59,7 +59,7 @@
         <span class="text-base-content/80 text-xs"><%= t('.stats.incidents_hint') %></span>
       </div>
     </div>
-  </div>
+  <% end %>
 
   <%= link_to devices_path, class: 'card shadow-base-300/10 shadow-md hover:bg-base-200' do %>
     <div class="card-body flex-row items-center gap-4">

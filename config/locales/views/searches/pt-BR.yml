@@ -1,0 +1,13 @@
+---
+pt-BR:
+  searches:
+    show:
+      title: Busca
+      hint: Busque por residente, medicação ou registro.
+      results_for: "Resultados para “%{query}”"
+      residents: Residentes
+      prescriptions: Medicações
+      records: Registros
+      none: Nenhum resultado.
+      room_number: "Quarto %{number}"
+      no_room: Sem quarto

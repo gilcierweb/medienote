@@ -15,6 +15,7 @@ pt-BR:
     audits: Auditoria
     audit: "Alteração #%{id}"
     access_logs: Acessos
+    incidents: Incidentes
     users: Contas
     user: Usuário
     new_user: Nova conta
