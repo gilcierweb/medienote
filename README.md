@@ -253,6 +253,10 @@ Open `http://localhost:3000`.
 | `DATA_RETENTION_AUDITS_DAYS` | Production | No | Days before audits are purged; unset keeps them |
 | `DATA_RETENTION_REPORT_EXPORTS_DAYS` | Production | No | Days before finished report exports and their PDFs are purged; unset keeps them |
 | `DATA_SUBJECT_REQUEST_DEADLINE_DAYS` | Production | No | Legal deadline for LGPD subject requests; unset disables the overdue alert |
+| `DPO_EMAIL` | Production | No | Public contact of the institution's DPO, shown on the resident privacy page |
+| `ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY` | Production | Yes | Encrypts sensitive columns (the TOTP secret); generate the set with `bin/rails db:encryption:init` |
+| `ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY` | Production | Yes | Same key set as above |
+| `ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT` | Production | Yes | Same key set as above |
 
 Rules:
 
@@ -472,12 +476,12 @@ This system handles personal and care-related data about older adults.
 - Do not store care data in `localStorage` or `sessionStorage`.
 - Keep Redis free of resident records.
 - Restrict offline use to managed devices.
-- Enable two-factor authentication (TOTP) under Security in the profile menu; once enabled, every new sign-in asks for a code. The secret is stored in the database, so encrypt the database and backups at rest.
+- Enable two-factor authentication (TOTP) under Security in the profile menu; once enabled, every new sign-in asks for a code (or a single-use recovery code). The secret is encrypted with ActiveRecord Encryption (`ACTIVE_RECORD_ENCRYPTION_*`), and the database and backups must still be encrypted at rest.
 - Do not treat this documentation as a legal certification of LGPD or healthcare compliance.
 
 ### LGPD roles and legal basis
 
-- The **contracting care institution is the controller** and must appoint its own DPO (encarregado) and publish the contact channel. Whoever hosts or operates the system on its behalf acts as operator/subprocessor.
+- The **contracting care institution is the controller** and must appoint its own DPO (encarregado) and publish the contact channel (`DPO_EMAIL` shows it on the privacy page). Whoever hosts or operates the system on its behalf acts as operator/subprocessor.
 - Care records rely on health protection and legal obligation; **consent is only used for accessory purposes** (photo, family communication, research).
 - Consent is recorded on the resident's Privacy page. The **legal guardian grants it for the resident**; the resident grants it when capable. The evidence field records who signed and any capacity assessment. Consent can be revoked and its history is kept.
 - Using a resident's photo requires recorded consent. The application blocks a new photo unless a photo consent is active; consent is recorded on the resident's Privacy page.
