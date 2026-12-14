@@ -1,0 +1,10 @@
+<%# locals: (type:, message:) %>
+<% variant = toast_variant(type) %>
+<div role="alert" class="toast alert <%= variant[:classes] %> relative flex items-center gap-4 overflow-hidden pointer-events-auto transition duration-300 ease-in-out" data-toast-target="toast">
+  <span class="<%= variant[:icon] %> shrink-0 size-6"></span>
+  <p class="flex-1 text-sm"><%= message %></p>
+  <button type="button" class="shrink-0 cursor-pointer p-1 -m-1 leading-none" data-action="toast#dismiss" aria-label="<%= t('toasts.close') %>">
+    <span class="icon-[tabler--x] size-5"></span>
+  </button>
+  <span class="toast-progress" data-toast-target="progress" aria-hidden="true"></span>
+</div>

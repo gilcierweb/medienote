@@ -23,3 +23,5 @@ pt-BR:
     footer:
       copyright: "© %{year} MedieNote"
       system: Registro digital de cuidados
+  toasts:
+    close: Fechar

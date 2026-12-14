@@ -34,4 +34,40 @@
   .pagy.series-nav a[aria-disabled='true']:not([aria-current='page']) {
     @apply pointer-events-none opacity-40;
   }
+
+  /* Toast entrance (slide/fade) and autoclose timeline bar, like Simple Notify. */
+  .toast {
+    animation: toast-in 0.3s ease-in-out;
+  }
+
+  .toast-progress {
+    @apply absolute bottom-0 left-0 h-1 w-full bg-black/30;
+    animation: toast-progress linear forwards;
+    animation-duration: 4000ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toast,
+    .toast-progress {
+      animation: none;
+    }
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(1.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toast-progress {
+  to {
+    width: 0;
+  }
 }

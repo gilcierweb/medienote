@@ -1,0 +1,8 @@
+<% messages = toast_messages %>
+<% if messages.any? %>
+  <div class="pointer-events-none fixed top-4 right-4 z-50 flex w-full max-w-sm flex-col gap-2" data-controller="toast" data-toast-autotimeout-value="4000">
+    <% messages.each do |type, message| %>
+      <%= render_toast(type, message) %>
+    <% end %>
+  </div>
+<% end %>

@@ -1,4 +1,5 @@
-<% flash.each do |type, message| %>
+<%# Devise flags (e.g. timedout: true) are not messages and must not render. %>
+<% flash.select { |_type, message| message.is_a?(String) }.each do |type, message| %>
   <div role="alert" class="alert <%= type.to_s == 'alert' ? 'alert-error' : 'alert-success' %> my-4">
     <%= message %>
   </div>

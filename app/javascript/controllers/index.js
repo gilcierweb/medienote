@@ -21,3 +21,6 @@ application.register("photo-preview", PhotoPreviewController)
 
 import PollController from "./poll_controller"
 application.register("poll", PollController)
+
+import ToastController from "./toast_controller"
+application.register("toast", ToastController)
