@@ -54,6 +54,38 @@
   }
 }
 
+/* Dark theme: the semantic colors are tuned as backgrounds, so as text on
+   dark surfaces they are mixed toward white until WCAG AA holds. Kept outside
+   @layer so they win over the plugin's unlayered component styles. */
+[data-theme='dark'] .btn-text,
+[data-theme='dark'] .btn-soft {
+  color: color-mix(in oklab, var(--btn-color, var(--color-neutral)) 55%, white);
+}
+
+[data-theme='dark'] .badge-soft {
+  --badge-fg: color-mix(in oklab, var(--badge-color, var(--color-neutral)) 55%, white);
+}
+
+[data-theme='dark'] .btn-primary {
+  --btn-fg: oklch(100% 0 0);
+}
+
+[data-theme='dark'] .text-primary { color: color-mix(in oklab, var(--color-primary) 55%, white); }
+[data-theme='dark'] .text-secondary { color: color-mix(in oklab, var(--color-secondary) 75%, white); }
+[data-theme='dark'] .text-accent { color: color-mix(in oklab, var(--color-accent) 75%, white); }
+[data-theme='dark'] .text-info { color: color-mix(in oklab, var(--color-info) 75%, white); }
+[data-theme='dark'] .text-success { color: color-mix(in oklab, var(--color-success) 75%, white); }
+[data-theme='dark'] .text-warning { color: color-mix(in oklab, var(--color-warning) 75%, white); }
+[data-theme='dark'] .text-error { color: color-mix(in oklab, var(--color-error) 75%, white); }
+
+[data-theme='dark'] .menu-active {
+  color: color-mix(in oklab, var(--color-primary) 55%, white);
+}
+
+[data-theme='dark'] .pagy.series-nav a {
+  color: color-mix(in oklab, var(--color-neutral) 55%, white);
+}
+
 @keyframes toast-in {
   from {
     opacity: 0;
