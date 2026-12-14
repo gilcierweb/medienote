@@ -46,6 +46,21 @@ RSpec.describe OfflineSyncReceipt, type: :model do
     expect(receipt.reload.medication_administration).to eq(administration)
   end
 
+  it 'rejects a receipt without a target' do
+    receipt.daily_record = nil
+    receipt.medication_administration = nil
+
+    expect(receipt).not_to be_valid
+    expect(receipt.errors[:base]).to be_present
+  end
+
+  it 'rejects a receipt with two targets' do
+    receipt.medication_administration = create(:medication_administration)
+
+    expect(receipt).not_to be_valid
+    expect(receipt.errors[:base]).to be_present
+  end
+
   it 'validates one receipt per user and mutation' do
     existing = create(:offline_sync_receipt)
     receipt.client_mutation_id = existing.client_mutation_id

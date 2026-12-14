@@ -34,4 +34,15 @@ class OfflineSyncReceipt < ApplicationRecord
 
   validates :client_mutation_id, presence: true, uniqueness: { scope: :user_id }
   validates :payload_digest, presence: true
+  validate :exactly_one_target
+
+  private
+
+  # Mirrors the database check: a receipt points to a record or an
+  # administration, never both and never none.
+  def exactly_one_target
+    return if [ daily_record, medication_administration ].compact.one?
+
+    errors.add(:base, :exactly_one_target)
+  end
 end

@@ -1,0 +1,7 @@
+---
+pt-BR:
+  activerecord:
+    errors:
+      models:
+        offline_sync_receipt:
+          exactly_one_target: deve apontar para exatamente um registro ou administração
