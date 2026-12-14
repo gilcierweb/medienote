@@ -1,0 +1,16 @@
+---
+pt-BR:
+  family_bulletin_mailer:
+    monthly:
+      subject: Boletim mensal de acompanhamento
+      greeting: "Olá, %{name}."
+      intro: "Resumo de %{month} para %{resident}:"
+      rounds:
+        one: 1 ronda concluída
+        other: "%{count} rondas concluídas"
+      medications: "Medicações administradas: %{administered} · recusadas: %{refused}"
+      incidents:
+        one: 1 incidente leve registrado
+        other: "%{count} incidentes leves registrados"
+      open_portal: Abrir a área da família
+      team_hint: Este resumo não substitui o contato com a equipe assistencial. Em dúvidas, fale com a enfermagem.

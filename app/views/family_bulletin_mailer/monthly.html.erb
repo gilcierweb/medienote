@@ -1,0 +1,13 @@
+<p><%= t('.greeting', name: @family_member.user.profile&.full_name || @family_member.user.email) %></p>
+
+<p><%= t('.intro', resident: @resident.full_name, month: l(@month, format: :month)) %></p>
+
+<ul>
+  <li><%= t('.rounds', count: @summary.rounds_count) %></li>
+  <li><%= t('.medications', administered: @summary.administered_medications_count, refused: @summary.refused_medications_count) %></li>
+  <li><%= t('.incidents', count: @summary.low_incidents_count) %></li>
+</ul>
+
+<p><%= link_to t('.open_portal'), @portal_url %></p>
+
+<p><%= t('.team_hint') %></p>

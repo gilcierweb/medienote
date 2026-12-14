@@ -15,3 +15,10 @@ pending_rounds_notification:
   class: "PendingRoundsNotificationJob"
   queue: default
   description: "Avisa gestores e enfermeiros sobre residentes sem registro no turno"
+
+family_bulletin:
+  cron: "0 8 1 * *"
+  class: "FamilyBulletinJob"
+  queue: default
+  description: "Envia o boletim mensal estruturado aos familiares autorizados"
+
