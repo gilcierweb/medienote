@@ -13,14 +13,15 @@
 #
 # Indexes
 #
-#  index_shifts_on_name  (name) UNIQUE
+#  index_shifts_on_name      (name) UNIQUE
+#  index_shifts_on_position  (position) UNIQUE
 #
 class Shift < ApplicationRecord
   scope :active, -> { where(active: true) }
   scope :ordered, -> { order(:position, :name) }
 
   validates :name, presence: true, uniqueness: true
-  validates :position, presence: true
+  validates :position, presence: true, uniqueness: true
   validates :starts_at, presence: true, if: :ends_at?
   validates :ends_at, presence: true, if: :starts_at?
 

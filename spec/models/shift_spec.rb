@@ -15,7 +15,8 @@ require 'rails_helper'
 #
 # Indexes
 #
-#  index_shifts_on_name  (name) UNIQUE
+#  index_shifts_on_name      (name) UNIQUE
+#  index_shifts_on_position  (position) UNIQUE
 #
 RSpec.describe Shift do
   it 'requires a name' do
@@ -26,6 +27,12 @@ RSpec.describe Shift do
     create(:shift, name: 'Manhã')
 
     expect(build(:shift, name: 'Manhã')).to be_invalid
+  end
+
+  it 'requires a unique position' do
+    create(:shift, position: 0)
+
+    expect(build(:shift, position: 0)).to be_invalid
   end
 
   it 'lists only active shifts ordered by position' do
