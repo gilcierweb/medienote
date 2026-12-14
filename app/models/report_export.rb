@@ -13,10 +13,11 @@
 #
 # Indexes
 #
-#  index_report_exports_on_requested_by_id        (requested_by_id)
-#  index_report_exports_on_resident_id            (resident_id)
-#  index_report_exports_on_resident_id_and_month  (resident_id,month)
-#  index_report_exports_on_status_and_created_at  (status,created_at)
+#  index_report_exports_active_on_resident_id_and_month  (resident_id,month) UNIQUE WHERE (status = ANY (ARRAY[0, 1]))
+#  index_report_exports_on_requested_by_id               (requested_by_id)
+#  index_report_exports_on_resident_id                   (resident_id)
+#  index_report_exports_on_resident_id_and_month         (resident_id,month)
+#  index_report_exports_on_status_and_created_at         (status,created_at)
 #
 # Foreign Keys
 #
@@ -32,6 +33,8 @@ class ReportExport < ApplicationRecord
   enum :status, { pending: 0, processing: 1, completed: 2, failed: 3 }, validate: true
 
   validates :month, presence: true
+  validates :month, uniqueness: { scope: :resident_id, conditions: -> { where.not(status: :failed) } },
+                    unless: :failed?
 
   def mark_failed!(error_code)
     with_lock do

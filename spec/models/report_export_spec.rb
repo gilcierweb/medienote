@@ -15,10 +15,11 @@ require 'rails_helper'
 #
 # Indexes
 #
-#  index_report_exports_on_requested_by_id        (requested_by_id)
-#  index_report_exports_on_resident_id            (resident_id)
-#  index_report_exports_on_resident_id_and_month  (resident_id,month)
-#  index_report_exports_on_status_and_created_at  (status,created_at)
+#  index_report_exports_active_on_resident_id_and_month  (resident_id,month) UNIQUE WHERE (status = ANY (ARRAY[0, 1]))
+#  index_report_exports_on_requested_by_id               (requested_by_id)
+#  index_report_exports_on_resident_id                   (resident_id)
+#  index_report_exports_on_resident_id_and_month         (resident_id,month)
+#  index_report_exports_on_status_and_created_at         (status,created_at)
 #
 # Foreign Keys
 #
@@ -78,6 +79,27 @@ RSpec.describe ReportExport, type: :model do
       expect(described_class.month_from_param('2026-13')).to eq(Date.current.beginning_of_month)
       expect(described_class.month_from_param('invalido')).to eq(Date.current.beginning_of_month)
       expect(described_class.month_from_param(nil)).to eq(Date.current.beginning_of_month)
+    end
+  end
+
+  describe 'one export per resident and month' do
+    it 'translates its attribute and model names' do
+      expect(described_class.human_attribute_name(:month)).to eq('Mês')
+      expect(described_class.model_name.human).to eq('Relatório')
+    end
+
+    it 'rejects a second export while the first is not failed' do
+      existing = create(:report_export)
+      duplicate = build(:report_export, resident: existing.resident, month: existing.month)
+
+      expect(duplicate).not_to be_valid
+      expect(duplicate.errors[:month]).to be_present
+    end
+
+    it 'allows a new export after a failure' do
+      failed = create(:report_export, status: :failed, error_code: 'render_failed')
+
+      expect(build(:report_export, resident: failed.resident, month: failed.month)).to be_valid
     end
   end
 end

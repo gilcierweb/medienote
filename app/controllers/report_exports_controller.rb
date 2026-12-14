@@ -8,7 +8,9 @@ class ReportExportsController < AuthenticatedController
       month: ReportExport.month_from_param(report_export_params[:month])
     )
     authorize! :create, @report_export
-    @report_export.save!
+    unless @report_export.save
+      return redirect_to resident_path(resident), alert: @report_export.errors.full_messages.to_sentence
+    end
 
     begin
       MonthlyReportPdfJob.perform_later(@report_export.id)

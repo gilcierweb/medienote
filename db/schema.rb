@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_210000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_212000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -270,6 +270,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_210000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["requested_by_id"], name: "index_report_exports_on_requested_by_id"
+    t.index ["resident_id", "month"], name: "index_report_exports_active_on_resident_id_and_month", unique: true, where: "(status = ANY (ARRAY[0, 1]))"
     t.index ["resident_id", "month"], name: "index_report_exports_on_resident_id_and_month"
     t.index ["resident_id"], name: "index_report_exports_on_resident_id"
     t.index ["status", "created_at"], name: "index_report_exports_on_status_and_created_at"
@@ -317,6 +318,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_210000) do
     t.time "starts_at"
     t.time "ends_at"
     t.index ["name"], name: "index_shifts_on_name", unique: true
+    t.index ["position"], name: "index_shifts_on_position", unique: true
   end
 
   create_table "users", force: :cascade do |t|

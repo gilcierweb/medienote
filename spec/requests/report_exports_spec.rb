@@ -77,6 +77,18 @@ RSpec.describe 'ReportExports', type: :request do
         post report_exports_path, params: export_params
       end.to change(ReportExport, :count).by(1)
     end
+
+    it 'does not create a second export for the same resident and month' do
+      sign_in manager
+      create(:report_export, resident: resident, month: month)
+
+      expect do
+        post report_exports_path, params: export_params
+      end.not_to change(ReportExport, :count)
+
+      expect(response).to redirect_to(resident_path(resident))
+      expect(flash[:alert]).to be_present
+    end
   end
 
   describe 'GET /report_exports/:id' do

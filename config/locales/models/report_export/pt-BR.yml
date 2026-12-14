@@ -1,0 +1,13 @@
+---
+pt-BR:
+  activerecord:
+    models:
+      report_export: Relatório
+    attributes:
+      report_export:
+        resident: Residente
+        requested_by: Solicitado por
+        month: Mês
+        status: Situação
+        error_code: Código do erro
+        pdf: PDF
