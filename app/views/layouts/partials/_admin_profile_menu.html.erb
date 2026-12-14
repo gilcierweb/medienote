@@ -14,7 +14,7 @@
       <div>
         <h6 class="text-base-content mb-0.5 font-semibold"><%= current_user.profile&.full_name.presence || current_user.email %></h6>
         <p class="text-base-content/80 text-sm"><%= current_user.email %></p>
-        <p class="text-base-content/60 text-xs uppercase"><%= role_names(current_user) %></p>
+        <p class="text-base-content/80 text-xs uppercase"><%= role_names(current_user) %></p>
       </div>
     </li>
     <li class="px-2">

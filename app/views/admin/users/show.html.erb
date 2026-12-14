@@ -23,7 +23,7 @@
       </div>
       <div>
         <p class="text-lg font-semibold"><%= @user.profile&.full_name.presence || @user.email %></p>
-        <p class="text-base-content/60"><%= @user.email %></p>
+        <p class="text-base-content/80"><%= @user.email %></p>
       </div>
     </div>
 
@@ -35,7 +35,7 @@
           </div>
         </div>
         <div class="flex flex-col">
-          <dt class="text-base-content/50 text-sm font-medium"><%= t('.email') %></dt>
+          <dt class="text-base-content/80 text-sm font-medium"><%= t('.email') %></dt>
           <dd class="text-base-content font-semibold"><%= @user.email %></dd>
         </div>
       </div>
@@ -47,7 +47,7 @@
           </div>
         </div>
         <div class="flex flex-col">
-          <dt class="text-base-content/50 text-sm font-medium"><%= t('.phone') %></dt>
+          <dt class="text-base-content/80 text-sm font-medium"><%= t('.phone') %></dt>
           <dd class="text-base-content font-semibold"><%= @user.profile&.phone.presence || '—' %></dd>
         </div>
       </div>
@@ -59,7 +59,7 @@
           </div>
         </div>
         <div class="flex flex-col">
-          <dt class="text-base-content/50 text-sm font-medium"><%= t('.roles') %></dt>
+          <dt class="text-base-content/80 text-sm font-medium"><%= t('.roles') %></dt>
           <dd class="flex flex-wrap gap-1">
             <% @user.roles.each do |role| %>
               <span class="badge badge-soft badge-primary rounded-field">

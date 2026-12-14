@@ -42,7 +42,7 @@
                                 class: field_class(resident, :photo, 'input w-full'),
                                 data: { photo_preview_target: 'input', action: 'change->photo-preview#preview' } %>
             <%= render_field_error(resident, :photo) %>
-            <p class="text-base-content/60 mt-1 text-sm"><%= t('.photo_consent_hint') %></p>
+            <p class="text-base-content/80 mt-1 text-sm"><%= t('.photo_consent_hint') %></p>
             <img data-photo-preview-target="preview" class="mt-2 hidden max-w-xs rounded-box" alt="">
           </div>
         <% end %>

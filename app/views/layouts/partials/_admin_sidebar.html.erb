@@ -13,7 +13,7 @@
         <div class="text-center">
           <h3 class="text-base-content text-lg font-semibold"><%= current_user.profile&.full_name.presence || current_user.email %></h3>
           <p class="text-base-content/80 text-sm"><%= current_user.email %></p>
-          <p class="text-base-content/60 text-xs uppercase"><%= role_names(current_user) %></p>
+          <p class="text-base-content/80 text-xs uppercase"><%= role_names(current_user) %></p>
         </div>
       </div>
 
@@ -21,7 +21,7 @@
         <nav aria-label="<%= t('navigation.primary') %>">
           <% navigation_sections.each do |section| %>
             <% if section[:title] %>
-              <p class="text-base-content/50 px-5 pb-1 pt-4 text-xs uppercase"><%= section[:title] %></p>
+              <p class="text-base-content/80 px-5 pb-1 pt-4 text-xs uppercase"><%= section[:title] %></p>
             <% end %>
             <ul class="menu menu-sm gap-1 p-3">
               <% section[:items].each do |item| %>

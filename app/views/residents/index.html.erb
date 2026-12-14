@@ -57,7 +57,7 @@
                     </div>
                     <div>
                       <%= link_to resident.full_name, resident_path(resident), class: 'resident-name font-medium', data: { turbo_frame: '_top' } %>
-                      <div class="text-sm opacity-50">
+                      <div class="text-sm opacity-80">
                         <%= resident.room_number.present? ? "#{Resident.human_attribute_name(:room_number)} #{resident.room_number}" : t('.no_room') %>
                       </div>
                     </div>

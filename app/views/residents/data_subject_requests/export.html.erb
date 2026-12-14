@@ -2,35 +2,35 @@
 <% generated_at = Time.zone.parse(data[:generated_at].to_s) %>
 
 <h1 class="text-2xl font-bold"><%= t('.title', name: data[:resident][:full_name]) %></h1>
-<p class="text-base-content/70 text-sm"><%= t('.generated_at', date: l(generated_at, format: :long)) %></p>
+<p class="text-base-content/80 text-sm"><%= t('.generated_at', date: l(generated_at, format: :long)) %></p>
 
 <h2 class="mt-6 mb-2 text-lg font-semibold"><%= t('.resident') %></h2>
 <dl class="grid grid-cols-2 gap-2 text-sm">
   <div>
-    <dt class="text-base-content/60"><%= Resident.human_attribute_name(:full_name) %></dt>
+    <dt class="text-base-content/80"><%= Resident.human_attribute_name(:full_name) %></dt>
     <dd><%= data[:resident][:full_name] %></dd>
   </div>
   <div>
-    <dt class="text-base-content/60"><%= Resident.human_attribute_name(:status) %></dt>
+    <dt class="text-base-content/80"><%= Resident.human_attribute_name(:status) %></dt>
     <dd><%= t("residents.statuses.#{data[:resident][:status]}", default: data[:resident][:status]) %></dd>
   </div>
   <div>
-    <dt class="text-base-content/60"><%= Resident.human_attribute_name(:birth_date) %></dt>
+    <dt class="text-base-content/80"><%= Resident.human_attribute_name(:birth_date) %></dt>
     <dd><%= data[:resident][:birth_date] ? l(data[:resident][:birth_date]) : t('.empty_field') %></dd>
   </div>
   <div>
-    <dt class="text-base-content/60"><%= Resident.human_attribute_name(:admission_on) %></dt>
+    <dt class="text-base-content/80"><%= Resident.human_attribute_name(:admission_on) %></dt>
     <dd><%= data[:resident][:admission_on] ? l(data[:resident][:admission_on]) : t('.empty_field') %></dd>
   </div>
   <div>
-    <dt class="text-base-content/60"><%= Resident.human_attribute_name(:room_number) %></dt>
+    <dt class="text-base-content/80"><%= Resident.human_attribute_name(:room_number) %></dt>
     <dd><%= data[:resident][:room_number].presence || t('.empty_field') %></dd>
   </div>
 </dl>
 
 <h2 class="mt-6 mb-2 text-lg font-semibold"><%= t('.daily_records') %></h2>
 <% if data[:daily_records].empty? %>
-  <p class="text-base-content/60 text-sm"><%= t('.empty') %></p>
+  <p class="text-base-content/80 text-sm"><%= t('.empty') %></p>
 <% else %>
   <% data[:daily_records].each do |record| %>
     <div class="border-base-content/20 mb-3 border-b pb-2 text-sm">
@@ -38,7 +38,7 @@
         <%= l(record[:recorded_on], format: :default) %> · <%= record[:shift] %> ·
         <%= enum.call("daily_record", :status, record[:status]) %>
       </p>
-      <p class="text-base-content/70">
+      <p class="text-base-content/80">
         <%= DailyRecord.human_attribute_name(:appetite_status) %>: <%= enum.call("daily_record", :appetite_status, record[:appetite]) %> ·
         <%= DailyRecord.human_attribute_name(:hydration_status) %>: <%= enum.call("daily_record", :hydration_status, record[:hydration]) %> ·
         <%= DailyRecord.human_attribute_name(:hygiene_status) %>: <%= enum.call("daily_record", :hygiene_status, record[:hygiene]) %> ·
@@ -81,7 +81,7 @@
 
 <h2 class="mt-6 mb-2 text-lg font-semibold"><%= t('.medication_prescriptions') %></h2>
 <% if data[:medication_prescriptions].empty? %>
-  <p class="text-base-content/60 text-sm"><%= t('.empty') %></p>
+  <p class="text-base-content/80 text-sm"><%= t('.empty') %></p>
 <% else %>
   <% data[:medication_prescriptions].each do |prescription| %>
     <div class="border-base-content/20 mb-3 border-b pb-2 text-sm">
@@ -93,7 +93,7 @@
           <span class="font-bold">(<%= t('.high_alert') %>)</span>
         <% end %>
       </p>
-      <p class="text-base-content/70">
+      <p class="text-base-content/80">
         <%= MedicationPrescription.human_attribute_name(:starts_on) %>: <%= l(prescription[:starts_on]) %>
         <% if prescription[:ends_on] %>
           · <%= MedicationPrescription.human_attribute_name(:ends_on) %>: <%= l(prescription[:ends_on]) %>
@@ -146,7 +146,7 @@
 
 <h2 class="mt-6 mb-2 text-lg font-semibold"><%= t('.allergies') %></h2>
 <% if data[:allergies].empty? %>
-  <p class="text-base-content/60 text-sm"><%= t('.empty') %></p>
+  <p class="text-base-content/80 text-sm"><%= t('.empty') %></p>
 <% else %>
   <table class="table table-sm text-sm">
     <thead>
@@ -170,7 +170,7 @@
 
 <h2 class="mt-6 mb-2 text-lg font-semibold"><%= t('.consents') %></h2>
 <% if data[:consents].empty? %>
-  <p class="text-base-content/60 text-sm"><%= t('.empty') %></p>
+  <p class="text-base-content/80 text-sm"><%= t('.empty') %></p>
 <% else %>
   <table class="table table-sm text-sm">
     <thead>
@@ -200,7 +200,7 @@
 
 <h2 class="mt-6 mb-2 text-lg font-semibold"><%= t('.data_subject_requests') %></h2>
 <% if data[:data_subject_requests].empty? %>
-  <p class="text-base-content/60 text-sm"><%= t('.empty') %></p>
+  <p class="text-base-content/80 text-sm"><%= t('.empty') %></p>
 <% else %>
   <table class="table table-sm text-sm">
     <thead>
@@ -228,7 +228,7 @@
 
 <h2 class="mt-6 mb-2 text-lg font-semibold"><%= t('.report_exports') %></h2>
 <% if data[:report_exports].empty? %>
-  <p class="text-base-content/60 text-sm"><%= t('.empty') %></p>
+  <p class="text-base-content/80 text-sm"><%= t('.empty') %></p>
 <% else %>
   <table class="table table-sm text-sm">
     <thead>

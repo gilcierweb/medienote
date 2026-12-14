@@ -5,7 +5,7 @@
 <div class="card shadow-base-300/10 max-w-2xl shadow-md">
   <div class="card-body gap-6">
     <% if @enabled %>
-      <p class="text-base-content/70"><%= t('.enabled') %></p>
+      <p class="text-base-content/80"><%= t('.enabled') %></p>
 
       <%= form_with url: two_factor_path, method: :delete, class: 'flex flex-col gap-3' do |form| %>
         <p class="text-sm"><%= t('.disable_hint') %></p>
@@ -16,16 +16,16 @@
         <%= form.submit t('.disable'), class: 'btn btn-error self-start' %>
       <% end %>
     <% else %>
-      <p class="text-base-content/70"><%= t('.disabled') %></p>
+      <p class="text-base-content/80"><%= t('.disabled') %></p>
       <p class="text-sm"><%= t('.setup') %></p>
 
       <div class="border-base-content/20 rounded-box border p-4">
-        <p class="text-base-content/60 text-sm"><%= t('.secret') %></p>
+        <p class="text-base-content/80 text-sm"><%= t('.secret') %></p>
         <p class="font-mono text-lg tracking-wider"><%= @secret %></p>
       </div>
 
       <div class="text-sm">
-        <p class="text-base-content/60"><%= t('.uri') %></p>
+        <p class="text-base-content/80"><%= t('.uri') %></p>
         <p class="font-mono text-xs break-all"><%= @provisioning_uri %></p>
       </div>
 

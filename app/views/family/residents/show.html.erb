@@ -1,8 +1,8 @@
 <div class="my-6 flex flex-wrap items-center justify-between gap-3">
   <div>
     <h1 class="text-2xl font-bold"><%= @summary.resident.full_name %></h1>
-    <p class="text-base-content/70"><%= t('.subtitle', date: l(@summary.date, format: :default)) %></p>
-    <p class="text-base-content/60 text-sm">
+    <p class="text-base-content/80"><%= t('.subtitle', date: l(@summary.date, format: :default)) %></p>
+    <p class="text-base-content/80 text-sm">
       <%= @summary.resident.room_number.present? ? t('.room_number', number: @summary.resident.room_number) : t('.no_room') %>
     </p>
   </div>
@@ -21,7 +21,7 @@
         <%= t('.rounds') %>
       </h2>
       <p class="text-4xl font-bold"><%= @summary.rounds_count %></p>
-      <p class="text-base-content/60 text-sm"><%= t('.rounds_hint') %></p>
+      <p class="text-base-content/80 text-sm"><%= t('.rounds_hint') %></p>
     </div>
   </div>
 
@@ -33,15 +33,15 @@
       </h2>
       <dl class="flex flex-wrap gap-x-6 gap-y-1 text-lg">
         <div class="flex items-baseline gap-2">
-          <dt class="text-base-content/60 text-sm"><%= t('.administered') %></dt>
+          <dt class="text-base-content/80 text-sm"><%= t('.administered') %></dt>
           <dd class="font-bold"><%= @summary.administered_medications_count %></dd>
         </div>
         <div class="flex items-baseline gap-2">
-          <dt class="text-base-content/60 text-sm"><%= t('.refused') %></dt>
+          <dt class="text-base-content/80 text-sm"><%= t('.refused') %></dt>
           <dd class="font-bold"><%= @summary.refused_medications_count %></dd>
         </div>
       </dl>
-      <p class="text-base-content/60 text-sm"><%= t('.medications_hint') %></p>
+      <p class="text-base-content/80 text-sm"><%= t('.medications_hint') %></p>
     </div>
   </div>
 
@@ -52,7 +52,7 @@
         <%= t('.incidents') %>
       </h2>
       <p class="text-4xl font-bold"><%= @summary.low_incidents_count %></p>
-      <p class="text-base-content/60 text-sm"><%= t('.incidents_hint') %></p>
+      <p class="text-base-content/80 text-sm"><%= t('.incidents_hint') %></p>
     </div>
   </div>
 </div>
@@ -96,7 +96,7 @@
         </table>
       </div>
     <% else %>
-      <p class="text-base-content/60"><%= t('.no_rounds') %></p>
+      <p class="text-base-content/80"><%= t('.no_rounds') %></p>
     <% end %>
   </div>
 </div>

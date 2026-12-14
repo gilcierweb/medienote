@@ -14,15 +14,15 @@
 
       <dl class="flex flex-col gap-3">
         <div class="border-base-content/20 flex items-center justify-between gap-3 border-b pb-3">
-          <dt class="text-base-content/70"><%= t('.resource') %></dt>
+          <dt class="text-base-content/80"><%= t('.resource') %></dt>
           <dd class="font-medium"><%= @audit.auditable_type %> #<%= @audit.auditable_id %></dd>
         </div>
         <div class="border-base-content/20 flex items-center justify-between gap-3 border-b pb-3">
-          <dt class="text-base-content/70"><%= t('.user') %></dt>
+          <dt class="text-base-content/80"><%= t('.user') %></dt>
           <dd class="font-medium"><%= @audit.user&.email %></dd>
         </div>
         <div class="border-base-content/20 flex items-center justify-between gap-3 border-b pb-3">
-          <dt class="text-base-content/70"><%= t('.action') %></dt>
+          <dt class="text-base-content/80"><%= t('.action') %></dt>
           <dd>
             <span class="badge badge-soft rounded-field <%= audit_action_badge_class(@audit) %>">
               <%= audit_action_label(@audit) %>
@@ -30,11 +30,11 @@
           </dd>
         </div>
         <div class="border-base-content/20 flex items-center justify-between gap-3 border-b pb-3">
-          <dt class="text-base-content/70"><%= t('.created_at') %></dt>
+          <dt class="text-base-content/80"><%= t('.created_at') %></dt>
           <dd class="font-medium"><%= l(@audit.created_at, format: :default) %></dd>
         </div>
         <div class="flex flex-col gap-1">
-          <dt class="text-base-content/70"><%= t('.comment') %></dt>
+          <dt class="text-base-content/80"><%= t('.comment') %></dt>
           <dd class="font-medium"><%= @audit.comment.presence || '—' %></dd>
         </div>
       </dl>
@@ -59,7 +59,7 @@
               <% previous_value, current_value = change.is_a?(Array) ? change : [nil, change] %>
               <tr>
                 <td class="font-medium"><%= attribute %></td>
-                <td class="text-base-content/60"><%= previous_value.presence || '—' %></td>
+                <td class="text-base-content/80"><%= previous_value.presence || '—' %></td>
                 <td><%= current_value.presence || '—' %></td>
               </tr>
             <% end %>
@@ -67,7 +67,7 @@
         </table>
       </div>
     <% else %>
-      <p class="text-base-content/60 px-6 py-3"><%= t('.no_changes') %></p>
+      <p class="text-base-content/80 px-6 py-3"><%= t('.no_changes') %></p>
     <% end %>
   </div>
 </div>

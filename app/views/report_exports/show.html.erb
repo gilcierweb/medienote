@@ -2,7 +2,7 @@
 <div class="my-6 flex flex-wrap items-start justify-between gap-3">
   <div>
     <h1 class="text-2xl font-bold"><%= t('.title', name: @report_export.resident.full_name) %></h1>
-    <p class="text-base-content/70"><%= t('.period', month: l(@report_export.month, format: :month)) %></p>
+    <p class="text-base-content/80"><%= t('.period', month: l(@report_export.month, format: :month)) %></p>
   </div>
 
   <%= link_to resident_monthly_report_path(resident_id: @report_export.resident.public_uuid, month: @report_export.month.strftime('%Y-%m')),

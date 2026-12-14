@@ -2,7 +2,7 @@
 <div class="my-6 flex flex-wrap items-center justify-between gap-3">
   <div>
     <h1 class="text-2xl font-bold"><%= @prescription.name %></h1>
-    <p class="text-base-content/70"><%= t('.resident', name: @resident.full_name) %></p>
+    <p class="text-base-content/80"><%= t('.resident', name: @resident.full_name) %></p>
   </div>
 
   <%= link_to resident_medication_prescriptions_path(@resident), class: 'btn btn-text' do %>
@@ -30,44 +30,44 @@
 
       <dl class="grid gap-4 sm:grid-cols-2">
         <div>
-          <dt class="text-base-content/50 text-sm font-medium"><%= t('.dose') %></dt>
+          <dt class="text-base-content/80 text-sm font-medium"><%= t('.dose') %></dt>
           <dd class="text-lg font-semibold"><%= @prescription.dose %></dd>
         </div>
         <div>
-          <dt class="text-base-content/50 text-sm font-medium"><%= t('.route') %></dt>
+          <dt class="text-base-content/80 text-sm font-medium"><%= t('.route') %></dt>
           <dd class="text-lg font-semibold"><%= enum_label(@prescription, :route) %></dd>
         </div>
         <div>
-          <dt class="text-base-content/50 text-sm font-medium"><%= t('.frequency') %></dt>
+          <dt class="text-base-content/80 text-sm font-medium"><%= t('.frequency') %></dt>
           <dd class="text-lg font-semibold"><%= enum_label(@prescription, :frequency) %></dd>
         </div>
         <div>
-          <dt class="text-base-content/50 text-sm font-medium"><%= t('.times') %></dt>
+          <dt class="text-base-content/80 text-sm font-medium"><%= t('.times') %></dt>
           <dd class="text-lg font-semibold">
             <%= @prescription.schedules.map { |schedule| schedule.time_of_day.strftime('%H:%M') }.join(', ') %>
           </dd>
         </div>
         <div>
-          <dt class="text-base-content/50 text-sm font-medium"><%= t('.starts_on') %></dt>
+          <dt class="text-base-content/80 text-sm font-medium"><%= t('.starts_on') %></dt>
           <dd class="text-lg font-semibold"><%= l(@prescription.starts_on, format: :default) %></dd>
         </div>
         <div>
-          <dt class="text-base-content/50 text-sm font-medium"><%= t('.ends_on') %></dt>
+          <dt class="text-base-content/80 text-sm font-medium"><%= t('.ends_on') %></dt>
           <dd class="text-lg font-semibold">
             <%= @prescription.ends_on ? l(@prescription.ends_on, format: :default) : t('.no_end') %>
           </dd>
         </div>
         <div>
-          <dt class="text-base-content/50 text-sm font-medium"><%= t('.prescribed_by') %></dt>
+          <dt class="text-base-content/80 text-sm font-medium"><%= t('.prescribed_by') %></dt>
           <dd class="text-lg font-semibold"><%= @prescription.prescribed_by.email %></dd>
         </div>
         <div>
-          <dt class="text-base-content/50 text-sm font-medium"><%= t('.source_document') %></dt>
+          <dt class="text-base-content/80 text-sm font-medium"><%= t('.source_document') %></dt>
           <dd class="text-lg font-semibold"><%= @prescription.source_document %></dd>
         </div>
         <% if @prescription.discontinued_at %>
           <div>
-            <dt class="text-base-content/50 text-sm font-medium"><%= t('.discontinued_by') %></dt>
+            <dt class="text-base-content/80 text-sm font-medium"><%= t('.discontinued_by') %></dt>
             <dd class="text-lg font-semibold"><%= @prescription.discontinued_by&.email %></dd>
           </div>
         <% end %>
@@ -160,7 +160,7 @@
         </table>
       </div>
     <% else %>
-      <p class="text-base-content/60"><%= t('.no_administrations') %></p>
+      <p class="text-base-content/80"><%= t('.no_administrations') %></p>
     <% end %>
 
     <% if @prescription.active? && can?(:create, @administration) %>

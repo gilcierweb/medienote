@@ -2,7 +2,7 @@
 <div class="my-6 flex flex-wrap items-center justify-between gap-3">
   <div>
     <h1 class="text-2xl font-bold"><%= t('.title', name: @resident.full_name) %></h1>
-    <p class="text-base-content/70"><%= t('.subtitle') %></p>
+    <p class="text-base-content/80"><%= t('.subtitle') %></p>
   </div>
 
   <div class="flex flex-wrap gap-2">
@@ -31,7 +31,7 @@
             <li class="border-base-content/20 rounded-box flex items-center justify-between gap-2 border px-3 py-2">
               <div>
                 <p class="font-semibold"><%= allergy.substance %></p>
-                <p class="text-base-content/60 text-sm">
+                <p class="text-base-content/80 text-sm">
                   <%= enum_label(allergy, :severity) %>
                   <% if allergy.reaction.present? %>· <%= allergy.reaction %><% end %>
                 </p>
@@ -46,7 +46,7 @@
           <% end %>
         </ul>
       <% else %>
-        <p class="text-base-content/60"><%= t('.allergies_empty') %></p>
+        <p class="text-base-content/80"><%= t('.allergies_empty') %></p>
       <% end %>
 
       <%= form_with model: @allergy, url: resident_allergies_path(@resident),

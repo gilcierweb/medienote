@@ -2,7 +2,7 @@
 <div class="my-6 flex flex-wrap items-start justify-between gap-3">
   <div>
     <h1 class="text-2xl font-bold"><%= t('.title', name: @resident.full_name) %></h1>
-    <p class="text-base-content/70"><%= t('.period', month: l(@month, format: :month)) %></p>
+    <p class="text-base-content/80"><%= t('.period', month: l(@month, format: :month)) %></p>
   </div>
 
   <div class="flex flex-wrap items-center gap-2">
@@ -77,7 +77,7 @@
               </div>
             </div>
 
-            <p class="text-base-content/60 text-sm">
+            <p class="text-base-content/80 text-sm">
               <%= t('.author') %>: <%= record.author.profile&.full_name || record.author.email %>
               · <%= t('.timestamps') %> <%= l(record.created_at) %>
               <% if record.completed_at %>
@@ -88,7 +88,7 @@
             <dl class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               <% %i[appetite_status hydration_status hygiene_status sleep_status mood_status elimination_status].each do |attribute| %>
                 <div class="border-base-content/20 flex items-center justify-between gap-3 border-b pb-2">
-                  <dt class="text-base-content/60 text-sm"><%= DailyRecord.human_attribute_name(attribute) %></dt>
+                  <dt class="text-base-content/80 text-sm"><%= DailyRecord.human_attribute_name(attribute) %></dt>
                   <dd class="text-sm font-medium"><%= enum_label(record, attribute) %></dd>
                 </div>
               <% end %>
@@ -101,7 +101,7 @@
               <% if record.general_notes.present? %>
                 <div class="text-base-content/80 text-sm"><%= simple_format(record.general_notes) %></div>
               <% else %>
-                <p class="text-base-content/60 text-sm"><%= t('.no_notes') %></p>
+                <p class="text-base-content/80 text-sm"><%= t('.no_notes') %></p>
               <% end %>
             </div>
 
@@ -111,7 +111,7 @@
                 <ul class="mt-2 flex flex-col gap-2">
                   <% record.daily_record_incidents.sort_by(&:occurred_at).each do |incident| %>
                     <li class="border-base-content/20 rounded-box flex flex-wrap items-center gap-2 border px-3 py-2 text-sm">
-                      <span class="text-base-content/70"><%= l(incident.occurred_at, format: :default) %></span>
+                      <span class="text-base-content/80"><%= l(incident.occurred_at, format: :default) %></span>
                       <span class="badge badge-soft rounded-field <%= incident_severity_badge_class(incident) %>">
                         <%= enum_label(incident, :severity) %>
                       </span>
@@ -128,7 +128,7 @@
                 <ul class="mt-2 flex flex-col gap-2">
                   <% record.addenda.each do |addendum| %>
                     <li class="border-base-content/20 rounded-box border px-3 py-2 text-sm">
-                      <span class="text-base-content/70">
+                      <span class="text-base-content/80">
                         <%= l(addendum.created_at, format: :default) %>
                         · <%= addendum.author.profile&.full_name || addendum.author.email %>
                       </span>
@@ -192,7 +192,7 @@
         </table>
       </div>
     <% else %>
-      <p class="text-base-content/60"><%= t('.no_medications') %></p>
+      <p class="text-base-content/80"><%= t('.no_medications') %></p>
     <% end %>
   </div>
 </div>

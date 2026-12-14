@@ -2,7 +2,7 @@
 <div class="my-6 flex flex-wrap items-center justify-between gap-3">
   <div>
     <h1 class="text-2xl font-bold"><%= t('.title', name: @resident.full_name) %></h1>
-    <p class="text-base-content/70"><%= t('.subtitle') %></p>
+    <p class="text-base-content/80"><%= t('.subtitle') %></p>
   </div>
 
   <div class="flex flex-wrap gap-2">
@@ -31,10 +31,10 @@
             <li class="border-base-content/20 rounded-box flex items-start justify-between gap-2 border px-3 py-2">
               <div>
                 <p class="font-semibold"><%= enum_label(consent, :purpose) %></p>
-                <p class="text-base-content/60 text-sm">
+                <p class="text-base-content/80 text-sm">
                   <%= enum_label(consent, :legal_basis) %> · <%= l(consent.granted_at, format: :default) %>
                 </p>
-                <p class="text-base-content/60 text-sm"><%= consent.granted_by.email %></p>
+                <p class="text-base-content/80 text-sm"><%= consent.granted_by.email %></p>
                 <% if consent.revoked? %>
                   <span class="badge badge-soft badge-error rounded-field"><%= t('.consent_revoked') %></span>
                 <% else %>
@@ -54,7 +54,7 @@
           <% end %>
         </ul>
       <% else %>
-        <p class="text-base-content/60"><%= t('.consents_empty') %></p>
+        <p class="text-base-content/80"><%= t('.consents_empty') %></p>
       <% end %>
 
       <%= form_with model: @consent, url: resident_consents_path(@resident),
@@ -142,7 +142,7 @@
       <span class="icon-[tabler--database] size-5"></span>
       <%= t('.inventory.title') %>
     </h2>
-    <p class="text-base-content/60 text-sm"><%= t('.inventory.subtitle') %></p>
+    <p class="text-base-content/80 text-sm"><%= t('.inventory.subtitle') %></p>
   </div>
 
   <div class="overflow-x-auto">
@@ -160,7 +160,7 @@
         <% @inventory_rows.each do |row| %>
           <tr>
             <td class="font-medium"><%= t(".inventory.rows.#{row.key}.name") %></td>
-            <td class="text-base-content/60"><%= t(".inventory.rows.#{row.key}.where") %></td>
+            <td class="text-base-content/80"><%= t(".inventory.rows.#{row.key}.where") %></td>
             <td><%= t(".inventory.rows.#{row.key}.purpose") %></td>
             <td>
               <span class="badge badge-soft rounded-field <%= row.configurable_retention? ? 'badge-warning' : 'badge-info' %>">
