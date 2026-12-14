@@ -228,6 +228,33 @@ RSpec.describe 'Residents', type: :request do
     end
   end
 
+  describe 'resident sections navigation' do
+    let(:resident) { create(:resident) }
+
+    def section_labels
+      Nokogiri::HTML(response.body).css('nav[aria-label="Seções do residente"] a').map { |link| link.text.squish }
+    end
+
+    it 'shows every section as visible navigation for managers instead of a hidden menu' do
+      sign_in manager
+
+      get resident_path(resident)
+
+      expect(section_labels).to eq([ 'Visão geral', 'Medicações', 'Histórico mensal', 'Família', 'Privacidade' ])
+      expect(response.body).not_to include('Mais ações')
+      expect(Nokogiri::HTML(response.body).at_css('nav[aria-label="Seções do residente"] a[aria-current="page"]').text.squish)
+        .to eq('Visão geral')
+    end
+
+    it 'hides sections the signed-in role cannot access' do
+      sign_in nurse
+
+      get resident_path(resident)
+
+      expect(section_labels).to eq([ 'Visão geral', 'Medicações', 'Histórico mensal' ])
+    end
+  end
+
   describe 'POST /residents' do
     it 'creates a resident as manager' do
       sign_in manager

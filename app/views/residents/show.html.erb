@@ -1,61 +1,77 @@
 <% breadcrumb :resident, @resident %>
-<div class="my-6 flex flex-wrap items-start justify-between gap-4">
-  <div class="flex items-center gap-4">
-    <div class="avatar <%= 'avatar-placeholder' unless @resident.photo.attached? %>">
-      <div class="bg-base-200 rounded-field size-16">
-        <% if @resident.photo.attached? %>
-          <img src="<%= resident_photo_path(@resident) %>" alt="<%= t('.photo_alt', name: @resident.full_name) %>">
-        <% else %>
-          <span class="icon-[tabler--user] size-8" aria-hidden="true"></span>
-        <% end %>
+<div class="my-6 flex flex-col gap-4">
+  <div class="flex flex-wrap items-start justify-between gap-4">
+    <div class="flex items-center gap-4">
+      <div class="avatar <%= 'avatar-placeholder' unless @resident.photo.attached? %>">
+        <div class="bg-base-200 rounded-field size-16">
+          <% if @resident.photo.attached? %>
+            <img src="<%= resident_photo_path(@resident) %>" alt="<%= t('.photo_alt', name: @resident.full_name) %>">
+          <% else %>
+            <span class="icon-[tabler--user] size-8" aria-hidden="true"></span>
+          <% end %>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-2xl font-semibold"><%= @resident.full_name %></h1>
+          <span class="badge badge-soft rounded-field <%= resident_status_badge_class(@resident) %>">
+            <%= t("residents.statuses.#{@resident.status}") %>
+          </span>
+        </div>
+        <p class="text-base-content/80 text-sm">
+          <%= @resident.room_number.present? ? t('.room_number_label', number: @resident.room_number) : t('.no_room') %>
+          <% if @resident.birth_date %>
+            · <%= t('.birth_date') %> <%= l(@resident.birth_date, format: :default) %>
+          <% end %>
+          <% if @resident.admission_on %>
+            · <%= t('.admission_on') %> <%= l(@resident.admission_on, format: :default) %>
+          <% end %>
+        </p>
       </div>
     </div>
 
-    <div>
-      <div class="flex flex-wrap items-center gap-2">
-        <h1 class="text-2xl font-semibold"><%= @resident.full_name %></h1>
-        <span class="badge badge-soft rounded-field <%= resident_status_badge_class(@resident) %>">
-          <%= t("residents.statuses.#{@resident.status}") %>
-        </span>
-      </div>
-      <p class="text-base-content/80 text-sm">
-        <%= @resident.room_number.present? ? t('.room_number_label', number: @resident.room_number) : t('.no_room') %>
-        <% if @resident.birth_date %>
-          · <%= t('.birth_date') %> <%= l(@resident.birth_date, format: :default) %>
-        <% end %>
-        <% if @resident.admission_on %>
-          · <%= t('.admission_on') %> <%= l(@resident.admission_on, format: :default) %>
-        <% end %>
-      </p>
-    </div>
+    <% if can?(:update, @resident) %>
+      <%= link_to edit_resident_path(@resident), class: 'btn btn-text btn-sm gap-2' do %>
+        <span class="icon-[tabler--pencil] size-4" aria-hidden="true"></span>
+        <%= t('.edit') %>
+      <% end %>
+    <% end %>
   </div>
 
-  <div class="dropdown relative inline-flex [--offset:8]">
-    <button id="resident-actions" type="button" class="btn btn-text btn-sm dropdown-toggle" aria-haspopup="menu" aria-expanded="false">
-      <%= t('.more_actions') %>
-      <span class="icon-[tabler--chevron-down] size-4" aria-hidden="true"></span>
-    </button>
-    <ul class="dropdown-menu dropdown-open:opacity-100 hidden min-w-56" role="menu" aria-orientation="vertical" aria-labelledby="resident-actions">
-      <% if can?(:update, @resident) %>
-        <li><%= link_to t('.edit'), edit_resident_path(@resident), class: 'dropdown-item' %></li>
+  <nav class="flex flex-wrap items-center gap-1" aria-label="<%= t('.sections') %>">
+    <%= link_to resident_path(@resident), class: 'btn btn-soft btn-primary btn-sm gap-2', aria: { current: 'page' } do %>
+      <span class="icon-[tabler--user] size-4" aria-hidden="true"></span>
+      <%= t('.overview') %>
+    <% end %>
+
+    <% if can?(:read, MedicationPrescription) %>
+      <%= link_to resident_medication_prescriptions_path(@resident), class: 'btn btn-text btn-sm gap-2' do %>
+        <span class="icon-[tabler--pill] size-4" aria-hidden="true"></span>
+        <%= t('.all_medications') %>
       <% end %>
-      <li>
-        <%= link_to t('.monthly_history'),
-                    resident_monthly_report_path(resident_id: @resident.public_uuid, month: Date.current.strftime('%Y-%m')),
-                    class: 'dropdown-item' %>
-      </li>
-      <% if can?(:read, MedicationPrescription) %>
-        <li><%= link_to t('.all_medications'), resident_medication_prescriptions_path(@resident), class: 'dropdown-item' %></li>
+    <% end %>
+
+    <%= link_to resident_monthly_report_path(resident_id: @resident.public_uuid, month: Date.current.strftime('%Y-%m')),
+                class: 'btn btn-text btn-sm gap-2' do %>
+      <span class="icon-[tabler--history] size-4" aria-hidden="true"></span>
+      <%= t('.monthly_history') %>
+    <% end %>
+
+    <% if can?(:manage, FamilyMember) %>
+      <%= link_to resident_family_members_path(@resident), class: 'btn btn-text btn-sm gap-2' do %>
+        <span class="icon-[tabler--users] size-4" aria-hidden="true"></span>
+        <%= t('.family') %>
       <% end %>
-      <% if can?(:read, DataSubjectRequest) %>
-        <li><%= link_to t('.privacy'), resident_data_subject_requests_path(@resident), class: 'dropdown-item' %></li>
+    <% end %>
+
+    <% if can?(:read, DataSubjectRequest) %>
+      <%= link_to resident_data_subject_requests_path(@resident), class: 'btn btn-text btn-sm gap-2' do %>
+        <span class="icon-[tabler--shield-lock] size-4" aria-hidden="true"></span>
+        <%= t('.privacy') %>
       <% end %>
-      <% if can?(:manage, FamilyMember) %>
-        <li><%= link_to t('.family'), resident_family_members_path(@resident), class: 'dropdown-item' %></li>
-      <% end %>
-      <li><%= link_to t('.back'), residents_path, class: 'dropdown-item' %></li>
-    </ul>
-  </div>
+    <% end %>
+  </nav>
 </div>
 
 <div class="grid gap-6 xl:grid-cols-3">

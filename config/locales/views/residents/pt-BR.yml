@@ -26,13 +26,13 @@ pt-BR:
       no_room: Sem quarto
       birth_date: Nascimento
       admission_on: Admissão
-      more_actions: Mais ações
+      sections: Seções do residente
+      overview: Visão geral
       edit: Editar
       monthly_history: Histórico mensal
       all_medications: Medicações
       privacy: Privacidade
       family: Família
-      back: Voltar
       round:
         title: Ronda do turno
         no_shift: Nenhum turno configurado.
