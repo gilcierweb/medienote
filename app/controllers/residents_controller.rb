@@ -18,6 +18,7 @@ class ResidentsController < AuthenticatedController
                                     .order(recorded_on: :desc, completed_at: :desc).first
     @recent_incidents = DailyRecordIncident.joins(:daily_record)
                                            .where(daily_records: { resident_id: @resident.id })
+                                           .includes(:daily_record)
                                            .order(occurred_at: :desc).limit(3)
     @active_allergies = @resident.allergies.order(:substance).to_a if can?(:read, ResidentAllergy)
     if can?(:read, MedicationPrescription)
