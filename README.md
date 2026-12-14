@@ -470,6 +470,7 @@ This system handles personal and care-related data about older adults.
 - Do not store care data in `localStorage` or `sessionStorage`.
 - Keep Redis free of resident records.
 - Restrict offline use to managed devices.
+- Enable two-factor authentication (TOTP) under Security in the profile menu; once enabled, every new sign-in asks for a code. The secret is stored in the database, so encrypt the database and backups at rest.
 - Do not treat this documentation as a legal certification of LGPD or healthcare compliance.
 
 ### LGPD roles and legal basis
