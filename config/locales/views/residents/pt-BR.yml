@@ -42,6 +42,12 @@ pt-BR:
         start: Iniciar ronda
         continue: Continuar ronda
         open: Ver ronda
+        status_pending: Pendente
+        status_in_progress: Em andamento
+        status_completed: Concluída
+        status_no_shift: Sem turno
+      alerts:
+        title: Pontos de atenção
       last_round:
         title: Última ronda
         empty: Nenhuma ronda concluída ainda.

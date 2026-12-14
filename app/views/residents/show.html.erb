@@ -77,30 +77,87 @@
 <div class="grid gap-6 xl:grid-cols-3">
   <div class="flex flex-col gap-6 xl:col-span-2">
     <% if @resident.active? %>
-      <div class="card shadow-base-300/10 shadow-md">
-        <div class="card-body flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 class="text-lg font-semibold"><%= t('.round.title') %></h2>
-            <p class="text-base-content/80 text-sm">
-              <% if @current_shift.nil? %>
-                <%= t('.round.no_shift') %>
-              <% elsif @today_record.nil? %>
-                <%= t('.round.pending', shift: @current_shift.name) %>
-              <% elsif @today_record.draft? %>
-                <%= t('.round.in_progress', shift: @current_shift.name) %>
-              <% else %>
-                <%= t('.round.completed', shift: @current_shift.name, time: l(@today_record.completed_at, format: :default)) %>
-              <% end %>
-            </p>
-          </div>
+      <% round_actionable = @current_shift && (@today_record.nil? || @today_record.draft?) %>
+      <div class="card shadow-base-300/10 shadow-md <%= round_actionable ? 'border-primary/40 border-2 bg-primary/5' : '' %>">
+        <div class="card-body gap-4">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-lg font-semibold"><%= t('.round.title') %></h2>
+                <% if @current_shift.nil? %>
+                  <span class="badge badge-soft badge-neutral rounded-field"><%= t('.round.status_no_shift') %></span>
+                <% elsif @today_record.nil? %>
+                  <span class="badge badge-soft badge-warning rounded-field"><%= t('.round.status_pending') %></span>
+                <% elsif @today_record.draft? %>
+                  <span class="badge badge-soft badge-info rounded-field"><%= t('.round.status_in_progress') %></span>
+                <% else %>
+                  <span class="badge badge-soft badge-success rounded-field"><%= t('.round.status_completed') %></span>
+                <% end %>
+              </div>
+              <p class="text-base-content/80 text-sm">
+                <% if @current_shift.nil? %>
+                  <%= t('.round.no_shift') %>
+                <% elsif @today_record.nil? %>
+                  <%= t('.round.pending', shift: @current_shift.name) %>
+                <% elsif @today_record.draft? %>
+                  <%= t('.round.in_progress', shift: @current_shift.name) %>
+                <% else %>
+                  <%= t('.round.completed', shift: @current_shift.name, time: l(@today_record.completed_at, format: :default)) %>
+                <% end %>
+              </p>
+            </div>
 
-          <div>
-            <% if @today_record&.draft? %>
-              <%= link_to t('.round.continue'), edit_daily_record_path(@today_record), class: 'btn btn-primary' %>
-            <% elsif @today_record %>
-              <%= link_to t('.round.open'), daily_record_path(@today_record), class: 'btn btn-soft btn-primary' %>
-            <% elsif @current_shift && can?(:create, DailyRecord) %>
-              <%= link_to t('.round.start'), new_daily_record_path(resident: @resident), class: 'btn btn-primary' %>
+            <div class="shrink-0">
+              <% if @today_record&.draft? %>
+                <%= link_to edit_daily_record_path(@today_record), class: 'btn btn-primary gap-2' do %>
+                  <span class="icon-[tabler--player-play] size-4" aria-hidden="true"></span>
+                  <%= t('.round.continue') %>
+                <% end %>
+              <% elsif @today_record %>
+                <%= link_to daily_record_path(@today_record), class: 'btn btn-soft btn-primary gap-2' do %>
+                  <span class="icon-[tabler--eye] size-4" aria-hidden="true"></span>
+                  <%= t('.round.open') %>
+                <% end %>
+              <% elsif @current_shift && can?(:create, DailyRecord) %>
+                <%= link_to new_daily_record_path(resident: @resident), class: 'btn btn-primary gap-2' do %>
+                  <span class="icon-[tabler--plus] size-4" aria-hidden="true"></span>
+                  <%= t('.round.start') %>
+                <% end %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+
+    <% overdue = @medication_agenda&.overdue_count.to_i %>
+    <% severe_allergies = @active_allergies&.count { |a| a.severity == 'severe' } || 0 %>
+    <% high_incidents = @recent_incidents&.count { |i| i.severity == 'high' } || 0 %>
+    <% if overdue.positive? || severe_allergies.positive? || high_incidents.positive? %>
+      <div class="card border-warning/30 bg-warning/5 shadow-base-300/10 border shadow-sm">
+        <div class="card-body gap-3">
+          <h2 class="text-base font-semibold flex items-center gap-2">
+            <span class="icon-[tabler--alert-triangle] text-warning size-5" aria-hidden="true"></span>
+            <%= t('.alerts.title') %>
+          </h2>
+          <div class="flex flex-wrap gap-2">
+            <% if overdue.positive? %>
+              <%= link_to resident_medication_prescriptions_path(@resident), class: 'badge badge-soft badge-warning gap-1 rounded-field py-3' do %>
+                <span class="icon-[tabler--clock-exclamation] size-4" aria-hidden="true"></span>
+                <%= t('.medications.overdue', count: overdue) %>
+              <% end %>
+            <% end %>
+            <% if severe_allergies.positive? %>
+              <span class="badge badge-soft badge-error gap-1 rounded-field py-3">
+                <span class="icon-[tabler--alert-triangle] size-4" aria-hidden="true"></span>
+                <%= t('.allergies.title') %>: <%= severe_allergies %>
+              </span>
+            <% end %>
+            <% if high_incidents.positive? %>
+              <span class="badge badge-soft badge-error gap-1 rounded-field py-3">
+                <span class="icon-[tabler--alert-circle] size-4" aria-hidden="true"></span>
+                <%= t('.incidents.title') %>: <%= high_incidents %>
+              </span>
             <% end %>
           </div>
         </div>
@@ -121,9 +178,16 @@
         <% if @last_completed_record %>
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
             <% %i[appetite_status hydration_status hygiene_status sleep_status mood_status elimination_status].each do |attribute| %>
+              <% value_class = daily_record_value_class(@last_completed_record, attribute) %>
+              <% value_icon = daily_record_value_icon(@last_completed_record, attribute) %>
               <div class="border-base-content/20 rounded-box border px-3 py-2">
                 <p class="text-base-content/80 text-xs"><%= DailyRecord.human_attribute_name(attribute) %></p>
-                <p class="font-medium"><%= enum_label(@last_completed_record, attribute) %></p>
+                <p class="font-medium flex items-center gap-1 <%= value_class %>">
+                  <% if value_icon %>
+                    <span class="<%= value_icon %> size-4 shrink-0" aria-hidden="true"></span>
+                  <% end %>
+                  <span><%= enum_label(@last_completed_record, attribute) %></span>
+                </p>
               </div>
             <% end %>
             <% if @last_completed_record.diaper_count %>
@@ -150,7 +214,7 @@
         <% if @recent_incidents.any? %>
           <ul class="flex flex-col gap-2">
             <% @recent_incidents.each do |incident| %>
-              <li class="border-base-content/20 rounded-box flex flex-col gap-1 border px-3 py-2">
+              <li class="border-base-content/20 rounded-box flex flex-col gap-1 border px-3 py-2 <%= 'border-error/40 bg-error/5' if incident.severity == 'high' %>">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="badge badge-soft rounded-field <%= incident_severity_badge_class(incident) %>">
                     <%= enum_label(incident, :severity) %>
@@ -170,11 +234,14 @@
 
   <div class="flex flex-col gap-6">
     <% if @active_allergies %>
-      <div class="card shadow-base-300/10 shadow-md">
+      <div class="card shadow-base-300/10 shadow-md <%= 'border-error/30 border' if @active_allergies.any? %>">
         <div class="card-body gap-3">
           <h2 class="card-title text-lg">
             <span class="icon-[tabler--alert-triangle] text-warning size-5" aria-hidden="true"></span>
             <%= t('.allergies.title') %>
+            <% if @active_allergies.any? %>
+              <span class="badge badge-soft badge-warning rounded-field"><%= @active_allergies.size %></span>
+            <% end %>
           </h2>
 
           <% if @active_allergies.any? %>
@@ -203,6 +270,13 @@
             <%= t('.medications.title') %>
           </h2>
 
+          <% if @medication_agenda.overdue_count.positive? %>
+            <p class="badge badge-soft badge-warning rounded-field self-start gap-1">
+              <span class="icon-[tabler--clock-exclamation] size-4" aria-hidden="true"></span>
+              <%= t('.medications.overdue', count: @medication_agenda.overdue_count) %>
+            </p>
+          <% end %>
+
           <% if @medication_agenda.next_dose %>
             <% time, prescription = @medication_agenda.next_dose %>
             <p class="text-sm">
@@ -211,12 +285,6 @@
             </p>
           <% else %>
             <p class="text-base-content/80 text-sm"><%= t('.medications.no_next_dose') %></p>
-          <% end %>
-
-          <% if @medication_agenda.overdue_count.positive? %>
-            <p class="badge badge-soft badge-warning rounded-field">
-              <%= t('.medications.overdue', count: @medication_agenda.overdue_count) %>
-            </p>
           <% end %>
 
           <% if @active_prescriptions.any? %>

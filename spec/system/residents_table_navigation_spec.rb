@@ -17,8 +17,10 @@ RSpec.describe 'Residents table navigation', type: :feature, js: true do
 
     visit residents_path
     page.execute_script('window.__frameMarker = true')
-    fill_in 'q', with: 'Filtrada'
-    click_button 'Filtrar'
+    within('form[data-turbo-frame="residents_results"]') do
+      fill_in 'q', with: 'Filtrada'
+      click_button 'Filtrar'
+    end
 
     expect(page).to have_content('Filtrada Synthetic')
     expect(page).not_to have_content('Outra Synthetic')
