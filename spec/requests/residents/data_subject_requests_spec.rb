@@ -29,6 +29,16 @@ RSpec.describe 'Residents::DataSubjectRequests', type: :request do
       expect(response.body).to include('Registros diários e aditivos')
     end
 
+    it 'shows the DPO channel when configured' do
+      allow(ENV).to receive(:[]).and_call_original
+      allow(ENV).to receive(:[]).with('DPO_EMAIL').and_return('dpo@instituicao.test')
+      sign_in manager
+
+      get resident_data_subject_requests_path(resident)
+
+      expect(response.body).to include('dpo@instituicao.test')
+    end
+
     it 'denies a nurse' do
       sign_in nurse
 

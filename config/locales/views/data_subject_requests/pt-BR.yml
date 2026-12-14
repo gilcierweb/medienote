@@ -5,6 +5,7 @@ pt-BR:
       index:
         title: "Privacidade e LGPD de %{name}"
         subtitle: Pedidos de titular e consentimentos registrados.
+        dpo_channel: "Canal do encarregado (DPO):"
         back: Voltar ao residente
         new_request: Novo pedido
         consents: Consentimentos

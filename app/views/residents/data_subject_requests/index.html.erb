@@ -3,6 +3,12 @@
   <div>
     <h1 class="text-2xl font-bold"><%= t('.title', name: @resident.full_name) %></h1>
     <p class="text-base-content/80"><%= t('.subtitle') %></p>
+    <% if dpo_email %>
+      <p class="text-base-content/80 text-sm">
+        <%= t('.dpo_channel') %>
+        <%= mail_to dpo_email, dpo_email, class: 'link' %>
+      </p>
+    <% end %>
   </div>
 
   <div class="flex flex-wrap gap-2">
