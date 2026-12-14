@@ -16,6 +16,9 @@ require 'rails_helper'
 #  last_sign_in_at        :datetime
 #  last_sign_in_ip        :string
 #  locked_at              :datetime
+#  otp_consumed_timestep  :bigint
+#  otp_required_for_login :boolean          default(FALSE), not null
+#  otp_secret             :string
 #  remember_created_at    :datetime
 #  reset_password_sent_at :datetime
 #  reset_password_token   :string
@@ -53,6 +56,35 @@ RSpec.describe User, type: :model do
 
     user.password = user.password_confirmation = '1234567890'
     expect(user).to be_valid
+  end
+
+  describe 'two factor authentication' do
+    let(:secret) { Totp.generate_secret }
+
+    it 'accepts a valid code only once' do
+      user = create(:user, otp_secret: secret, otp_required_for_login: true)
+      code = Totp.new(secret).code
+
+      expect(user.verify_otp(code)).to be(true)
+      expect(user.verify_otp(code)).to be(false)
+    end
+
+    it 'rejects an invalid code' do
+      user = create(:user, otp_secret: secret, otp_required_for_login: true)
+
+      expect(user.verify_otp('0000000')).to be(false)
+    end
+
+    it 'enables and disables the second factor' do
+      user = create(:user)
+      totp = Totp.new(secret)
+
+      user.enable_otp!(secret, totp.verify(totp.code))
+      expect(user.reload.otp_enabled?).to be(true)
+
+      user.disable_otp!
+      expect(user.reload.otp_enabled?).to be(false)
+    end
   end
 
   it 'keeps personal data out of the users table' do

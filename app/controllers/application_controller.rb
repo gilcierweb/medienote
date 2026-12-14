@@ -15,6 +15,7 @@ class ApplicationController < ActionController::Base
   protected
 
   def after_sign_in_path_for(_resource)
+    session.delete(:otp_verified_user_id)
     dashboard_path
   end
 

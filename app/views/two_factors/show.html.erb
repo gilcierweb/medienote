@@ -1,0 +1,41 @@
+<div class="my-6">
+  <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
+</div>
+
+<div class="card shadow-base-300/10 max-w-2xl shadow-md">
+  <div class="card-body gap-6">
+    <% if @enabled %>
+      <p class="text-base-content/70"><%= t('.enabled') %></p>
+
+      <%= form_with url: two_factor_path, method: :delete, class: 'flex flex-col gap-3' do |form| %>
+        <p class="text-sm"><%= t('.disable_hint') %></p>
+        <div>
+          <%= form.label :code, t('.code'), class: 'label-text' %>
+          <%= form.text_field :code, required: true, inputmode: 'numeric', autocomplete: 'one-time-code', class: 'input w-full' %>
+        </div>
+        <%= form.submit t('.disable'), class: 'btn btn-error self-start' %>
+      <% end %>
+    <% else %>
+      <p class="text-base-content/70"><%= t('.disabled') %></p>
+      <p class="text-sm"><%= t('.setup') %></p>
+
+      <div class="border-base-content/20 rounded-box border p-4">
+        <p class="text-base-content/60 text-sm"><%= t('.secret') %></p>
+        <p class="font-mono text-lg tracking-wider"><%= @secret %></p>
+      </div>
+
+      <div class="text-sm">
+        <p class="text-base-content/60"><%= t('.uri') %></p>
+        <p class="font-mono text-xs break-all"><%= @provisioning_uri %></p>
+      </div>
+
+      <%= form_with url: two_factor_path, class: 'flex flex-col gap-3' do |form| %>
+        <div>
+          <%= form.label :code, t('.code'), class: 'label-text' %>
+          <%= form.text_field :code, required: true, inputmode: 'numeric', autocomplete: 'one-time-code', class: 'input w-full' %>
+        </div>
+        <%= form.submit t('.enable'), class: 'btn btn-primary self-start' %>
+      <% end %>
+    <% end %>
+  </div>
+</div>

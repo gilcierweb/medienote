@@ -17,6 +17,12 @@
         <p class="text-base-content/60 text-xs uppercase"><%= role_names(current_user) %></p>
       </div>
     </li>
+    <li class="px-2">
+      <%= link_to two_factor_path, class: "btn btn-text btn-block h-11 justify-start px-3 font-normal" do %>
+        <span class="icon-[tabler--shield-lock] size-5"></span>
+        <%= t("two_factors.menu") %>
+      <% end %>
+    </li>
     <li class="px-2 pb-2">
       <%= render "layouts/partials/sign_out",
                  button_class: "btn btn-text btn-error btn-block h-11 justify-start px-3 font-normal",

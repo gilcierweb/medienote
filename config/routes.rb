@@ -25,6 +25,9 @@ Rails.application.routes.draw do
     member { patch :reopen }
   end
   resources :devices, only: %i[index create destroy]
+  resource :two_factor, only: %i[show create destroy], controller: "two_factors"
+  get "two_factor/verify", to: "two_factors#verify_form", as: :verify_two_factor
+  post "two_factor/verify", to: "two_factors#verify"
   get "dashboard", to: "dashboard#index", as: :dashboard
   namespace :admin do
     resources :users, only: %i[index show new create edit update]

@@ -14,6 +14,9 @@
 #  last_sign_in_at        :datetime
 #  last_sign_in_ip        :string
 #  locked_at              :datetime
+#  otp_consumed_timestep  :bigint
+#  otp_required_for_login :boolean          default(FALSE), not null
+#  otp_secret             :string
 #  remember_created_at    :datetime
 #  reset_password_sent_at :datetime
 #  reset_password_token   :string
@@ -43,4 +46,30 @@ class User < ApplicationRecord
   # :registerable is intentionally absent: accounts are created only by an admin.
   devise :database_authenticatable, :recoverable, :rememberable, :validatable,
          :trackable, :lockable, :timeoutable
+
+  def otp_enabled?
+    otp_required_for_login? && otp_secret.present?
+  end
+
+  def totp
+    Totp.new(otp_secret) if otp_secret.present?
+  end
+
+  # A code is valid once: the consumed timestep blocks replays inside the
+  # same 30 second window.
+  def verify_otp(code, at: Time.current)
+    timestep = totp&.verify(code, at: at)
+    return false if timestep.nil? || timestep == otp_consumed_timestep
+
+    update!(otp_consumed_timestep: timestep)
+    true
+  end
+
+  def enable_otp!(secret, timestep)
+    update!(otp_secret: secret, otp_required_for_login: true, otp_consumed_timestep: timestep)
+  end
+
+  def disable_otp!
+    update!(otp_secret: nil, otp_required_for_login: false, otp_consumed_timestep: nil)
+  end
 end

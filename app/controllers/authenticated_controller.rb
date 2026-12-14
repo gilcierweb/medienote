@@ -6,10 +6,19 @@ class AuthenticatedController < ApplicationController
 
   before_action :authenticate_user!
   before_action :preload_current_user
+  before_action :require_otp_verification!
 
   layout "admin"
 
   private
+
+  # Once the second factor is enabled, a signed-in session is not enough.
+  def require_otp_verification!
+    return unless current_user&.otp_enabled?
+    return if session[:otp_verified_user_id] == current_user.id
+
+    redirect_to verify_two_factor_path
+  end
 
   # The shell renders the current user's name and role, so load both
   # associations once instead of letting the views trigger lazy queries.

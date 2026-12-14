@@ -1,0 +1,28 @@
+---
+pt-BR:
+  two_factors:
+    menu: Segurança
+    show:
+      title: Segurança
+      enabled: A verificação em duas etapas está ativa.
+      disabled: A verificação em duas etapas está desativada.
+      setup: Adicione a chave ao aplicativo autenticador (ou use o endereço abaixo) e confirme com o código gerado.
+      secret: Chave manual
+      uri: Endereço para o aplicativo autenticador
+      code: Código de 6 dígitos
+      enable: Ativar
+      disable: Desativar
+      disable_hint: Informe um código atual para desativar.
+    create:
+      success: Verificação em duas etapas ativada.
+      invalid: Código inválido. Tente novamente.
+    destroy:
+      success: Verificação em duas etapas desativada.
+      invalid: Código inválido. Tente novamente.
+    verify_form:
+      title: Verificação em duas etapas
+      hint: Informe o código do aplicativo autenticador para continuar.
+      submit: Confirmar
+    verify:
+      success: Acesso confirmado.
+      invalid: Código inválido. Tente novamente.
