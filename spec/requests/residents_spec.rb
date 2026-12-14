@@ -117,6 +117,15 @@ RSpec.describe 'Residents', type: :request do
       expect(response.body).to include('Arquivado Um')
       expect(response.body).not_to include('Ativo Um')
     end
+
+    it 'ignores accents when searching by name' do
+      sign_in manager
+      create(:resident, full_name: 'José Accentado')
+
+      get residents_path, params: { q: 'Jose' }
+
+      expect(listed_resident_names).to eq([ 'José Accentado' ])
+    end
   end
 
   describe 'GET /residents/:public_uuid' do

@@ -26,6 +26,18 @@ RSpec.describe 'Searches', type: :request do
     expect(response.body).to include(daily_record_path(record))
   end
 
+  it 'ignores accents in names and record text' do
+    resident = create(:resident, full_name: 'José Buscável')
+    record = create(:daily_record, resident: resident, general_notes: 'pressão alta')
+    sign_in user
+
+    get search_path, params: { q: 'Jose' }
+    expect(response.body).to include('José Buscável')
+
+    get search_path, params: { q: 'pressao' }
+    expect(response.body).to include(daily_record_path(record))
+  end
+
   it 'shows the hint without a query' do
     sign_in user
 
