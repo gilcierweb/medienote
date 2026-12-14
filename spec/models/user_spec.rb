@@ -46,6 +46,15 @@ RSpec.describe User, type: :model do
     expect(described_class.devise_modules).not_to include(:registerable)
   end
 
+  it 'requires a password with at least 10 characters' do
+    user = build(:user, password: '123456789', password_confirmation: '123456789')
+    expect(user).not_to be_valid
+    expect(user.errors[:password]).to be_present
+
+    user.password = user.password_confirmation = '1234567890'
+    expect(user).to be_valid
+  end
+
   it 'keeps personal data out of the users table' do
     expect(described_class.column_names).not_to include('full_name', 'phone', 'role')
   end
