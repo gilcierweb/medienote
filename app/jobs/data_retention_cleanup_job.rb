@@ -5,7 +5,14 @@ class DataRetentionCleanupJob < ApplicationJob
   # an unset value means keep the data.
   def perform(access_logs_days: ENV.fetch("DATA_RETENTION_ACCESS_LOGS_DAYS", nil),
               report_exports_days: ENV.fetch("DATA_RETENTION_REPORT_EXPORTS_DAYS", nil),
-              audits_days: ENV.fetch("DATA_RETENTION_AUDITS_DAYS", nil))
+              audits_days: ENV.fetch("DATA_RETENTION_AUDITS_DAYS", nil),
+              legal_hold: ENV.fetch("DATA_RETENTION_LEGAL_HOLD", nil))
+    # Litigation or an investigation freezes every purge until the hold is lifted.
+    if ActiveModel::Type::Boolean.new.cast(legal_hold)
+      Rails.logger.info("Data retention cleanup skipped: legal hold")
+      return
+    end
+
     purged = {
       access_logs: anonymize_access_logs(access_logs_days),
       report_exports: purge_report_exports(report_exports_days),

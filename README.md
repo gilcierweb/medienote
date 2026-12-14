@@ -252,6 +252,7 @@ Open `http://localhost:3000`.
 | `DATA_RETENTION_ACCESS_LOGS_DAYS` | Production | No | Days before access logs are anonymized (IP and user agent); unset keeps them identified |
 | `DATA_RETENTION_AUDITS_DAYS` | Production | No | Days before audits are purged; unset keeps them |
 | `DATA_RETENTION_REPORT_EXPORTS_DAYS` | Production | No | Days before finished report exports and their PDFs are purged; unset keeps them |
+| `DATA_RETENTION_LEGAL_HOLD` | Production | No | When true, the cleanup job purges nothing (litigation or investigation hold) |
 | `DATA_SUBJECT_REQUEST_DEADLINE_DAYS` | Production | No | Legal deadline for LGPD subject requests; unset disables the overdue alert |
 | `DPO_EMAIL` | Production | No | Public contact of the institution's DPO, shown on the resident privacy page |
 | `ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY` | Production | Yes | Encrypts sensitive columns (the TOTP secret); generate the set with `bin/rails db:encryption:init` |
@@ -502,6 +503,8 @@ Retention is a declared policy, not a hardcoded legal guess:
 | Offline sync receipts, expired or revoked devices | 90 days | `OfflineDataCleanupJob::RETENTION` |
 
 `DataRetentionCleanupJob` runs daily and purges only when the variables are set. Care records are never purged automatically. Subject request deadlines come from `DATA_SUBJECT_REQUEST_DEADLINE_DAYS`; without it, no overdue alert is shown.
+
+Set `DATA_RETENTION_LEGAL_HOLD=true` to freeze every purge during litigation or an investigation. `bin/rails retention:report` prints the current configuration and how many records each candidate period would affect, without changing anything.
 
 ### Subprocessors
 
