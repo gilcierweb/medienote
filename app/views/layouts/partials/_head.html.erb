@@ -12,6 +12,15 @@
 
   <%= content_for :head %>
 
+  <%# Apply the saved theme before paint to avoid a flash of the wrong theme. %>
+  <script>
+    (() => {
+      const stored = localStorage.getItem("theme");
+      const dark = stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
+
   <link rel="manifest" href="<%= pwa_manifest_path(format: :json) %>">
   <link rel="icon" href="/icon.png" type="image/png">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">

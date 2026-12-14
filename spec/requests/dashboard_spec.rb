@@ -15,6 +15,14 @@ RSpec.describe 'Dashboard', type: :request do
     expect(response).to have_http_status(:ok)
   end
 
+  it 'offers the theme toggle' do
+    sign_in create(:user)
+
+    get dashboard_path
+
+    expect(response.body).to include('data-controller="theme"')
+  end
+
   it 'summarizes the rounds of active residents' do
     user = create(:user)
     sign_in user

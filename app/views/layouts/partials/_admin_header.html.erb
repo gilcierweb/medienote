@@ -13,6 +13,11 @@
       </div>
 
       <div class="navbar-end items-center gap-4">
+        <button type="button" class="btn btn-soft btn-square btn-sm" data-controller="theme"
+                data-action="theme#toggle" aria-label="<%= t('navigation.toggle_theme') %>" aria-pressed="false">
+          <span class="icon-[tabler--sun] size-4.5" data-theme-target="sun" aria-hidden="true"></span>
+          <span class="icon-[tabler--moon] hidden size-4.5" data-theme-target="moon" aria-hidden="true"></span>
+        </button>
         <%= render "layouts/partials/connectivity" %>
         <%= render "layouts/partials/admin_profile_menu" %>
       </div>
