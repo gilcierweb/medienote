@@ -126,6 +126,15 @@ RSpec.describe 'Residents', type: :request do
 
       expect(listed_resident_names).to eq([ 'José Accentado' ])
     end
+
+    it 'treats search wildcards literally' do
+      sign_in manager
+      create(:resident, full_name: 'Maria Literal')
+
+      get residents_path, params: { q: '%' }
+
+      expect(listed_resident_names).to be_empty
+    end
   end
 
   describe 'GET /residents/:public_uuid' do

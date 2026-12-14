@@ -66,7 +66,7 @@ class ResidentsController < AuthenticatedController
   def filtered_residents
     residents = Resident.with_attached_photo.order(:status, :full_name, :id)
     residents = residents.where(status: params[:status]) if params[:status].present?
-    residents = residents.where("unaccent(full_name) ILIKE unaccent(?)", "%#{params[:q]}%") if params[:q].present?
+    residents = residents.where("unaccent(full_name) ILIKE unaccent(?)", like_pattern(params[:q])) if params[:q].present?
     residents
   end
 

@@ -21,7 +21,7 @@ class SearchesController < AuthenticatedController
   def search(model, column)
     return model.none if @query.blank? || !can?(:read, model)
 
-    model.where("unaccent(#{column}) ILIKE unaccent(?)", "%#{@query}%").order(column, :id).limit(RESULT_LIMIT)
+    model.where("unaccent(#{column}) ILIKE unaccent(?)", like_pattern(@query)).order(column, :id).limit(RESULT_LIMIT)
   end
 
   # Staff can find a record by the resident's name or by its own text.
@@ -30,7 +30,7 @@ class SearchesController < AuthenticatedController
 
     DailyRecord.joins(:resident)
                .where("unaccent(residents.full_name) ILIKE unaccent(:query) OR unaccent(daily_records.general_notes) ILIKE unaccent(:query)",
-                      query: "%#{@query}%")
+                      query: like_pattern(@query))
                .includes(:resident)
                .order(recorded_on: :desc, id: :desc)
                .limit(RESULT_LIMIT)

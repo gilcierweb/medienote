@@ -21,6 +21,11 @@ class ApplicationController < ActionController::Base
 
   private
 
+  # Escape LIKE wildcards typed by the user.
+  def like_pattern(value)
+    "%#{ActiveRecord::Base.sanitize_sql_like(value.to_s)}%"
+  end
+
   # Pagy 43 uses its own I18n and defaults to English.
   def sync_pagy_locale
     Pagy::I18n.locale = I18n.locale
