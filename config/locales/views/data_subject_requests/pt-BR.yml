@@ -21,7 +21,8 @@ pt-BR:
         status: Situação
         actions: Ações
         view: Ver
-        export: Exportar
+        export: Exportar JSON
+        export_pdf: Exportar PDF
         inventory:
           title: Inventário de dados
           subtitle: O que existe deste residente, onde fica, para quê e por quanto tempo.
@@ -93,6 +94,27 @@ pt-BR:
         success: Resposta atualizada.
       export:
         not_access: A exportação completa só é gerada para pedidos de acesso.
+        pdf_unavailable: Não foi possível gerar o PDF agora. Tente novamente ou use o JSON.
+        title: "Dados pessoais do residente - %{name}"
+        generated_at: "Gerado em %{date}"
+        resident: Residente
+        daily_records: Registros diários
+        incidents: Intercorrências
+        addenda: Aditivos
+        medication_prescriptions: Prescrições de medicamentos
+        high_alert: Alta vigilância
+        schedules: Horários
+        discontinued: Suspensa em
+        allergies: Alergias
+        consents: Consentimentos
+        data_subject_requests: Pedidos de titular
+        report_exports: Relatórios exportados
+        empty: Nenhum registro.
+        empty_field: "—"
+        columns:
+          month: Mês
+          status: Situação
+          created_at: Criado em
     consents:
       create:
         success: Consentimento registrado.

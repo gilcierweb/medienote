@@ -141,7 +141,7 @@ RSpec.describe 'Residents::DataSubjectRequests', type: :request do
       access_request = create(:data_subject_request, resident: resident, kind: :access)
       create(:consent, subject: resident, purpose: :photo)
 
-      get export_resident_data_subject_request_path(resident, access_request)
+      get export_resident_data_subject_request_path(resident, access_request, format: :json)
 
       expect(response).to have_http_status(:ok)
       expect(response.media_type).to eq('application/json')
@@ -160,6 +160,31 @@ RSpec.describe 'Residents::DataSubjectRequests', type: :request do
 
       expect(response).to redirect_to(resident_data_subject_request_path(resident, correction_request))
       expect(flash[:alert]).to be_present
+    end
+
+    it 'generates a readable PDF of the export' do
+      sign_in manager
+      access_request = create(:data_subject_request, resident: resident, kind: :access)
+      allow(FerrumPdf).to receive(:render_pdf).and_return('%PDF-1.4')
+
+      get export_resident_data_subject_request_path(resident, access_request, format: :pdf)
+
+      expect(response).to have_http_status(:ok)
+      expect(response.media_type).to eq('application/pdf')
+      expect(FerrumPdf).to have_received(:render_pdf)
+      expect(AccessLog.where(resource: access_request, action: 'download')).to exist
+    end
+
+    it 'redirects with an alert when the PDF renderer is unavailable' do
+      sign_in manager
+      access_request = create(:data_subject_request, resident: resident, kind: :access)
+      allow(FerrumPdf).to receive(:render_pdf).and_raise(Ferrum::Error, 'chrome unavailable')
+
+      get export_resident_data_subject_request_path(resident, access_request, format: :pdf)
+
+      expect(response).to redirect_to(resident_data_subject_request_path(resident, access_request))
+      expect(flash[:alert]).to be_present
+      expect(AccessLog.where(resource: access_request, action: 'download')).not_to exist
     end
 
     it 'denies a nurse' do

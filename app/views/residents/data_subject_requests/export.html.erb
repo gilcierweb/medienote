@@ -1,0 +1,251 @@
+<% enum = ->(model, attribute, value) { t("activerecord.enums.#{model}.#{attribute}.#{value}", default: value.to_s.humanize) } %>
+<% generated_at = Time.zone.parse(data[:generated_at].to_s) %>
+
+<h1 class="text-2xl font-bold"><%= t('.title', name: data[:resident][:full_name]) %></h1>
+<p class="text-base-content/70 text-sm"><%= t('.generated_at', date: l(generated_at, format: :long)) %></p>
+
+<h2 class="mt-6 mb-2 text-lg font-semibold"><%= t('.resident') %></h2>
+<dl class="grid grid-cols-2 gap-2 text-sm">
+  <div>
+    <dt class="text-base-content/60"><%= Resident.human_attribute_name(:full_name) %></dt>
+    <dd><%= data[:resident][:full_name] %></dd>
+  </div>
+  <div>
+    <dt class="text-base-content/60"><%= Resident.human_attribute_name(:status) %></dt>
+    <dd><%= t("residents.statuses.#{data[:resident][:status]}", default: data[:resident][:status]) %></dd>
+  </div>
+  <div>
+    <dt class="text-base-content/60"><%= Resident.human_attribute_name(:birth_date) %></dt>
+    <dd><%= data[:resident][:birth_date] ? l(data[:resident][:birth_date]) : t('.empty_field') %></dd>
+  </div>
+  <div>
+    <dt class="text-base-content/60"><%= Resident.human_attribute_name(:admission_on) %></dt>
+    <dd><%= data[:resident][:admission_on] ? l(data[:resident][:admission_on]) : t('.empty_field') %></dd>
+  </div>
+  <div>
+    <dt class="text-base-content/60"><%= Resident.human_attribute_name(:room_number) %></dt>
+    <dd><%= data[:resident][:room_number].presence || t('.empty_field') %></dd>
+  </div>
+</dl>
+
+<h2 class="mt-6 mb-2 text-lg font-semibold"><%= t('.daily_records') %></h2>
+<% if data[:daily_records].empty? %>
+  <p class="text-base-content/60 text-sm"><%= t('.empty') %></p>
+<% else %>
+  <% data[:daily_records].each do |record| %>
+    <div class="border-base-content/20 mb-3 border-b pb-2 text-sm">
+      <p class="font-semibold">
+        <%= l(record[:recorded_on], format: :default) %> · <%= record[:shift] %> ·
+        <%= enum.call("daily_record", :status, record[:status]) %>
+      </p>
+      <p class="text-base-content/70">
+        <%= DailyRecord.human_attribute_name(:appetite_status) %>: <%= enum.call("daily_record", :appetite_status, record[:appetite]) %> ·
+        <%= DailyRecord.human_attribute_name(:hydration_status) %>: <%= enum.call("daily_record", :hydration_status, record[:hydration]) %> ·
+        <%= DailyRecord.human_attribute_name(:hygiene_status) %>: <%= enum.call("daily_record", :hygiene_status, record[:hygiene]) %> ·
+        <%= DailyRecord.human_attribute_name(:sleep_status) %>: <%= enum.call("daily_record", :sleep_status, record[:sleep]) %> ·
+        <%= DailyRecord.human_attribute_name(:mood_status) %>: <%= enum.call("daily_record", :mood_status, record[:mood]) %> ·
+        <%= DailyRecord.human_attribute_name(:elimination_status) %>: <%= enum.call("daily_record", :elimination_status, record[:elimination]) %>
+      </p>
+      <% if record[:diaper_count] %>
+        <p><%= DailyRecord.human_attribute_name(:diaper_count) %>: <%= record[:diaper_count] %></p>
+      <% end %>
+      <% if record[:general_notes].present? %>
+        <p><strong><%= DailyRecord.human_attribute_name(:general_notes) %>:</strong> <%= record[:general_notes] %></p>
+      <% end %>
+      <% if record[:incident_notes].present? %>
+        <p><strong><%= DailyRecord.human_attribute_name(:incident_notes) %>:</strong> <%= record[:incident_notes] %></p>
+      <% end %>
+      <% if record[:incidents].any? %>
+        <p class="font-medium"><%= t('.incidents') %></p>
+        <ul class="list-inside list-disc">
+          <% record[:incidents].each do |incident| %>
+            <li>
+              <%= l(incident[:occurred_at], format: :default) %> ·
+              <%= enum.call("daily_record_incident", :severity, incident[:severity]) %> ·
+              <%= incident[:description] %>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+      <% if record[:addenda].any? %>
+        <p class="font-medium"><%= t('.addenda') %></p>
+        <ul class="list-inside list-disc">
+          <% record[:addenda].each do |addendum| %>
+            <li><%= l(addendum[:created_at], format: :default) %> · <%= addendum[:content] %></li>
+          <% end %>
+        </ul>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>
+
+<h2 class="mt-6 mb-2 text-lg font-semibold"><%= t('.medication_prescriptions') %></h2>
+<% if data[:medication_prescriptions].empty? %>
+  <p class="text-base-content/60 text-sm"><%= t('.empty') %></p>
+<% else %>
+  <% data[:medication_prescriptions].each do |prescription| %>
+    <div class="border-base-content/20 mb-3 border-b pb-2 text-sm">
+      <p class="font-semibold">
+        <%= prescription[:name] %> · <%= prescription[:dose] %> ·
+        <%= enum.call("medication_prescription", :route, prescription[:route]) %> ·
+        <%= enum.call("medication_prescription", :frequency, prescription[:frequency]) %>
+        <% if prescription[:high_alert] %>
+          <span class="font-bold">(<%= t('.high_alert') %>)</span>
+        <% end %>
+      </p>
+      <p class="text-base-content/70">
+        <%= MedicationPrescription.human_attribute_name(:starts_on) %>: <%= l(prescription[:starts_on]) %>
+        <% if prescription[:ends_on] %>
+          · <%= MedicationPrescription.human_attribute_name(:ends_on) %>: <%= l(prescription[:ends_on]) %>
+        <% end %>
+        <% if prescription[:schedules].any? %>
+          · <%= t('.schedules') %>: <%= prescription[:schedules].join(', ') %>
+        <% end %>
+      </p>
+      <% if prescription[:source_document].present? %>
+        <p><strong><%= MedicationPrescription.human_attribute_name(:source_document) %>:</strong> <%= prescription[:source_document] %></p>
+      <% end %>
+      <% if prescription[:notes].present? %>
+        <p><strong><%= MedicationPrescription.human_attribute_name(:notes) %>:</strong> <%= prescription[:notes] %></p>
+      <% end %>
+      <% if prescription[:discontinued_at] %>
+        <p>
+          <%= t('.discontinued') %>: <%= l(prescription[:discontinued_at], format: :default) %>
+          <% if prescription[:discontinued_reason].present? %> · <%= prescription[:discontinued_reason] %><% end %>
+        </p>
+      <% end %>
+      <% if prescription[:administrations].any? %>
+        <table class="table table-sm mt-2 text-xs">
+          <thead>
+            <tr>
+              <th><%= MedicationAdministration.human_attribute_name(:scheduled_at) %></th>
+              <th><%= MedicationAdministration.human_attribute_name(:administered_at) %></th>
+              <th><%= MedicationAdministration.human_attribute_name(:status) %></th>
+              <th><%= MedicationAdministration.human_attribute_name(:reason) %></th>
+              <th><%= MedicationAdministration.human_attribute_name(:second_checked_at) %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% prescription[:administrations].each do |administration| %>
+              <tr>
+                <td><%= l(administration[:scheduled_at], format: :default) %></td>
+                <td><%= l(administration[:administered_at], format: :default) %></td>
+                <td><%= enum.call("medication_administration", :status, administration[:status]) %></td>
+                <td><%= administration[:reason].presence || t('.empty_field') %></td>
+                <td>
+                  <%= administration[:second_checked_at] ? l(administration[:second_checked_at], format: :default) : t('.empty_field') %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>
+
+<h2 class="mt-6 mb-2 text-lg font-semibold"><%= t('.allergies') %></h2>
+<% if data[:allergies].empty? %>
+  <p class="text-base-content/60 text-sm"><%= t('.empty') %></p>
+<% else %>
+  <table class="table table-sm text-sm">
+    <thead>
+      <tr>
+        <th><%= ResidentAllergy.human_attribute_name(:substance) %></th>
+        <th><%= ResidentAllergy.human_attribute_name(:severity) %></th>
+        <th><%= ResidentAllergy.human_attribute_name(:reaction) %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% data[:allergies].each do |allergy| %>
+        <tr>
+          <td><%= allergy[:substance] %></td>
+          <td><%= enum.call("resident_allergy", :severity, allergy[:severity]) %></td>
+          <td><%= allergy[:reaction].presence || t('.empty_field') %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
+
+<h2 class="mt-6 mb-2 text-lg font-semibold"><%= t('.consents') %></h2>
+<% if data[:consents].empty? %>
+  <p class="text-base-content/60 text-sm"><%= t('.empty') %></p>
+<% else %>
+  <table class="table table-sm text-sm">
+    <thead>
+      <tr>
+        <th><%= Consent.human_attribute_name(:purpose) %></th>
+        <th><%= Consent.human_attribute_name(:legal_basis) %></th>
+        <th><%= Consent.human_attribute_name(:granted_at) %></th>
+        <th><%= Consent.human_attribute_name(:revoked_at) %></th>
+        <th><%= Consent.human_attribute_name(:evidence) %></th>
+        <th><%= Consent.human_attribute_name(:version) %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% data[:consents].each do |consent| %>
+        <tr>
+          <td><%= enum.call("consent", :purpose, consent[:purpose]) %></td>
+          <td><%= enum.call("consent", :legal_basis, consent[:legal_basis]) %></td>
+          <td><%= l(consent[:granted_at], format: :default) %></td>
+          <td><%= consent[:revoked_at] ? l(consent[:revoked_at], format: :default) : t('.empty_field') %></td>
+          <td><%= consent[:evidence].presence || t('.empty_field') %></td>
+          <td><%= consent[:version].presence || t('.empty_field') %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
+
+<h2 class="mt-6 mb-2 text-lg font-semibold"><%= t('.data_subject_requests') %></h2>
+<% if data[:data_subject_requests].empty? %>
+  <p class="text-base-content/60 text-sm"><%= t('.empty') %></p>
+<% else %>
+  <table class="table table-sm text-sm">
+    <thead>
+      <tr>
+        <th><%= DataSubjectRequest.human_attribute_name(:kind) %></th>
+        <th><%= DataSubjectRequest.human_attribute_name(:status) %></th>
+        <th><%= DataSubjectRequest.human_attribute_name(:received_at) %></th>
+        <th><%= DataSubjectRequest.human_attribute_name(:responded_at) %></th>
+        <th><%= DataSubjectRequest.human_attribute_name(:response_summary) %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% data[:data_subject_requests].each do |request| %>
+        <tr>
+          <td><%= enum.call("data_subject_request", :kind, request[:kind]) %></td>
+          <td><%= enum.call("data_subject_request", :status, request[:status]) %></td>
+          <td><%= l(request[:received_at], format: :default) %></td>
+          <td><%= request[:responded_at] ? l(request[:responded_at], format: :default) : t('.empty_field') %></td>
+          <td><%= request[:response_summary].presence || t('.empty_field') %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
+
+<h2 class="mt-6 mb-2 text-lg font-semibold"><%= t('.report_exports') %></h2>
+<% if data[:report_exports].empty? %>
+  <p class="text-base-content/60 text-sm"><%= t('.empty') %></p>
+<% else %>
+  <table class="table table-sm text-sm">
+    <thead>
+      <tr>
+        <th><%= t('.columns.month') %></th>
+        <th><%= t('.columns.status') %></th>
+        <th><%= t('.columns.created_at') %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% data[:report_exports].each do |export| %>
+        <tr>
+          <td><%= l(export[:month], format: :month) %></td>
+          <td><%= t("report_exports.statuses.#{export[:status]}", default: export[:status]) %></td>
+          <td><%= l(export[:created_at], format: :default) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

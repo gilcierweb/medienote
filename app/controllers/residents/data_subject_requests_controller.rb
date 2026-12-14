@@ -32,8 +32,8 @@ module Residents
       authorize! :read, @data_subject_request
     end
 
-    # Complete subject access export, delivered as a readable JSON file. The
-    # read itself is part of the privacy trail.
+    # Complete subject access export as JSON or PDF. The read itself is part
+    # of the privacy trail, so it is logged only when the file is delivered.
     def export
       authorize! :read, @data_subject_request
       unless @data_subject_request.access?
@@ -41,10 +41,12 @@ module Residents
                            alert: t(".not_access")
       end
 
-      log_access(@data_subject_request, "download")
-      send_data ResidentDataExport.new(@resident).as_json.to_json,
-                filename: "dados-residente-#{@resident.public_uuid}-#{Date.current.iso8601}.json",
-                type: :json
+      @export_data = ResidentDataExport.new(@resident).as_json
+
+      respond_to do |format|
+        format.json { send_export_json }
+        format.pdf { send_export_pdf }
+      end
     end
 
     def update
@@ -80,6 +82,26 @@ module Residents
 
     def request_params
       params.require(:data_subject_request).permit(:kind, :status, :received_at, :responded_at, :response_summary)
+    end
+
+    def send_export_json
+      log_access(@data_subject_request, "download")
+      send_data @export_data.to_json, filename: export_filename(:json), type: :json
+    end
+
+    def send_export_pdf
+      html = render_to_string(template: "residents/data_subject_requests/export", formats: [ :html ],
+                              layout: "pdf", locals: { data: @export_data })
+      pdf = FerrumPdf.render_pdf(html: html, pdf_options: { format: :A4, print_background: true })
+
+      log_access(@data_subject_request, "download")
+      send_data pdf, filename: export_filename(:pdf), type: "application/pdf", disposition: "attachment"
+    rescue Ferrum::Error
+      redirect_to resident_data_subject_request_path(@resident, @data_subject_request), alert: t(".pdf_unavailable")
+    end
+
+    def export_filename(extension)
+      "dados-residente-#{@resident.public_uuid}-#{Date.current.iso8601}.#{extension}"
     end
   end
 end
