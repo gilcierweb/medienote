@@ -26,7 +26,7 @@ class AccessLog < ApplicationRecord
   ACTIONS = %w[view download].freeze
 
   belongs_to :user
-  belongs_to :resource, polymorphic: true, optional: true
+  belongs_to :resource, polymorphic: true
 
   validates :action, presence: true, inclusion: { in: ACTIONS }
 

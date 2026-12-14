@@ -33,6 +33,10 @@ RSpec.describe AccessLog do
     expect(build(:access_log, action: 'delete')).to be_invalid
   end
 
+  it 'requires a resource because the database requires its type' do
+    expect(build(:access_log, resource: nil)).to be_invalid
+  end
+
   it 'lists the most recent first' do
     older = create(:access_log, created_at: 2.days.ago)
     newer = create(:access_log, created_at: 1.hour.ago)
