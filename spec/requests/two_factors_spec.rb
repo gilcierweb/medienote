@@ -17,6 +17,14 @@ RSpec.describe 'TwoFactors', type: :request do
       expect(user.otp_recovery_codes.size).to eq(User::RECOVERY_CODE_COUNT)
     end
 
+    it 'shows a QR code for the authenticator app' do
+      sign_in user
+      get two_factor_path
+
+      expect(response.body).to include('qr-code')
+      expect(response.body).to match(/<svg[^>]*>/)
+    end
+
     it 'does not enable with an invalid code' do
       sign_in user
       get two_factor_path

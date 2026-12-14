@@ -6,7 +6,8 @@ pt-BR:
       title: Segurança
       enabled: A verificação em duas etapas está ativa.
       disabled: A verificação em duas etapas está desativada.
-      setup: Adicione a chave ao aplicativo autenticador (ou use o endereço abaixo) e confirme com o código gerado.
+      setup: Escaneie o QR code com o aplicativo autenticador (ou use a chave abaixo) e confirme com o código gerado.
+      qr_code: QR code para o aplicativo autenticador
       secret: Chave manual
       uri: Endereço para o aplicativo autenticador
       code: Código de 6 dígitos

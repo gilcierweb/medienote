@@ -88,3 +88,5 @@ group :test do
 
   gem "simplecov", require: false
 end
+
+gem "rqrcode", "~> 3.2"
